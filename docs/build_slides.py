@@ -1,6 +1,8 @@
 """Build the editable Tech Summit demo deck."""
 
+from io import BytesIO
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -121,7 +123,7 @@ def slide(deck, title, subtitle, section):
     label(s, 0.91, 8.49, 1.10, 0.21, "In scope", 10, NAVY, True)
     for x, value, color, dashed in (
         (2.02, "Data flow", NAVY, False), (3.60, "Secondary flow", GREY, True),
-        (5.63, "Feedback loop", GREEN, False), (7.54, "Alert", AMBER, False),
+        (5.63, "Feedback loop", GREEN, True), (7.54, "Alert", AMBER, False),
     ):
         flow(s, (x, 8.60), (x + 0.38, 8.60), color=color, dashed=dashed)
         label(s, x + 0.47, 8.49, 1.49, 0.21, value, 10, color, True)
@@ -166,7 +168,7 @@ def architecture(deck):
     label(s, 0.89, 3.84, 2.16, 0.19, "reviews.jsonl", 13)
     for x, title, role, desc in (
         (4.01, "Bronze", "Storage Layer", "Raw files as delivered"),
-        (7.61, "Silver", "Transform Layer", "Cleaned and AI-enriched"),
+        (7.61, "Silver", "Transform Layer", "Cleaned and enriched"),
         (11.22, "Gold", "Serving Layer", "Business-ready tables"),
     ):
         card(s, x, 2.89, 3.14, 1.02, title, role, desc, title_size=18)
@@ -181,14 +183,14 @@ def architecture(deck):
         tag(s, x - 0.14, 3.10, 0.75, value)
     flow(s, (8.13, 2.89), (8.13, 2.62), (10.23, 2.62), (10.23, 2.89),
          color=GREEN, dashed=True)
-    tag(s, 8.33, 2.46, 1.70, "LLM sentiment/topic", GREEN, fill="EEF8F1", stroke="BADAC8")
+    tag(s, 8.33, 2.46, 1.70, "Review enrichment", GREEN, fill="EEF8F1", stroke="BADAC8")
     for x in (5.58, 9.18, 12.79):
         flow(s, (x, 3.91), (x, 4.16), color=GREY, dashed=True, arrow=False)
     flow(s, (5.58, 4.16), (12.79, 4.16), color=GREY, dashed=True, arrow=False)
     flow(s, (9.18, 4.16), (9.18, 4.46), color=GREY, dashed=True)
     tag(s, 5.90, 4.01, 1.54, "Job events", GREY)
-    flow(s, (7.61, 4.97), (3.24, 4.97), color=GREY, dashed=True)
-    tag(s, 4.67, 4.82, 1.61, "Optional export", GREY)
+    flow(s, (5.58, 4.16), (5.58, 4.97), (3.24, 4.97), color=GREY, dashed=True)
+    tag(s, 3.66, 4.63, 1.73, "Optional export", GREY)
 
     flow(s, (14.36, 3.42), (14.87, 3.42), (14.87, 6.17), (2.73, 6.17), (2.73, 6.77))
     flow(s, (9.18, 5.47), (9.18, 6.17), arrow=False)
@@ -213,7 +215,7 @@ def pipeline(deck):
         ("Sources", "Upstream Files", "Messy sample data.", SOURCES, True),
         ("Bronze", "Raw Layer", "Keep files unchanged.", ("<source>/ingested_at=<ts>/",), True),
         ("Silver", "Clean Layer", "Deduplicate, type and normalize.", (
-            "Drop invalid rows", "Enrich reviews with an LLM", "Add sentiment and topic",
+            "Drop invalid rows", "Keywords by default; LLM optional", "Add sentiment and topic",
         ), False),
         ("Gold", "Analytics Layer", "Publish business tables.", GOLD, True),
     )):
@@ -225,18 +227,18 @@ def pipeline(deck):
             tag(s, x - 0.58, 3.54, 0.74, ("Land", "Clean", "Build")[i - 1])
     flow(s, (8.69, 3.21), (8.69, 2.77), (10.89, 2.77), (10.89, 3.21),
          color=GREEN, dashed=True)
-    tag(s, 8.93, 2.62, 1.72, "LLM sentiment/topic", GREEN,
+    tag(s, 8.93, 2.62, 1.72, "Review enrichment", GREEN,
         fill="EEF8F1", stroke="BADAC8")
 
 
 def lineage(deck):
     s = slide(deck, "Data lineage",
-              "Trace a gold result through jobs, datasets and columns back to the original file",
+              "Trace a gold result through jobs, datasets and columns back to source files",
               "OBSERVABILITY  ·  OPENLINEAGE EVENTS AND QUERYABLE TABLES")
     flow(s, (3.74, 3.00), (4.44, 3.00))
     tag(s, 3.68, 2.57, 0.82, "Emit")
-    flow(s, (7.51, 3.00), (8.21, 3.00))
-    tag(s, 7.45, 2.57, 0.82, "Report")
+    flow(s, (4.09, 3.00), (4.09, 2.05), (9.87, 2.05), (9.87, 2.28))
+    tag(s, 5.17, 1.91, 1.49, "Flatten jobs")
     flow(s, (11.52, 3.00), (12.22, 3.00))
     tag(s, 11.46, 2.57, 0.82, "Query")
     flow(s, (2.22, 4.61), (2.22, 5.66), color=GREY, dashed=True)
@@ -289,7 +291,7 @@ def features(deck):
          ("Schema, row counts, nulls and unique keys", "Fresh, stale or expired status")),
         ("PII tagging / masking", "Data Governance",
          "Propagate PII tags through column lineage.",
-         ("Reader: masked values", "Analyst: authorized access to raw values")),
+         ("Reader: tagged values masked", "Analyst: raw values (demo role, no SSO)")),
         ("Scheduled runs & late-source alerts", "Operations",
          "Run on a schedule and watch source SLAs.",
          ("Reuse the last delivery when a source is late",)),
@@ -309,6 +311,14 @@ def features(deck):
                   "Late-source alert in UI, chat or webhook", 12, AMBER, True)
 
 
+def save_deck(deck, output):
+    payload = BytesIO()
+    deck.save(payload)
+    with ZipFile(payload) as generated, ZipFile(output, "w") as archive:
+        for name in generated.namelist():
+            archive.writestr(ZipInfo(name), generated.read(name), compress_type=ZIP_DEFLATED)
+
+
 def main():
     deck = Presentation()
     deck.slide_width, deck.slide_height = Inches(16), Inches(9)
@@ -317,7 +327,7 @@ def main():
     for build in (title_slide, architecture, pipeline, lineage, serving, features):
         build(deck)
     output = Path(__file__).with_name("techsummit-demo.pptx")
-    deck.save(output)
+    save_deck(deck, output)
     print(f"Wrote {output}")
 
 
