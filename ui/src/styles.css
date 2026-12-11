@@ -97,7 +97,9 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .node text { fill: var(--hub-copy); font-size: 13px; }
 .node .layer, .node .rows { fill: var(--hub-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
 .node .name { font-weight: 500; fill: var(--hub-heading); }
+.lineage-node-name { color: var(--hub-heading); font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .details { border-left: 1px solid var(--hub-line); padding: 16px; overflow-y: auto; background: var(--hub-side-card); font-size: 13px; color: var(--hub-copy); }
+.lineage .details { overflow-wrap: anywhere; }
 .details h3 { margin-top: 0; word-break: break-all; }
 .job { padding: 8px 0; border-bottom: 1px solid var(--hub-line); }
 .job p { margin: 4px 0; }

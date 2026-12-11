@@ -110,10 +110,15 @@ export default function Lineage({ onAsk }) {
                 onClick={() => select(n.id)}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), select(n.id))}
               >
+                <title>{n.name}</title>
                 <rect width={NODE_W} height={NODE_H} rx="8" />
                 <rect className="bar" x="0" y="8" width="3" height={NODE_H - 16} rx="1.5" />
                 <text x="12" y="18" className="layer">{n.layer}</text>
-                <text x="12" y="35" className="name">{n.name}</text>
+                <foreignObject x="12" y="22" width={NODE_W - 22} height="18">
+                  <div className="lineage-node-name">
+                    {n.layer === "source" ? n.name.replace(/^insurance\/(?:gold|mapping|raw)\//, "") : n.name}
+                  </div>
+                </foreignObject>
                 {n.rows != null && <text x={NODE_W - 10} y="18" textAnchor="end" className="rows">{n.rows} rows</text>}
               </g>
             );

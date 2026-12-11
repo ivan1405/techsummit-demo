@@ -2,7 +2,7 @@ COMPOSE := docker compose --profile sources
 UI_URL ?= http://localhost:3000
 PYTEST ?= pytest
 
-.PHONY: demo up down reset check test
+.PHONY: demo up down reset insurance-demo-reset check test
 
 ## Reset the lake, start the whole stack with the demo Postgres, check every feature and open the guided tour
 demo: reset up check
@@ -19,6 +19,9 @@ down:
 ## Stop the stack and wipe the lake, saved sources, connections, schedule and alerts
 reset:
 	$(COMPOSE) down -v --remove-orphans
+
+## Clear the insurance demo lake, including mapping approvals, schedule and saved sources
+insurance-demo-reset: reset
 
 ## Smoke-test every demo feature through the UI's /api proxy
 check:

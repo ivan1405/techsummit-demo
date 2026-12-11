@@ -15,6 +15,8 @@ The branch defaults to `LLM_PROVIDER=none`: supported questions run live read-on
 
 ## Walkthrough
 
+For the timed client rehearsal, see the [20-minute presenter script](docs/insurance-demo-script.md).
+
 1. Ask “Are we ahead of budget this year? Which regions are behind?” Portfolio revenue is **2.65% below plan** through November.
 2. Ask “Which region had the worst personal lines retention in 2024?” then “Why did contingent income in the Southeast fall in 2025?” Show weighted retention, prior-year loss ratios and next-year income.
 3. Open **Lineage**, select `gold.fact_revenue_monthly` and trace `revenue` to the four AMS deliveries. Trace `carrier_id` to the versioned carrier codebook. Then open **Data quality** to see unresolved records and what to request from the source owner.

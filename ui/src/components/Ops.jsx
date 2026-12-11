@@ -4,6 +4,7 @@ import { api } from "../api.js";
 const INTERVALS = [1, 5, 15, 60];
 const time = (iso) => (iso ? new Date(iso).toLocaleTimeString() : "");
 const age = (m) => (m < 1 ? "just now" : m < 120 ? `${Math.round(m)} min ago` : `${(m / 60).toFixed(1)} h ago`);
+const cadence = (m) => m % 1440 === 0 && m > 0 ? `${m / 1440} days` : m >= 120 ? `${m / 60} h` : `${m} min`;
 
 export default function Ops({ version, onChange }) {
   const [schedule, setSchedule] = useState(null);
@@ -64,7 +65,7 @@ export default function Ops({ version, onChange }) {
             {arrivals.map((a) => (
               <tr key={a.source}>
                 <td><code>{a.source}</code></td>
-                <td>every {a.max_age_minutes >= 120 ? `${a.max_age_minutes / 60} h` : `${a.max_age_minutes} min`}</td>
+                <td>every {cadence(a.max_age_minutes)}</td>
                 <td>
                   {late[a.source] && (
                     <span className={`diff-chip ${late[a.source].status === "late" ? "removed" : "added"}`}>
