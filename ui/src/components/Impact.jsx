@@ -11,23 +11,22 @@ const TYPES = {
   remove_dataset: { label: "Drop dataset", fields: ["dataset"] },
 };
 const PLACEHOLDER = {
-  dataset: "gold.returns",
+  dataset: "gold.carrier_scorecard",
   column: "column name",
   new_name: "new column name",
-  sources: "gold.sales.amount, gold.sales.order_id",
-  inputs: "silver.orders, source.returns.csv",
-  transformation: "SUM(amount) WHERE status = 'returned'",
+  sources: "gold.fact_revenue_monthly.revenue, gold.dim_carrier.carrier_id",
+  inputs: "gold.fact_revenue_monthly, gold.dim_carrier",
+  transformation: "SUM(revenue) by carrier",
 };
 const LISTS = ["sources", "inputs"];
 const EXAMPLES = {
-  "Returns reporting": [
-    { type: "add_dataset", dataset: "bronze.returns", inputs: ["source.returns.csv"] },
-    { type: "add_dataset", dataset: "gold.returns", inputs: ["bronze.returns", "gold.sales"] },
-    { type: "add_column", dataset: "gold.returns", column: "returned_amount", sources: ["gold.sales.amount"],
-      transformation: "SUM(amount) of returned order lines" },
+  "Carrier scorecard": [
+    { type: "add_dataset", dataset: "gold.carrier_scorecard", inputs: ["gold.fact_revenue_monthly", "gold.dim_carrier"] },
+    { type: "add_column", dataset: "gold.carrier_scorecard", column: "carrier_revenue",
+      sources: ["gold.fact_revenue_monthly.revenue"], transformation: "SUM(revenue) by carrier" },
   ],
-  "GDPR: drop customer email": [{ type: "remove_column", dataset: "silver.customers", column: "email" }],
-  "Rename unit_price": [{ type: "rename_column", dataset: "silver.orders", column: "unit_price", new_name: "price_eur" }],
+  "Drop source revenue": [{ type: "remove_column", dataset: "bronze.fact_revenue_monthly_snapshot", column: "revenue" }],
+  "Rename agency president": [{ type: "rename_column", dataset: "bronze.dim_agency_snapshot", column: "agency_president", new_name: "agency_lead" }],
 };
 const STATUS_ORDER = ["broken", "removed", "impacted", "renamed", "modified", "added"];
 

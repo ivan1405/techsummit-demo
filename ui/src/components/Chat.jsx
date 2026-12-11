@@ -5,10 +5,12 @@ import { api } from "../api.js";
 import Chart from "./Chart.jsx";
 
 const SUGGESTIONS = [
-  "Revenue by country",
-  "Top products",
-  "What are customers complaining about?",
-  "Where does customer revenue come from?",
+  "Are we ahead of budget this year? Which regions are behind?",
+  "Which region had the worst personal lines retention in 2024?",
+  "Why did contingent income in the Southeast fall in 2025?",
+  "Which acquisitions are below their Year 2 deal model?",
+  "How is gold.fact_revenue_monthly.revenue calculated?",
+  "Which mappings are unresolved?",
   "What data quality issues were found?",
   "What changed since the last run?",
   "Show me insights as charts",
@@ -107,7 +109,7 @@ export default function Chat({ question, hidden }) {
           aria-label="Message"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask about sales, customers, products, lineage…"
+          placeholder="Ask about brokerage revenue, retention, carriers, lineage…"
         />
         <button type="submit" disabled={loading || !input.trim()}>
           Send

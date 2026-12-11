@@ -67,7 +67,7 @@ export default function Dictionary({ onAsk, role }) {
           type="search"
           name="search"
           aria-label="Search the data dictionary"
-          placeholder="Search tables, columns, descriptions or upstream (e.g. email, revenue)"
+          placeholder="Search tables, columns, descriptions or upstream (e.g. agency, revenue)"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />

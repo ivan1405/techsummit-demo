@@ -142,7 +142,7 @@ export default function AddSource({ onClose, onImplemented }) {
         <div className="fields">
           <label>
             Dataset name
-            <input name="name" value={form.name} onChange={set("name")} placeholder="e.g. loyalty" required pattern="[a-z][a-z0-9_]*" />
+            <input name="name" value={form.name} onChange={set("name")} placeholder="e.g. agency_service_cases" required pattern="[a-z][a-z0-9_]*" />
           </label>
           {form.kind === "file" && (
             <label>
@@ -164,7 +164,7 @@ export default function AddSource({ onClose, onImplemented }) {
               </label>
               <label>
                 Table
-                <input name="table" value={form.table} onChange={set("table")} placeholder="support_tickets" />
+                <input name="table" value={form.table} onChange={set("table")} placeholder="agency_service_cases" />
               </label>
             </>
           )}
@@ -182,7 +182,7 @@ export default function AddSource({ onClose, onImplemented }) {
         {(form.kind === "database" || form.kind === "connection") && (
           <label className="block">
             …or a SELECT query
-            <textarea name="query" rows={2} value={form.query} onChange={set("query")} placeholder="SELECT * FROM support_tickets WHERE opened_on > '2026-07-01'" />
+            <textarea name="query" rows={2} value={form.query} onChange={set("query")} placeholder="SELECT * FROM agency_service_cases WHERE opened_on > '2026-10-01'" />
           </label>
         )}
         {form.kind === "confluence" && (

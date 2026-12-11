@@ -16,31 +16,31 @@ import urllib.request
 import webbrowser
 
 TOUR = [
-    ("Chat", "#chat", 'Ask "Revenue by country". Expand the SQL and the MCP tool calls under the answer.'),
-    ("Lineage", "#lineage", "Click gold.customer_360, then the revenue column: it traces back to orders.csv."),
+    ("Chat", "#chat", 'Ask "Are we ahead of budget this year?" then drill into Southeast retention. Expand the SQL and MCP calls.'),
+    ("Lineage", "#lineage", "Trace gold.fact_revenue_monthly.revenue to the supplied synthetic snapshot."),
     ("Data dictionary", "#dictionary",
      "Personal data is tagged (PII) and masked for the reader role. Switch to Analyst in the header to see raw "
      "values. Click ? next to a column to ask how it is calculated."),
     ("Onboard a source", "#dictionary",
-     "+ Add data source > Saved connection 'erp' (demo Postgres), table support_tickets, or upload "
-     "data/samples/loyalty.json. Review the suggested links, validate, approve the plan, Accept & implement."),
-    ("Impact analysis", "#impact", "Propose dropping silver.orders.amount and see what turns red downstream."),
-    ("Data quality", "#quality", "Rows dropped per rule and the data contract of every gold table."),
+     "+ Add data source > Saved connection 'brokerage', table agency_service_cases. "
+     "Review the suggested agency link, validate, approve, then Accept & implement."),
+    ("Impact analysis", "#impact", "Preview dropping revenue from bronze.fact_revenue_monthly_snapshot."),
+    ("Data quality", "#quality", "Show unresolved EZLynx fees and which extra source fields would let a steward map them."),
     ("Run history", "#runs",
-     "Simulate late delivery for orders, then Run pipeline now: a critical alert appears and the header shows a "
-     "red badge. Turn on the schedule to see runs arrive by themselves. Deliver now clears it."),
+     "Simulate late delivery for fact_revenue_monthly_snapshot, then Run pipeline now. "
+     "The alert shows the previous delivery was reused. Deliver now clears the simulation."),
     ("Chat", "#chat", 'Ask "Is any data late?" and "What changed since the last run?".'),
 ]
 
 
-ERP = {"name": "erp", "url": "postgresql://reader:reader@source-db:5432/erp",
-       "description": "ERP read replica (demo Postgres)"}
+BROKERAGE = {"name": "brokerage", "url": "postgresql://reader:reader@source-db:5432/erp",
+             "description": "Agency service read replica (demo Postgres)"}
 
 
 def seed(base: str) -> None:
-    """Save the demo Postgres as connection 'erp' so the onboarding step only needs a click."""
-    if not any(c["name"] == ERP["name"] for c in call(base, "/connections")):
-        call(base, "/connections", ERP)
+    """Save the demo Postgres connection for the onboarding walkthrough."""
+    if not any(c["name"] == BROKERAGE["name"] for c in call(base, "/connections")):
+        call(base, "/connections", BROKERAGE)
 
 
 def call(base: str, path: str, body: dict | None = None, method: str | None = None, timeout: float = 120):
@@ -71,15 +71,19 @@ def chat(base: str, question: str) -> str:
 
 def checks(base: str):
     yield "Pipeline ran", lambda: call(base, "/runs?limit=5")["runs"][0]["status"] == "COMPLETE"
-    yield "Chat answers from gold", lambda: "revenue" in chat(base, "Revenue by country").lower()
-    yield "Column lineage reaches the source", lambda: "bronze" in json.dumps(
-        call(base, "/lineage/column?dataset=gold.customer_360&column=revenue"))
+    yield "Chat answers from insurance gold", lambda: "Southeast" in chat(
+        base, "Which region had the worst personal lines retention in 2024?")
+    yield "Column lineage reaches the synthetic snapshot", lambda: "bronze.fact_revenue_monthly_snapshot" in json.dumps(
+        call(base, "/lineage/column?dataset=gold.fact_revenue_monthly&column=revenue"))
     yield "Dictionary has PII tags", lambda: any(
         c.get("pii") for d in call(base, "/dictionary")["datasets"] for c in d["columns"])
     yield "Data contracts evaluated", lambda: bool(call(base, "/contracts"))
-    yield "Saved connection 'erp' lists support_tickets", lambda: "support_tickets" in json.dumps(
-        call(base, f"/connections/{ERP['name']}/schema"))
-    yield "Confluence docs searchable", lambda: bool(call(base, "/confluence/search?q=loyalty"))
+    yield "Unresolved mappings have candidate codes and an integration path", lambda: any(
+        r["mapping_status"] == "unresolved" and r["candidate_mappings"] == "CL-FEE, EB-FEE, PL-FEE"
+        and "line_detail" in r["integration_suggestion"] for r in call(base, "/quality")["mapping_exceptions"])
+    yield "Saved brokerage connection lists agency cases", lambda: "agency_service_cases" in json.dumps(
+        call(base, f"/connections/{BROKERAGE['name']}/schema"))
+    yield "Insurance Confluence docs searchable", lambda: bool(call(base, "/confluence/search?q=service%20cases"))
     yield "Schedule API", lambda: "enabled" in call(base, "/schedule")
     yield "Alerts API", lambda: "active" in call(base, "/alerts")
     yield "Chat answers alert questions", lambda: "alert" in chat(base, "Is any data late?").lower()

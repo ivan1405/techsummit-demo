@@ -7,20 +7,26 @@ import json
 import re
 
 from .charts import render_chart
+from .insurance import INTENTS, QUERIES
 from .mcp_tools import call, calls
 
 COLUMN_REF = re.compile(r"\b((?:bronze|silver|gold)\.[a-z0-9_]+)\.([a-z0-9_]+)\b", re.I)
 
 HELP = """I'm running in **demo mode** (no LLM configured), so I understand a fixed set of questions:
 
-- *Revenue by country*
-- *Top products*
-- *Top customers*
-- *What are customers complaining about?*
-- *Where does customer revenue come from?* (column lineage)
-- *How is gold.sales.amount calculated?* (any `layer.dataset.column`, or use **?** in the dictionary)
+- *How did organic growth change between 2024 and 2025?*
+- *Which region had the worst personal-lines retention in 2024?*
+- *Why did Southeast contingent income fall in 2025?*
+- *Which acquisitions are below their Year 2 deal model?*
+- *How has captive-conversion EBITDA margin changed?*
+- *Are we ahead of budget? Which regions are behind?*
+- *Who are the top five carriers by revenue?*
+- *Show revenue per FTE by region* or *Rank agencies by margin and growth*
+- *Did agencies migrating to Applied Epic reduce technology spend?*
+- *How is gold.fact_revenue_monthly.revenue calculated?* (or use **?** in the dictionary)
 - *Show the pipeline lineage*
 - *What data quality issues were found?*
+- *Which mappings are unresolved?*
 - *What changed since the last run?*
 - *Are there any alerts? Is any data late?*
 - *What tables are available?*
@@ -28,41 +34,13 @@ HELP = """I'm running in **demo mode** (no LLM configured), so I understand a fi
 
 Set `LLM_PROVIDER` and an API key in `.env` to ask anything."""
 
-QUERIES = {
-    "country": ("Revenue by country (completed orders)",
-                "SELECT country, SUM(orders) AS orders, ROUND(SUM(revenue), 2) AS revenue "
-                "FROM daily_revenue GROUP BY country ORDER BY revenue DESC", "daily_revenue"),
-    "product": ("Top products by revenue",
-                "SELECT product_name, category, units_sold, revenue, avg_rating, return_rate, top_complaint "
-                "FROM product_performance ORDER BY revenue DESC LIMIT 8", "product_performance"),
-    "customer": ("Top 10 customers by revenue",
-                 "SELECT full_name, country, segment, orders, revenue, avg_rating "
-                 "FROM customer_360 ORDER BY revenue DESC LIMIT 10", "customer_360"),
-    "complain": ("Negative reviews by topic",
-                 "SELECT topic, COUNT(*) AS negative_reviews, ROUND(AVG(rating), 2) AS avg_rating "
-                 "FROM review_insights WHERE sentiment = 'negative' GROUP BY topic ORDER BY negative_reviews DESC",
-                 "review_insights"),
-}
-
-# Chart drawn under each fixed answer: kind, label column, value column.
-CHARTS = {
-    "country": ("pie", "country", "revenue"),
-    "product": ("bar", "product_name", "revenue"),
-    "customer": ("bar", "full_name", "revenue"),
-    "complain": ("bar", "topic", "negative_reviews"),
-}
-
 KEYWORDS = [
     (("alert", "data late", "late data", "late source", "on time", "deliver"), "alerts"),
     (("changed", "last run", "previous run", "run history", "diff"), "changes"),
     (("come from", "origin", "calculated", "column lineage"), "column_lineage"),
     (("lineage", "pipeline", "flow"), "lineage"),
-    (("quality", "dropped", "invalid", "clean"), "quality"),
+    (("quality", "dropped", "invalid", "clean", "unresolved", "mapping exception"), "quality"),
     (("table", "dataset", "available"), "tables"),
-    (("complain", "sentiment", "negative", "review"), "complain"),
-    (("country", "countries", "region"), "country"),
-    (("product", "item", "best"), "product"),
-    (("customer", "client"), "customer"),
     (("chart", "graph", "plot", "pie", "visual", "image", "insight"), "insights"),
 ]
 
@@ -87,33 +65,22 @@ def chart(kind: str, title: str, labels: list, values: list, value_label: str = 
 
 def column_chart(res: dict, kind: str, title: str, label_col: str, value_col: str) -> None:
     li, vi = res["columns"].index(label_col), res["columns"].index(value_col)
-    chart(kind, title, [r[li] for r in res["rows"]], [r[vi] for r in res["rows"]], value_col)
+    chart(kind, title, [str(r[li]) for r in res["rows"]], [r[vi] for r in res["rows"]], value_col)
 
 
-async def insights() -> str:
-    country = await call("query", sql=QUERIES["country"][1])
-    daily = await call("query", sql="SELECT CAST(order_date AS VARCHAR) AS day, ROUND(SUM(revenue), 2) AS revenue "
-                                    "FROM daily_revenue GROUP BY order_date ORDER BY order_date")
-    topics = await call("query", sql=QUERIES["complain"][1])
-    for res in (country, daily, topics):
-        if "error" in res:
-            return f"Error: {res['error']}"
-    out = ["**Insights from the gold layer**"]
-    if country["rows"]:
-        column_chart(country, "pie", "Revenue share by country", "country", "revenue")
-        total = sum(r[2] for r in country["rows"]) or 1
-        top = country["rows"][0]
-        out.append(f"- **{top[0]}** brings {top[2] / total:.0%} of revenue ({top[2]:,.2f} of {total:,.2f}).")
-    if days := daily["rows"][-24:]:
-        chart("line", f"Daily revenue (last {len(days)} days)", [d[0] for d in days], [d[1] for d in days], "revenue")
-        peak = max(days, key=lambda d: d[1])
-        out.append(f"- Revenue went from {days[0][1]:,.2f} on {days[0][0]} to {days[-1][1]:,.2f} on {days[-1][0]}; "
-                   f"the best day was {peak[0]} ({peak[1]:,.2f}).")
-    if topics["rows"]:
-        column_chart(topics, "bar", "Negative reviews by topic", "topic", "negative_reviews")
-        out.append(f"- The top complaint is **{topics['rows'][0][0]}** ({topics['rows'][0][1]} negative reviews).")
-    out.append("Sources: `gold.daily_revenue`, `gold.review_insights`")
-    return "\n".join(out[:1]) + "\n\n" + "\n".join(out[1:-1]) + "\n\n" + out[-1]
+async def answer_query(intent: str) -> str:
+    answer = QUERIES[intent]
+    sql = answer.sql.strip()
+    res = await call("query", sql=sql)
+    if "error" in res:
+        return f"Error: {res['error']}"
+    if res["rows"] and answer.chart:
+        kind, label_col, value_col = answer.chart
+        if all(row[res["columns"].index(value_col)] is not None for row in res["rows"]):
+            column_chart(res, kind, answer.title, label_col, value_col)
+    tables = ", ".join(f"`gold.{name}`" for name in answer.sources)
+    result = md_table(res["columns"], res["rows"]) if res["rows"] else "No matching records."
+    return f"**{answer.title}**\n\n{result}\n\n{answer.note}\n\nSources: {tables}\n\n```sql\n{sql}\n```"
 
 
 async def explain(dataset: str, column: str) -> str:
@@ -145,25 +112,18 @@ async def answer(question: str) -> str:
     if m := COLUMN_REF.search(question):
         return await explain(m.group(1).lower(), m.group(2).lower())
     q = question.lower()
-    intent = next((name for words, name in KEYWORDS if any(w in q for w in words)), None)
+    intent = next((name for words, name in [*INTENTS, *KEYWORDS] if any(w in q for w in words)), None)
 
     if intent in QUERIES:
-        title, sql, table = QUERIES[intent]
-        res = await call("query", sql=sql)
-        if "error" in res:
-            return f"Error: {res['error']}"
-        if res["rows"] and intent in CHARTS:
-            kind, label_col, value_col = CHARTS[intent]
-            column_chart(res, kind, title, label_col, value_col)
-        return f"**{title}**\n\n{md_table(res['columns'], res['rows'])}\n\nSources: `gold.{table}`\n\n```sql\n{sql}\n```"
+        return await answer_query(intent)
 
     if intent == "column_lineage":
-        res = await call("get_column_lineage", dataset="gold.customer_360", column="revenue")
+        res = await call("get_column_lineage", dataset="gold.fact_revenue_monthly", column="revenue")
         if "error" in res:
             return f"Error: {res['error']}"
         rows = [[f'{s["target_dataset"]}.{s["target_column"]}', f'{s["source_dataset"]}.{s["source_column"]}',
                  s["transformation"]] for s in res["steps"]]
-        return ("**Lineage of `gold.customer_360.revenue`**\n\n" + md_table(["column", "derived from", "transformation"], rows)
+        return ("**Lineage of `gold.fact_revenue_monthly.revenue`**\n\n" + md_table(["column", "derived from", "transformation"], rows)
                 + "\n\nOriginal source columns: " + ", ".join(f"`{o}`" for o in res["origins"])
                 + f"\n\nSources: `lineage_columns` (run `{res['run_id'][:8]}`)")
 
@@ -178,8 +138,15 @@ async def answer(question: str) -> str:
     if intent == "quality":
         res = await call("get_data_quality")
         rows = [[r["job_name"], r["rule"], r["rows_affected"]] for r in res["rules"]]
-        return (f"**Data quality, run `{res['run_id'][:8]}`: {res['total_rows_dropped']} rows dropped**\n\n"
-                + md_table(["job", "rule", "rows dropped"], rows) + "\n\nSources: `data_quality`")
+        out = (f"**Data quality, run `{res['run_id'][:8]}`: {res['total_rows_dropped']} rows dropped**\n\n"
+               + md_table(["job", "rule", "rows dropped"], rows) + "\n\nSources: `data_quality`")
+        if exceptions := res.get("mapping_exceptions"):
+            out += ("\n\n**Unresolved source records** (candidates are not applied to the gold snapshots)\n\n"
+                    + md_table(["source", "issue", "status", "records", "candidates", "integration path"],
+                               [[r["source_dataset"], r["issue"], r["mapping_status"], r["rows_affected"],
+                                 r["candidate_mappings"], r["integration_suggestion"]] for r in exceptions])
+                    + "\n\nSource: `insurance_mapping_exceptions`")
+        return out
 
     if intent == "alerts":
         res = await call("get_alerts")
@@ -222,7 +189,7 @@ async def answer(question: str) -> str:
             "`data_dictionary`, `data_quality`, `contract_checks`"
 
     if intent == "insights":
-        return await insights()
+        return "\n\n".join([await answer_query(key) for key in ("retention", "captive", "carrier")])
 
     if intent == "tables":
         res = await call("list_tables")

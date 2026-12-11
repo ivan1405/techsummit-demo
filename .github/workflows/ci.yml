@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, insurance-demo]
   pull_request:
 
 jobs:
@@ -60,8 +60,9 @@ jobs:
         run: |
           curl -fsS localhost:3000/api/health
           curl -fsS -X POST localhost:3000/api/chat -H 'Content-Type: application/json' \
-            -d '{"messages":[{"role":"user","content":"Revenue by country"}]}' | grep -q revenue
-          curl -fsS "localhost:3000/api/lineage/column?dataset=gold.customer_360&column=revenue" | grep -q bronze
+            -d '{"messages":[{"role":"user","content":"Which region had the worst personal lines retention in 2024?"}]}' | grep -q Southeast
+          curl -fsS "localhost:3000/api/lineage/column?dataset=gold.fact_revenue_monthly&column=revenue" | grep -q fact_revenue_monthly_snapshot
+          curl -fsS localhost:3000/api/quality | grep -q 'CL-FEE, EB-FEE, PL-FEE'
       - name: make demo smoke checks
         run: |
           docker compose --profile sources up -d --wait source-db

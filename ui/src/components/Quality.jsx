@@ -19,8 +19,7 @@ export default function Quality() {
     <section className="panel">
       <h2>Data quality</h2>
       <p className="muted">
-        Run <code>{data.run_id}</code>: <strong>{data.total_rows_dropped}</strong> rows dropped while building the
-        silver layer.
+        Run <code>{data.run_id}</code>: <strong>{data.total_rows_dropped}</strong> rows dropped by pipeline rules.
       </p>
       <table>
         <thead>
@@ -42,6 +41,31 @@ export default function Quality() {
           ))}
         </tbody>
       </table>
+      {data.mapping_exceptions && (
+        <>
+          <h3>Unresolved source records</h3>
+          <p className="muted">Candidate mappings are suggestions only. None are applied to the synthetic gold snapshots.</p>
+          {data.mapping_exceptions.length === 0 ? <p>No unresolved records were found.</p> : (
+            <table>
+              <thead>
+                <tr><th>Source</th><th>Issue</th><th>Status</th><th>Records</th><th>Candidates</th><th>Integration path</th></tr>
+              </thead>
+              <tbody>
+                {data.mapping_exceptions.map((item) => (
+                  <tr key={`${item.source_dataset}:${item.issue}:${item.source_code}`}>
+                    <td>{item.source_dataset}</td>
+                    <td>{item.issue}{item.source_code && <> (<code>{item.source_code}</code>)</>}</td>
+                    <td>{item.mapping_status}</td>
+                    <td className="num">{item.rows_affected}</td>
+                    <td>{item.candidate_mappings || "—"}</td>
+                    <td>{item.integration_suggestion}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </>
+      )}
       {contracts && <Contracts data={contracts} />}
     </section>
   );

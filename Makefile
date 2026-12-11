@@ -1,5 +1,6 @@
 COMPOSE := docker compose --profile sources
 UI_URL ?= http://localhost:3000
+PYTEST ?= pytest
 
 .PHONY: demo up down reset check test
 
@@ -25,6 +26,6 @@ check:
 
 ## Unit tests (needs each component's dependencies installed)
 test:
-	cd pipeline && pytest -q
-	cd mcp-server && pytest -q
-	cd agent && pytest -q
+	cd pipeline && $(PYTEST) -q
+	cd mcp-server && $(PYTEST) -q
+	cd agent && $(PYTEST) -q

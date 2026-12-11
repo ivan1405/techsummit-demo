@@ -22,8 +22,9 @@ staged = sources.SourceStore()
 mcp = FastMCP(
     "datalake",
     instructions=(
-        "Read-only access to the Tech Summit data lake. Business data lives in the gold tables "
-        "(sales, customer_360, product_performance, daily_revenue, review_insights). Lineage and data "
+        "Read-only access to the synthetic insurance brokerage demo. Business data lives in gold fact_* "
+    "and dim_* tables; the last closed month is November 2026. Raw AMS audit findings are in "
+    "insurance_mapping_exceptions; they do not change the gold snapshots. Lineage and data "
         "quality live in lineage_* and data_quality tables, and get_lineage/get_column_lineage explain "
         "where any dataset or column comes from. get_data_dictionary documents every column, and "
         "analyze_change_impact previews how proposed requirements would change lineage. Always call list_tables/describe_table before writing SQL."
@@ -85,7 +86,7 @@ def query(sql: str, ctx: Context, max_rows: int = DEFAULT_MAX_ROWS) -> str:
 def get_lineage(dataset: str = "", run_id: str = "") -> str:
     """Dataset-level lineage graph (nodes, edges, jobs with row counts) for the latest or given run.
 
-    Dataset ids look like 'source.orders.csv', 'bronze.orders', 'silver.orders', 'gold.customer_360'.
+    Dataset ids look like 'source.insurance/gold/fact_revenue_monthly.csv', 'bronze.fact_revenue_monthly_snapshot', 'gold.fact_revenue_monthly'.
     Pass a dataset to restrict the graph to its upstream and downstream.
     """
     return _safe(catalog.lineage_graph, dataset or None, run_id or None)
@@ -109,7 +110,7 @@ def explain_column(dataset: str, column: str, ctx: Context) -> str:
 
 @mcp.tool()
 def get_data_quality(run_id: str = "") -> str:
-    """Rows dropped per data-quality rule for the latest or given pipeline run."""
+    """Rows dropped per rule and unresolved insurance source records for the latest or given run."""
     return _safe(catalog.data_quality, run_id or None)
 
 
@@ -149,7 +150,7 @@ def compare_runs(run_id: str = "", base_run_id: str = "") -> str:
 def get_data_dictionary(ctx: Context, dataset: str = "", search: str = "") -> str:
     """Data dictionary of every bronze/silver/gold dataset: description, row count and, per column, type,
     business description, null %, distinct count, sample values, upstream columns and PII tag (pii, pii_origin).
-    Filter with dataset (e.g. 'gold.sales') or a free-text search (e.g. 'email')."""
+    Filter with dataset (e.g. 'gold.fact_revenue_monthly') or a free-text search (e.g. 'revenue')."""
     return _safe(catalog.data_dictionary, dataset or None, search or None, role=_role(ctx))
 
 

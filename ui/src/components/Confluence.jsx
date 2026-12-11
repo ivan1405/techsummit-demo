@@ -45,7 +45,7 @@ export default function ConfluencePicker({ value, schema, onChange, optional = f
       <div className="fields conn-form" role="search" aria-label="Search Confluence">
         <label className="wide">
           Search Confluence{status && <span className="muted"> · {status.mode === "mock" ? "mock" : "Cloud"} space {status.space}</span>}
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. loyalty, support tickets"
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. service cases, AMS mapping"
             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); search(); } }} />
         </label>
         <label>
