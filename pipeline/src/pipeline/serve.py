@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from datetime import datetime, timezone
 
-from . import connectors, onboarded, ops
+from . import connectors, insurance_approval, onboarded, ops
 from .config import Settings
 from .lake import Lake
 from .run import run
@@ -66,7 +66,8 @@ class Handler(BaseHTTPRequestHandler):
     def _handle(self, fn) -> None:
         try:
             self._send(200, fn())
-        except (onboarded.OnboardError, connectors.ConnectorError, ops.OpsError, json.JSONDecodeError) as exc:
+        except (onboarded.OnboardError, connectors.ConnectorError, ops.OpsError, insurance_approval.ApprovalError,
+                json.JSONDecodeError) as exc:
             self._send(400, {"detail": str(exc)})
         except Exception as exc:  # noqa: BLE001
             log.exception("Request failed")
@@ -93,6 +94,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._handle(self._onboard)
         if self.path == "/run":
             return self._handle(lambda: _run(_lake()))
+        if self.path == "/insurance/mappings":
+            return self._handle(self._mapping)
         if self.path.startswith("/arrivals/") and self.path.endswith("/late"):
             source = self.path.removeprefix("/arrivals/").removesuffix("/late")
             return self._handle(lambda: ops.delay(_lake(), source, self._body().get("minutes")))
@@ -130,6 +133,15 @@ class Handler(BaseHTTPRequestHandler):
             onboarded.unregister(lake, spec["name"])
             raise onboarded.OnboardError(f"Pipeline failed for {spec['name']}: {summary['onboarding_errors'][spec['name']]}")
         return {"source": onboarded.public(spec), "run": summary}
+
+    def _mapping(self) -> dict:
+        body = self._body()
+        lake = _lake()
+        with _run_lock:
+            csv = insurance_approval.proposal(lake, body.get("action"), body.get("expected_version"))
+            summary = run(lake.settings, lake, f"mapping_{body['action']}", carrier_csv=csv)
+            insurance_approval.activate(lake, csv)
+            return summary
 
     def _sample(self, name: str) -> dict:
         body = self._body()

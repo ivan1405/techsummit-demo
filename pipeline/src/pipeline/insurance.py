@@ -1,10 +1,12 @@
-"""The demo's supplied synthetic snapshots, not reconstructed accounting data."""
+"""Insurance snapshot definitions and source audit."""
 
 import csv
 import io
 import json
 
 import pandas as pd
+
+from . import insurance_rebuild as rebuild
 
 
 GRAINS = {
@@ -23,15 +25,24 @@ GRAINS = {
 }
 SOURCES = {f"{table}_snapshot": f"gold/{table}.csv" for table in GRAINS}
 EXCEPTION_TABLE = "insurance_mapping_exceptions"
-AUDIT_SOURCES = {
-    "ezlynx_commissions": "raw/ams_ezlynx/ezlynx_commissions.jsonl",
-    "hawksoft_commissions": "raw/ams_hawksoft/hawksoft_commissions.csv",
-    "ams360_commissions": "raw/ams_ams360/ams360_commission_statement.csv",
-    "mapping_line_of_business": "mapping/mapping_line_of_business.csv",
-    "mapping_carrier": "mapping/mapping_carrier.csv",
-}
-SOURCES.update(AUDIT_SOURCES)
+AUDIT_SOURCES = ("ezlynx_commissions", "hawksoft_commissions", "ams360_commissions",
+                 "mapping_line_of_business", "mapping_carrier")
+SOURCES.update(rebuild.DELIVERIES)
+SOURCES.update(rebuild.CODEBOOKS)
 DESCRIPTION = "Import supplied synthetic insurance snapshot without reconstructing it from AMS or GL"
+REBUILT_DESCRIPTION = "Aggregate normalized deliveries using versioned mapping CSVs"
+REBUILT_TYPES = {rebuild.REVENUE: ("written_premium", "revenue", "policy_count"), rebuild.EXPENSE: ("amount",)}
+FINANCIAL_COLUMNS = {
+    rebuild.REVENUE: {"revenue": "Net source commission or fee in USD, including signed chargebacks.",
+                      "written_premium": "Written premium in USD; unknown when any source premium in the group is blank.",
+                      "policy_count": "Sum of delivered items after exact-row deduplication.",
+                      "carrier_id": "Canonical carrier; null for carrierless fees, UNRESOLVED_CARRIER for an unmapped alias.",
+                      "sub_line_code": "Mapped coverage code, or UNRESOLVED_LOB if the source classification is ambiguous."},
+    rebuild.EXPENSE: {"amount": "USD GL debits less credits, including prior-period adjustments.",
+                      "gl_account": "Chart-of-accounts prefix from the source account.",
+                      "pl_line": "P&L classification from the chart-of-accounts codebook.",
+                      "expense_class": "Operating or non-recurring classification from the account codebook."},
+}
 
 
 def mapping_exceptions(read) -> pd.DataFrame:
@@ -83,12 +94,14 @@ def read_snapshot(raw: bytes) -> pd.DataFrame:
 
 
 def contract(table: str, frame: pd.DataFrame) -> dict:
+    types = {col: "number" for col in REBUILT_TYPES.get(table, ())}
+    required = [col for col in (*GRAINS[table], *types) if col not in ("carrier_id", "written_premium")]
     return {
-        "owner": "Insurance demo snapshots",
+        "owner": "Brokerage Finance" if types else "Insurance demo snapshots",
         "key": GRAINS[table],
-        "not_null": [key for key in GRAINS[table]
-                     if not (table == "fact_revenue_monthly" and key == "carrier_id")],
+        "not_null": required,
+        "types": types,
         "rows": (1, 1_000_000),
-        "max_age_minutes": 7 * 24 * 60,
-        "columns": list(frame.columns),
+        "max_age_minutes": (35 if types else 7) * 24 * 60,
+        "columns": [*GRAINS[table], *types, *FINANCIAL_COLUMNS.get(table, {}), "_data_origin"] if types else list(frame),
     }

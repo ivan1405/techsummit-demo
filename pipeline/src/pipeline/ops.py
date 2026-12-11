@@ -85,8 +85,8 @@ def mark_scheduled(lake: Lake, at: datetime) -> None:
 
 def _source_slas(lake: Lake) -> dict[str, int]:
     if lake.settings.insurance_dir:
-        from .insurance import SOURCES
-        return dict.fromkeys(SOURCES, 24 * 60)
+        from .insurance_rebuild import AMS, GL
+        return {**dict.fromkeys(AMS, 32 * 24 * 60), GL: 35 * 24 * 60}
     return SOURCE_SLAS
 
 
@@ -101,8 +101,9 @@ def delay(lake: Lake, source: str, minutes: int | None = None) -> list[dict]:
     """Simulate a late delivery: the source's last delivery moves back past its SLA (default: three times the SLA)."""
     sla = _check_source(lake, source)
     minutes = int(minutes or 3 * sla)
-    if not 1 <= minutes <= 7 * 24 * 60:
-        raise OpsError("minutes must be between 1 and 10080.")
+    limit = max(7 * 24 * 60, 3 * sla)
+    if not 1 <= minutes <= limit:
+        raise OpsError(f"minutes must be between 1 and {limit}.")
     late = _read(lake, LATE_KEY, {})
     late[source] = (_now() - timedelta(minutes=minutes)).isoformat()
     _write(lake, LATE_KEY, late)

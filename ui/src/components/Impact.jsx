@@ -25,7 +25,7 @@ const EXAMPLES = {
     { type: "add_column", dataset: "gold.carrier_scorecard", column: "carrier_revenue",
       sources: ["gold.fact_revenue_monthly.revenue"], transformation: "SUM(revenue) by carrier" },
   ],
-  "Drop source revenue": [{ type: "remove_column", dataset: "bronze.fact_revenue_monthly_snapshot", column: "revenue" }],
+  "Drop source revenue": [{ type: "remove_column", dataset: "bronze.epic_commissions", column: "AgencyCommission" }],
   "Rename agency president": [{ type: "rename_column", dataset: "bronze.dim_agency_snapshot", column: "agency_president", new_name: "agency_lead" }],
 };
 const STATUS_ORDER = ["broken", "removed", "impacted", "renamed", "modified", "added"];

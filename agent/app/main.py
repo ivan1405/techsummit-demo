@@ -3,6 +3,7 @@
 import asyncio
 import json
 import logging
+from typing import Literal
 
 import httpx
 
@@ -364,6 +365,18 @@ async def run_diff(run_id: str = "", base: str = ""):
 @app.post("/api/runs")
 async def trigger_run():
     return await _pipeline("POST", "/run")
+
+
+class MappingRequest(BaseModel):
+    action: Literal["approve", "reset"]
+    expected_version: str
+
+
+@app.post("/api/insurance/mappings")
+async def change_insurance_mapping(req: MappingRequest):
+    if mcp_tools.role.get() != "analyst" or not MCP_ANALYST_TOKEN:
+        raise HTTPException(403, "Switch to Analyst to review and approve a mapping change.")
+    return await _pipeline("POST", "/insurance/mappings", json=req.model_dump())
 
 
 class ScheduleRequest(BaseModel):

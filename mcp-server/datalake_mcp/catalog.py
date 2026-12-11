@@ -19,7 +19,10 @@ from . import impact, sources
 log = logging.getLogger(__name__)
 
 TABLE_DOCS = {
-    "insurance_mapping_exceptions": "Run-scoped unresolved AMS records and candidate mappings (not applied to snapshots).",
+    "insurance_mapping_exceptions": "Run-scoped unresolved AMS records and candidate mappings awaiting approval.",
+    "insurance_rule_usage": "Exact versioned mapping rules applied to each gold field, by run.",
+    "insurance_reconciliation": "Financial reconciliation against supplied comparison snapshots, in integer cents.",
+    "insurance_mapping_coverage": "Carrier mapping coverage by source system and mapping version.",
     "dim_agency": "Synthetic snapshot. One row per agency, including HQ; geography, deal terms, acquisition and AMS migration dates.",
     "dim_carrier": "Synthetic snapshot. Carrier name, type and preferred-partner status per carrier.",
     "dim_date": "Synthetic snapshot. Monthly reporting calendar; November 2026 is the last closed month.",
@@ -29,9 +32,9 @@ TABLE_DOCS = {
     "fact_carrier_loss_ratio_annual": "Synthetic snapshot. Annual premium and loss ratio by agency and carrier.",
     "fact_client_retention_monthly": "Synthetic snapshot. Client and policy renewal counts by month, agency and line.",
     "fact_headcount_monthly": "Synthetic snapshot. Producers, service staff and total FTE by agency and month.",
-    "fact_operating_expense_monthly": "Synthetic snapshot. Agency and HQ expenses by month and GL account; Operating excludes non-recurring costs.",
+    "fact_operating_expense_monthly": "Rebuilt from synthetic GL debits and credits. Agency and HQ expenses by month and GL account.",
     "fact_producer_monthly": "Synthetic snapshot. Producer book and new business revenue and new policies by month.",
-    "fact_revenue_monthly": "Synthetic snapshot. Monthly commission revenue, premium and policy counts by agency, sub-line, carrier and revenue type.",
+    "fact_revenue_monthly": "Rebuilt from four synthetic AMS deliveries. Monthly revenue, premium and policy counts by agency, sub-line, carrier and revenue type.",
     "lineage_runs": "Lineage. One row per pipeline run.",
     "lineage_jobs": "Lineage. One row per job per run: layer, inputs, outputs, rows in/out/dropped, status.",
     "lineage_outputs": "Lineage. Rows and column count of every dataset written, per job and run.",
@@ -309,8 +312,15 @@ class Catalog:
         if "insurance_mapping_exceptions" in self.tables:
             result["mapping_exceptions"] = self._rows(
                 "SELECT source_dataset, issue, mapping_status, source_code, candidate_mappings, "
-                "integration_suggestion, count(*) AS rows_affected FROM insurance_mapping_exceptions "
+                "integration_suggestion, count(*) AS rows_affected, count(DISTINCT source_record) AS distinct_records FROM insurance_mapping_exceptions "
                 "WHERE _run_id = ? GROUP BY ALL ORDER BY rows_affected DESC, source_dataset, source_code", [run_id])
+        if "insurance_mapping_coverage" in self.tables:
+            result["mapping_coverage"] = self._rows(
+                "SELECT source_system, eligible, unresolved, mapping_version, alias_approved "
+                "FROM insurance_mapping_coverage WHERE _run_id = ? ORDER BY source_system", [run_id])
+            result["reconciliation"] = self._rows(
+                'SELECT * EXCLUDE (_run_id, _processed_at) FROM insurance_reconciliation WHERE _run_id = ? ORDER BY "table"',
+                [run_id])
         return result
 
     def contracts(self, run_id: str | None = None, now: datetime | None = None) -> dict:

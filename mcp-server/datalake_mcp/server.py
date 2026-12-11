@@ -24,7 +24,7 @@ mcp = FastMCP(
     instructions=(
         "Read-only access to the synthetic insurance brokerage demo. Business data lives in gold fact_* "
     "and dim_* tables; the last closed month is November 2026. Raw AMS audit findings are in "
-    "insurance_mapping_exceptions; they do not change the gold snapshots. Lineage and data "
+    "insurance_mapping_exceptions. The rebuilt facts and the ten supplied snapshots have separate provenance. Lineage and data "
         "quality live in lineage_* and data_quality tables, and get_lineage/get_column_lineage explain "
         "where any dataset or column comes from. get_data_dictionary documents every column, and "
         "analyze_change_impact previews how proposed requirements would change lineage. Always call list_tables/describe_table before writing SQL."
@@ -86,7 +86,7 @@ def query(sql: str, ctx: Context, max_rows: int = DEFAULT_MAX_ROWS) -> str:
 def get_lineage(dataset: str = "", run_id: str = "") -> str:
     """Dataset-level lineage graph (nodes, edges, jobs with row counts) for the latest or given run.
 
-    Dataset ids look like 'source.insurance/gold/fact_revenue_monthly.csv', 'bronze.fact_revenue_monthly_snapshot', 'gold.fact_revenue_monthly'.
+    Dataset ids look like 'bronze.epic_commissions', 'silver.epic_commissions', or 'gold.fact_revenue_monthly'.
     Pass a dataset to restrict the graph to its upstream and downstream.
     """
     return _safe(catalog.lineage_graph, dataset or None, run_id or None)

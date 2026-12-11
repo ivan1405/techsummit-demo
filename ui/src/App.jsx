@@ -107,7 +107,7 @@ export default function App() {
         {tab === "lineage" && <Lineage onAsk={ask} />}
         {tab === "dictionary" && <Dictionary onAsk={ask} role={role} />}
         {tab === "impact" && <Impact />}
-        {tab === "quality" && <Quality />}
+        {tab === "quality" && <Quality role={role} />}
         {tab === "runs" && <Runs onAlerts={refreshAlerts} />}
       </main>
       {touring && <Tour onClose={closeTour} onTab={setTab} onAsk={ask} />}

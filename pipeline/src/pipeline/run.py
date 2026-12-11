@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import bronze, contracts, dictionary, gold, insurance, onboarded, ops, silver
+from . import bronze, contracts, dictionary, gold, insurance, insurance_approval as approval
+from . import insurance_rebuild as rebuild, onboarded, ops, silver
 from .config import Settings
 from .lake import Lake
 from .lineage import LineageRecorder
@@ -33,7 +34,8 @@ def _last_landed(lake: Lake, source: str, filename: str) -> tuple[str, int] | No
     return key, bronze.count_records(filename, lake.get_bytes(lake.settings.bronze_bucket, key))
 
 
-def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str = "manual") -> dict:
+def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str = "manual",
+        carrier_csv: bytes | None = None) -> dict:
     settings = settings or Settings()
     lake = lake or Lake(settings)
     lake.ensure_buckets()
@@ -42,27 +44,54 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
     freshness = ops.arrivals(lake, rec.run_id, run_ts)
     late = {f["source"] for f in freshness if f["status"] == "late"}
     processed_at = run_ts.isoformat()
+    scoped = carrier_csv is not None
+    if scoped:
+        try:
+            previous_run = json.loads(lake.get_bytes(settings.gold_bucket, "_manifest.json"))
+        except lake.s3.exceptions.NoSuchKey as exc:
+            raise approval.ApprovalError("Complete a full rebuild before changing a mapping.") from exc
+        if "mapping_versions" not in previous_run:
+            raise approval.ApprovalError("Complete a full rebuild before changing a mapping.")
     log.info("Run %s started", rec.run_id)
 
     log.info("BRONZE: landing raw sources")
-    landed: dict[str, str] = {}
+    landed: dict[str, str] = dict(previous_run["bronze"]) if scoped else {}
     dictionary_rows: list[dict] = []
     contract_rows: list[dict] = []
     source_files = insurance.SOURCES if settings.insurance_dir else bronze.SOURCES
     source_rows = {}
+    insurance_raw = {}
     for source, filename in source_files.items():
+        if scoped and source != approval.MAPPING:
+            if source in {*insurance.AUDIT_SOURCES, *rebuild.CODEBOOKS, f"{rebuild.REVENUE}_snapshot"}:
+                insurance_raw[source] = lake.get_bytes(settings.bronze_bucket, landed[source])
+                source_rows[f"bronze.{source}"] = bronze.count_records(filename, insurance_raw[source])
+            continue
         previous = _last_landed(lake, source, filename) if source in late else None
         source_id = f"source.{f'insurance/{filename}' if settings.insurance_dir else Path(filename).name}"
+        mapping_data = None
+        if settings.insurance_dir and source in rebuild.CODEBOOKS:
+            mapping_data = ((carrier_csv if scoped else approval.active_csv(lake)) if source == approval.MAPPING
+                            else (Path(settings.insurance_dir) / filename).read_bytes())
+            mapping_hash = rebuild.version(mapping_data)
+            source_id += f"@{mapping_hash}"
         description = (f"No new {filename} delivery: reuse the last landed file" if previous
                        else f"Land raw {filename} as-is in the bronze bucket")
         with rec.job(f"bronze_{source}", "bronze", description) as job:
-            key, rows = previous or bronze.ingest_one(
-                lake, settings.insurance_dir or settings.sources_dir, source, run_ts, filename)
+            if mapping_data is not None:
+                key = f"{source}/versions/{mapping_hash}.csv"
+                lake.put_bytes(settings.bronze_bucket, key, mapping_data)
+                rows = bronze.count_records(filename, mapping_data)
+            else:
+                key, rows = previous or bronze.ingest_one(
+                    lake, settings.insurance_dir or settings.sources_dir, source, run_ts, filename)
             job.input(source_id, rows)
             job.output(f"bronze.{source}", rows=rows)
             landed[source] = key
             source_rows[f"bronze.{source}"] = rows
         raw = lake.get_bytes(settings.bronze_bucket, key)
+        if settings.insurance_dir:
+            insurance_raw[source] = raw
         raw_df = bronze.read_frame(filename, raw)
         if source == "ezlynx_commissions" and settings.insurance_dir:
             raw_df["carrier"] = raw_df["carrier"].astype(str)
@@ -70,10 +99,12 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
             f"bronze.{source}", raw_df,
             {c: [(source_id, c, "landed as-is")] for c in raw_df.columns}, rec.run_id)
 
-    specs = onboarded.load(lake)
+    specs = [s for s in onboarded.load(lake) if not scoped or s["feed"] == f"gold.{rebuild.REVENUE}"]
     errors: dict[str, str] = {}
     raw_onboarded: dict[str, pd.DataFrame] = {}
     for spec in specs:
+        if scoped:
+            continue
         name, src = spec["name"], f"source.{onboarded.label(spec)}"
         try:
             with rec.job(f"bronze_{name}", "bronze", f"Land onboarded {onboarded.label(spec)} as delivered") as job:
@@ -93,16 +124,34 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
                                               rec.run_id, onboarded.descriptions(spec, list(raw_df.columns)))
 
     silver_tables: dict[str, pd.DataFrame] = {}
+    mappings = {}
+    versions = {}
     if settings.insurance_dir:
+        for name in rebuild.CODEBOOKS:
+            data = insurance_raw[name]
+            versions[name] = rebuild.version(data)
+            mappings[name] = rebuild.codebook(name, data)
+        for source in rebuild.DELIVERIES:
+            if scoped:
+                if source in rebuild.AMS:
+                    silver_tables[source] = lake.read_parquet(settings.silver_bucket, source)
+                continue
+            columns = rebuild.silver_columns(source)
+            with rec.job(f"silver_{source}", "silver", "Normalize delivered rows and remove exact duplicates") as job:
+                job.input(f"bronze.{source}", source_rows[f"bronze.{source}"])
+                df, drops = rebuild.parse(source, insurance_raw[source])
+                job.dropped({"exact_duplicate": drops})
+                stored = _with_metadata(df, rec.run_id, processed_at, f"s3://{settings.bronze_bucket}/{landed[source]}")
+                lake.write_parquet(settings.silver_bucket, source, stored)
+                job.output(f"silver.{source}", df, columns=columns)
+                silver_tables[source] = df
+            dictionary_rows += dictionary.profile(f"silver.{source}", stored, columns, rec.run_id)
         table = insurance.EXCEPTION_TABLE
         with rec.job(f"audit_{table}", "lineage", "Surface unresolved raw source records without assigning mappings") as job:
             for source in insurance.AUDIT_SOURCES:
                 job.input(f"bronze.{source}", source_rows[f"bronze.{source}"])
 
-            def read_audit_source(source):
-                return lake.get_bytes(settings.bronze_bucket, landed[source])
-
-            df = insurance.mapping_exceptions(read_audit_source)
+            df = insurance.mapping_exceptions(insurance_raw.__getitem__)
             stored = _with_metadata(df, rec.run_id, processed_at)
             lake.append_parquet(settings.lineage_bucket, table, stored)
             job.output(f"lineage.{table}", df)
@@ -131,6 +180,10 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
     onboarded_silver: dict[str, pd.DataFrame] = {}
     for spec in specs:
         name = spec["name"]
+        if scoped:
+            if name in previous_run["onboarded"]:
+                onboarded_silver[name] = lake.read_parquet(settings.silver_bucket, name)
+            continue
         if name not in raw_onboarded:
             continue
         try:
@@ -151,10 +204,14 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
 
     log.info("GOLD: merge and combine into business datasets")
     def snapshot(name):
-        return insurance.read_snapshot(lake.get_bytes(settings.bronze_bucket, landed[f"{name}_snapshot"]))
+        return insurance.read_snapshot(insurance_raw[f"{name}_snapshot"])
 
     if settings.insurance_dir:
-        builders = {name: lambda name=name: snapshot(name) for name in insurance.GRAINS}
+        builders = {name: lambda name=name: snapshot(name) for name in insurance.GRAINS
+                    if not scoped and name not in insurance.REBUILT_TYPES}
+        builders[rebuild.REVENUE] = lambda: rebuild.rebuild_revenue(silver_tables, mappings, gold_tables["dim_line_of_business"])
+        if not scoped:
+            builders[rebuild.EXPENSE] = lambda: rebuild.rebuild_expense(silver_tables, mappings)
     else:
         orders, customers, reviews = (silver_tables[k] for k in ("orders", "customers", "reviews"))
         builders = {
@@ -170,8 +227,19 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
         if spec["name"] in onboarded_silver and spec["feed"].split(".", 1)[1] in builders:
             enrichments.setdefault(spec["feed"], []).append(spec)
     gold_tables: dict[str, pd.DataFrame] = {}
+    if scoped:
+        gold_tables["dim_line_of_business"] = lake.read_parquet(settings.gold_bucket, "dim_line_of_business")
+        available["gold.dim_line_of_business"] = gold_tables["dim_line_of_business"]
+    rule_usage = []
+    reconciliation = []
+    coverage = []
     for name, build in builders.items():
-        if settings.insurance_dir:
+        rebuilt = settings.insurance_dir and name in insurance.REBUILT_TYPES
+        if rebuilt:
+            columns = rebuild.gold_columns(name, versions)
+            inputs = list(dict.fromkeys(src for steps in columns.values() for src, _, _ in steps))
+            description = insurance.REBUILT_DESCRIPTION
+        elif settings.insurance_dir:
             inputs = [f"bronze.{name}_snapshot"]
             description = insurance.DESCRIPTION
         else:
@@ -180,12 +248,28 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
         with rec.job(f"gold_{name}", "gold", description) as job:
             for src in inputs:
                 job.input(src, source_rows[src] if src in source_rows else len(available[src]))
-            df = build()
-            if settings.insurance_dir:
+            if rebuilt:
+                df, mapped = build()
+                df["_data_origin"] = "reconstructed_from_deliveries"
+                rule_usage.extend(rebuild.rule_usage(name, mapped, mappings))
+                if name == rebuild.REVENUE:
+                    approved = (mappings[approval.MAPPING].source_system.eq(approval.SUGGESTION["source_system"])
+                                & mappings[approval.MAPPING].source_carrier.eq(approval.SUGGESTION["source_carrier"])
+                                & mappings[approval.MAPPING].carrier_id.eq(approval.SUGGESTION["carrier_id"])).any()
+                    coverage = [{**row, "mapping_version": versions[approval.MAPPING], "alias_approved": bool(approved)}
+                                for row in rebuild.coverage(mapped)]
+                del mapped
+                reconciliation.append(rebuild.reconciliation(name, df, snapshot(name)))
+                if not reconciliation[-1]["passed"]:
+                    raise ValueError(f"Failed financial reconciliation for {name}: {reconciliation[-1]}")
+                notes = {**insurance.FINANCIAL_COLUMNS[name], "_data_origin": description}
+            elif settings.insurance_dir:
+                df = build()
                 columns = {c: [(inputs[0], c, "direct copy from synthetic snapshot")]
                            for c in df if not c.startswith("_")}
                 notes = {"_data_origin": insurance.DESCRIPTION}
             else:
+                df = build()
                 columns = dict(gold.COLUMN_LINEAGE[name])
                 notes = {}
             for spec in enrichments.get(f"gold.{name}", []):
@@ -208,6 +292,8 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
                                              insurance.contract(name, df) if settings.insurance_dir else None)
 
     for spec in specs:
+        if scoped:
+            continue
         name, feed = spec["name"], spec["feed"]
         if name not in onboarded_silver or feed in enrichments:
             continue
@@ -234,10 +320,34 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
     log.info("LINEAGE: persisting OpenLineage events and lineage tables")
     lake.put_bytes(settings.lineage_bucket, f"events/run_id={rec.run_id}/events.jsonl",
                    "\n".join(json.dumps(e) for e in rec.events).encode())
+    def carry(table, df, key, changed, run_key="run_id"):
+        if scoped:
+            prior = lake.read_parquet(settings.lineage_bucket, table)
+            prior = prior.loc[prior[run_key].eq(previous_run["run_id"]) & ~prior[key].isin(changed)]
+            df = pd.concat([prior.assign(**{run_key: rec.run_id}), df], ignore_index=True)
+        return df
+
+    jobs = {job.name for job in rec.jobs}
     for table, df in rec.tables().items():
+        if "job_name" in df:
+            df = carry(table, df, "job_name", jobs)
         lake.append_parquet(settings.lineage_bucket, table, df)
+    if settings.insurance_dir:
+        for table, rows in [("insurance_rule_usage", rule_usage), ("insurance_reconciliation", reconciliation)]:
+            field, changed = (("target_dataset", [f"gold.{rebuild.REVENUE}"]) if table == "insurance_rule_usage"
+                              else ("table", [rebuild.REVENUE]))
+            reports = carry(table, _with_metadata(pd.DataFrame(rows), rec.run_id, processed_at), field, changed, "_run_id")
+            lake.append_parquet(settings.lineage_bucket, table, reports)
+        lake.append_parquet(settings.lineage_bucket, "insurance_mapping_coverage",
+                            _with_metadata(pd.DataFrame(coverage), rec.run_id, processed_at))
+    if scoped:
+        prior = lake.read_parquet(settings.lineage_bucket, "data_dictionary")
+        updated = {row["dataset"] for row in dictionary_rows}
+        prior = prior.loc[prior.run_id.eq(previous_run["run_id"]) & ~prior.dataset.isin(updated)]
+        dictionary_rows = prior.assign(run_id=rec.run_id).to_dict("records") + dictionary_rows
     lake.append_parquet(settings.lineage_bucket, "data_dictionary", dictionary.table(dictionary.tag_pii(dictionary_rows)))
-    lake.append_parquet(settings.lineage_bucket, "contract_checks", contracts.table(contract_rows))
+    checks = carry("contract_checks", contracts.table(contract_rows), "dataset", [f"gold.{rebuild.REVENUE}"])
+    lake.append_parquet(settings.lineage_bucket, "contract_checks", checks)
     run_alerts = ops.alerts(rec.run_id, freshness, contract_rows, errors)
     lake.append_parquet(settings.lineage_bucket, "source_freshness", ops.table(freshness, ops.FRESHNESS_COLUMNS))
     lake.append_parquet(settings.lineage_bucket, "alerts", ops.table(run_alerts, ops.ALERT_COLUMNS))
@@ -258,6 +368,12 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
         "trigger": trigger,
         "alerts": [{k: a[k] for k in ("severity", "kind", "dataset", "message")} for a in run_alerts],
     }
+    if settings.insurance_dir:
+        summary.update({"mapping_versions": versions, "reconciliation": reports.to_dict("records"), "coverage": coverage,
+                        "scope": "carrier_mapping" if scoped else "full"})
+    if scoped:
+        for name in ("silver", "gold", "onboarded", "onboarding_errors"):
+            summary[name] = {**previous_run[name], **summary[name]}
     lake.put_bytes(settings.gold_bucket, "_manifest.json", json.dumps(summary, indent=2).encode())
     return summary
 
