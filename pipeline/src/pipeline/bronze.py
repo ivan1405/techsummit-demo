@@ -33,10 +33,11 @@ def read_frame(filename: str, data: bytes) -> pd.DataFrame:
     return pd.DataFrame(json.loads(data)).astype("string")
 
 
-def ingest_one(lake: Lake, sources_dir: str, source: str, run_ts: datetime | None = None) -> tuple[str, int]:
+def ingest_one(lake: Lake, sources_dir: str, source: str, run_ts: datetime | None = None,
+               filename: str | None = None) -> tuple[str, int]:
     run_ts = run_ts or datetime.now(timezone.utc)
-    filename = SOURCES[source]
+    filename = filename or SOURCES[source]
     data = (Path(sources_dir) / filename).read_bytes()
-    key = f"{source}/ingested_at={run_ts:%Y%m%dT%H%M%SZ}/{filename}"
+    key = f"{source}/ingested_at={run_ts:%Y%m%dT%H%M%SZ}/{Path(filename).name}"
     lake.put_bytes(lake.settings.bronze_bucket, key, data)
     return key, count_records(filename, data)

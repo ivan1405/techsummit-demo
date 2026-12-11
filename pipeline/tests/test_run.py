@@ -5,6 +5,7 @@ import pytest
 from moto import mock_aws
 
 from pipeline.config import Settings
+from pipeline.insurance import GRAINS
 from pipeline.lake import Lake
 from pipeline.run import run
 
@@ -16,6 +17,37 @@ def lake():
     with mock_aws():
         settings = Settings(sources_dir=str(SOURCES), llm_provider="none", openlineage_url="")
         yield Lake(settings, client=boto3.client("s3", region_name="us-east-1"))
+
+
+def test_insurance_mode_imports_and_labels_synthetic_snapshots():
+    with mock_aws():
+        lake = Lake(Settings(insurance_dir=str(SOURCES.parent / "insurance")),
+                    client=boto3.client("s3", region_name="us-east-1"))
+        summary = run(lake.settings, lake)
+        assert set(summary["gold"]) == set(GRAINS)
+        assert summary["silver"] == {}
+        assert summary["contracts_failed"] == []
+        revenue = lake.read_parquet("gold", "fact_revenue_monthly")
+        assert len(revenue) == 415159
+        assert revenue["_data_origin"].eq("synthetic_snapshot").all()
+        exceptions = lake.read_parquet("lineage", "insurance_mapping_exceptions")
+        assert exceptions["mapping_status"].eq("unresolved").all()
+        fees = exceptions.query("issue == 'Ambiguous fee classification'")
+        assert len(fees) == 1935
+        assert fees["candidate_mappings"].eq("CL-FEE, EB-FEE, PL-FEE").all()
+        assert fees["source_record"].str.contains('"line_detail": null', regex=False).all()
+        alias = exceptions.query("issue == 'Unmapped carrier alias' and source_code == 'Grt Lakes Mutual'")
+        assert not alias.empty and alias["candidate_mappings"].eq("C002").all()
+        premium = exceptions.query("issue == 'Missing written premium'")
+        assert not premium.empty and premium["source_record"].str.contains('"written_prem": ""', regex=False).all()
+        dictionary = lake.read_parquet("lineage", "data_dictionary")
+        president = dictionary.query("dataset == 'gold.dim_agency' and column_name == 'agency_president'").iloc[0]
+        assert president["pii"] == "name"
+        assert president["pii_origin"] == "bronze.dim_agency_snapshot.agency_president"
+        edges = lake.read_parquet("lineage", "lineage_columns")
+        edge = edges.query("target_dataset == 'gold.fact_revenue_monthly' and target_column == 'revenue'").iloc[0]
+        assert edge["source_dataset"] == "bronze.fact_revenue_monthly_snapshot"
+        assert edge["transformation"] == "direct copy from synthetic snapshot"
 
 
 def test_full_pipeline_writes_all_layers_and_lineage(lake):

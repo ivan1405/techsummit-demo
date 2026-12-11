@@ -123,7 +123,7 @@ COLUMNS = ["run_id", "dataset", "layer", "column_name", "position", "data_type",
 
 PII_PATTERNS = {
     "email": re.compile(r"(^|_)e_?mail(_|$)"),
-    "name": re.compile(r"^(full_?name|first_?name|last_?name|surname|customer_name|contact_name|name)$"),
+    "name": re.compile(r"^(full_?name|first_?name|last_?name|surname|customer_name|contact_name|agency_president|name)$"),
     "phone": re.compile(r"(^|_)(phone|mobile|tel)(_|$)"),
     "address": re.compile(r"(^|_)(address|street|postcode|zip_?code)(_|$)"),
     "birth_date": re.compile(r"(^|_)(birth_?date|date_of_birth|dob)(_|$)"),

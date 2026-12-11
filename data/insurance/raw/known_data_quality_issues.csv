@@ -1,0 +1,9 @@
+source_system,issue,rows_affected,description
+Applied Epic,cancellation_chargebacks,1921,TransType CXL negative lines; net to New Business (gold nets them)
+Applied Epic,duplicate_rows,604,Exact duplicate lines re-sent in a later extract
+AMS360,missing_premium,322,written_prem blank; commission present
+AMS360,duplicate_rows,241,Exact duplicate lines re-sent in a later extract
+HawkSoft,unmapped_carrier_alias,207,Carrier 'Grt Lakes Mutual' not in mapping_carrier (should map to C002)
+HawkSoft,duplicate_rows,199,Exact duplicate lines re-sent in a later extract
+EZLynx,coarse_line_codes,22302,line 'commercial'/'health' must be split using line_detail
+GL,prior_period_adjustments,219,Credit lines reverse 10% over-accruals; net debit-credit equals gold

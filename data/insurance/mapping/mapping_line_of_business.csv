@@ -1,0 +1,61 @@
+source_system,source_line_code,source_line_detail,sub_line_code
+Applied Epic,AUTOP,,PL-AUTO
+Applied Epic,HOME,,PL-HOME
+Applied Epic,PUMBR,,PL-UMB
+Applied Epic,CPKG,,CL-PKG
+Applied Epic,WORK,,CL-WC
+Applied Epic,AUTOB,,CL-AUTO
+Applied Epic,CGL,,CL-GL
+Applied Epic,GRPMED,,EB-MED
+Applied Epic,GRPDEN,,EB-ANC
+Applied Epic,LIFE,,LF-LIFE
+Applied Epic,PROG,,SP-PROG
+Applied Epic,FEECONS,,EB-FEE
+Applied Epic,FEESVC,,CL-FEE
+Applied Epic,FEEPOL,,PL-FEE
+Applied Epic,CONTING,,CONT
+AMS360,Private Passenger Auto,,PL-AUTO
+AMS360,Homeowners,,PL-HOME
+AMS360,Personal Umbrella,,PL-UMB
+AMS360,Commercial Package,,CL-PKG
+AMS360,Workers Comp,,CL-WC
+AMS360,Business Auto,,CL-AUTO
+AMS360,General Liability,,CL-GL
+AMS360,Group Health,,EB-MED
+AMS360,Group Dental/Vision/Life,,EB-ANC
+AMS360,Life,,LF-LIFE
+AMS360,Program Business,,SP-PROG
+AMS360,Consulting Fee,,EB-FEE
+AMS360,Service Fee,,CL-FEE
+AMS360,Policy Fee,,PL-FEE
+AMS360,Contingency,,CONT
+HawkSoft,PAUTO,,PL-AUTO
+HawkSoft,PHOME,,PL-HOME
+HawkSoft,PL-UMB,,PL-UMB
+HawkSoft,BOP/PKG,,CL-PKG
+HawkSoft,WC,,CL-WC
+HawkSoft,CL-AUTO,,CL-AUTO
+HawkSoft,CL-GL,,CL-GL
+HawkSoft,MED,,EB-MED
+HawkSoft,ANC,,EB-ANC
+HawkSoft,LF-LIFE,,LF-LIFE
+HawkSoft,SP-PROG,,SP-PROG
+HawkSoft,EB-FEE,,EB-FEE
+HawkSoft,CL-FEE,,CL-FEE
+HawkSoft,PL-FEE,,PL-FEE
+HawkSoft,CONT,,CONT
+EZLynx,auto,,PL-AUTO
+EZLynx,homeowners,,PL-HOME
+EZLynx,umbrella,,PL-UMB
+EZLynx,life,,LF-LIFE
+EZLynx,agency_fee,,PL-FEE
+EZLynx,contingency,,CONT
+EZLynx,commercial,Commercial Package,CL-PKG
+EZLynx,commercial_auto,,CL-AUTO
+EZLynx,workers_comp,,CL-WC
+EZLynx,commercial,General Liability,CL-GL
+EZLynx,other,,SP-PROG
+EZLynx,health,Group Medical,EB-MED
+EZLynx,health,Group Ancillary,EB-ANC
+EZLynx,agency_fee,,EB-FEE
+EZLynx,agency_fee,,CL-FEE

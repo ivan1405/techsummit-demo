@@ -83,15 +83,24 @@ def mark_scheduled(lake: Lake, at: datetime) -> None:
 
 # ---- source deliveries ----------------------------------------------------------------------
 
-def _check_source(source: str) -> None:
-    if source not in SOURCE_SLAS:
-        raise OpsError(f"Unknown source '{source}'. Sources with a delivery SLA: {', '.join(SOURCE_SLAS)}.")
+def _source_slas(lake: Lake) -> dict[str, int]:
+    if lake.settings.insurance_dir:
+        from .insurance import SOURCES
+        return dict.fromkeys(SOURCES, 24 * 60)
+    return SOURCE_SLAS
+
+
+def _check_source(lake: Lake, source: str) -> int:
+    slas = _source_slas(lake)
+    if source not in slas:
+        raise OpsError(f"Unknown source '{source}'. Sources with a delivery SLA: {', '.join(slas)}.")
+    return slas[source]
 
 
 def delay(lake: Lake, source: str, minutes: int | None = None) -> list[dict]:
     """Simulate a late delivery: the source's last delivery moves back past its SLA (default: three times the SLA)."""
-    _check_source(source)
-    minutes = int(minutes or 3 * SOURCE_SLAS[source])
+    sla = _check_source(lake, source)
+    minutes = int(minutes or 3 * sla)
     if not 1 <= minutes <= 7 * 24 * 60:
         raise OpsError("minutes must be between 1 and 10080.")
     late = _read(lake, LATE_KEY, {})
@@ -102,7 +111,7 @@ def delay(lake: Lake, source: str, minutes: int | None = None) -> list[dict]:
 
 def deliver(lake: Lake, source: str) -> list[dict]:
     """End a simulated delay: the source is delivered again from the next run."""
-    _check_source(source)
+    _check_source(lake, source)
     late = _read(lake, LATE_KEY, {})
     late.pop(source, None)
     _write(lake, LATE_KEY, late)
@@ -114,7 +123,7 @@ def arrivals(lake: Lake, run_id: str = "", now: datetime | None = None) -> list[
     now = now or _now()
     late = _read(lake, LATE_KEY, {})
     rows = []
-    for source, sla in SOURCE_SLAS.items():
+    for source, sla in _source_slas(lake).items():
         last = datetime.fromisoformat(late[source]) if source in late else now
         age = round((now - last).total_seconds() / 60, 1)
         rows.append({"run_id": run_id, "source": source, "last_arrival": last.isoformat(), "age_minutes": age,

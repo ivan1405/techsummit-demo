@@ -1,0 +1,865 @@
+producer_id,agency_id,hire_date,termination_date,primary_line_of_business
+P0001,A001,1999-06-01,,Employee Benefits
+P0002,A001,2019-10-01,,Life & Financial Services
+P0003,A001,2006-01-01,,Commercial P&C
+P0004,A002,2004-10-01,,Employee Benefits
+P0005,A002,2015-01-01,,Commercial P&C
+P0006,A003,1994-11-01,,Personal Lines
+P0007,A003,2011-07-01,,Life & Financial Services
+P0008,A004,2013-09-01,,Personal Lines
+P0009,A004,2009-10-01,,Employee Benefits
+P0010,A004,2026-07-01,,Commercial P&C
+P0011,A005,2009-03-01,,Personal Lines
+P0012,A005,1996-12-01,,Personal Lines
+P0013,A006,1992-09-01,,Life & Financial Services
+P0014,A007,2011-04-01,,Personal Lines
+P0015,A007,1994-01-01,,Life & Financial Services
+P0016,A007,1994-05-01,,Commercial P&C
+P0017,A007,2022-09-01,,Commercial P&C
+P0018,A008,2015-03-01,,Personal Lines
+P0019,A008,2005-04-01,,Life & Financial Services
+P0020,A008,2021-05-01,,Employee Benefits
+P0021,A008,2025-12-01,,Life & Financial Services
+P0022,A009,1999-02-01,,Commercial P&C
+P0023,A009,2014-08-01,,Commercial P&C
+P0024,A009,2014-11-01,,Employee Benefits
+P0025,A009,2006-09-01,,Personal Lines
+P0026,A009,2005-08-01,,Commercial P&C
+P0027,A009,1993-01-01,,Commercial P&C
+P0028,A009,2004-09-01,,Life & Financial Services
+P0029,A009,1999-08-01,,Personal Lines
+P0030,A009,2023-09-01,,Commercial P&C
+P0031,A009,2026-01-01,,Commercial P&C
+P0032,A010,2005-10-01,,Personal Lines
+P0033,A010,2015-06-01,,Commercial P&C
+P0034,A010,2008-04-01,,Commercial P&C
+P0035,A010,1998-02-01,,Commercial P&C
+P0036,A011,2020-02-01,,Commercial P&C
+P0037,A012,2006-09-01,,Commercial P&C
+P0038,A013,2012-03-01,,Personal Lines
+P0039,A014,2002-08-01,,Commercial P&C
+P0040,A014,2008-12-01,,Personal Lines
+P0041,A014,2009-08-01,,Personal Lines
+P0042,A014,2003-10-01,,Personal Lines
+P0043,A014,2022-09-01,,Commercial P&C
+P0044,A015,1996-11-01,,Commercial P&C
+P0045,A016,2017-02-01,,Commercial P&C
+P0046,A016,2003-02-01,,Commercial P&C
+P0047,A016,2001-12-01,,Personal Lines
+P0048,A016,1999-02-01,,Commercial P&C
+P0049,A017,1998-02-01,,Personal Lines
+P0050,A017,1992-01-01,,Commercial P&C
+P0051,A017,2014-07-01,,Personal Lines
+P0052,A017,2021-11-01,,Employee Benefits
+P0053,A018,2012-09-01,,Employee Benefits
+P0054,A018,2008-09-01,,Commercial P&C
+P0055,A018,2013-06-01,,Personal Lines
+P0056,A018,2023-09-01,,Employee Benefits
+P0057,A018,2021-06-01,,Employee Benefits
+P0058,A019,1992-04-01,,Employee Benefits
+P0059,A019,1992-12-01,,Commercial P&C
+P0060,A019,1992-09-01,,Personal Lines
+P0061,A019,2022-08-01,,Commercial P&C
+P0062,A019,2026-09-01,,Commercial P&C
+P0063,A020,2020-06-01,,Commercial P&C
+P0064,A021,2001-05-01,,Commercial P&C
+P0065,A021,2017-11-01,,Employee Benefits
+P0066,A021,2009-07-01,,Commercial P&C
+P0067,A021,2017-02-01,,Employee Benefits
+P0068,A021,1992-10-01,,Commercial P&C
+P0069,A021,1993-08-01,,Employee Benefits
+P0070,A021,1998-12-01,,Personal Lines
+P0071,A021,2000-10-01,,Commercial P&C
+P0072,A021,2002-01-01,,Life & Financial Services
+P0073,A021,2022-02-01,,Personal Lines
+P0074,A022,2010-02-01,,Commercial P&C
+P0075,A023,2015-07-01,,Commercial P&C
+P0076,A024,2004-10-01,,Commercial P&C
+P0077,A024,2018-04-01,,Commercial P&C
+P0078,A024,2025-07-01,,Commercial P&C
+P0079,A024,2021-10-01,,Personal Lines
+P0080,A025,1992-06-01,,Commercial P&C
+P0081,A026,2000-06-01,,Employee Benefits
+P0082,A026,1993-05-01,,Life & Financial Services
+P0083,A026,2025-02-01,,Commercial P&C
+P0084,A027,2020-05-01,,Commercial P&C
+P0085,A027,2003-12-01,,Commercial P&C
+P0086,A027,2012-11-01,,Life & Financial Services
+P0087,A027,2011-07-01,,Commercial P&C
+P0088,A027,2001-03-01,,Commercial P&C
+P0089,A027,1997-04-01,,Commercial P&C
+P0090,A028,2013-03-01,,Personal Lines
+P0091,A028,2013-07-01,,Personal Lines
+P0092,A028,1997-12-01,,Commercial P&C
+P0093,A029,1994-02-01,,Commercial P&C
+P0094,A029,2016-05-01,,Personal Lines
+P0095,A029,2023-05-01,,Commercial P&C
+P0096,A030,2013-10-01,,Commercial P&C
+P0097,A030,2004-07-01,,Commercial P&C
+P0098,A030,2014-09-01,,Commercial P&C
+P0099,A031,2018-03-01,,Commercial P&C
+P0100,A031,2000-10-01,,Commercial P&C
+P0101,A031,2006-02-01,,Employee Benefits
+P0102,A031,2023-05-01,,Commercial P&C
+P0103,A032,2000-09-01,,Personal Lines
+P0104,A033,2013-10-01,,Personal Lines
+P0105,A033,2022-04-01,,Personal Lines
+P0106,A034,1999-03-01,,Personal Lines
+P0107,A035,2003-05-01,,Personal Lines
+P0108,A035,2022-08-01,,Personal Lines
+P0109,A036,2010-02-01,,Personal Lines
+P0110,A037,1999-10-01,,Personal Lines
+P0111,A037,2001-03-01,,Personal Lines
+P0112,A038,2014-06-01,,Personal Lines
+P0113,A039,2008-05-01,,Personal Lines
+P0114,A039,2017-06-01,,Personal Lines
+P0115,A040,2007-01-01,,Personal Lines
+P0116,A041,2012-03-01,,Personal Lines
+P0117,A042,2002-07-01,,Personal Lines
+P0118,A042,2024-02-01,,Personal Lines
+P0119,A043,1996-01-01,,Personal Lines
+P0120,A044,2017-08-01,,Personal Lines
+P0121,A045,2010-07-01,,Personal Lines
+P0122,A046,2009-01-01,,Personal Lines
+P0123,A047,2020-12-01,,Personal Lines
+P0124,A047,1997-11-01,,Personal Lines
+P0125,A047,2022-01-01,,Personal Lines
+P0126,A047,2022-05-01,,Personal Lines
+P0127,A048,1992-01-01,,Personal Lines
+P0128,A049,2004-11-01,,Personal Lines
+P0129,A049,1994-09-01,,Personal Lines
+P0130,A050,2015-03-01,,Personal Lines
+P0131,A051,1996-05-01,,Personal Lines
+P0132,A052,2016-10-01,,Personal Lines
+P0133,A052,2010-09-01,,Personal Lines
+P0134,A053,2011-06-01,,Personal Lines
+P0135,A053,1994-07-01,,Personal Lines
+P0136,A054,2012-10-01,,Personal Lines
+P0137,A055,2011-12-01,,Personal Lines
+P0138,A056,2001-12-01,,Personal Lines
+P0139,A057,2008-10-01,,Personal Lines
+P0140,A058,1995-03-01,,Personal Lines
+P0141,A059,2018-11-01,,Commercial P&C
+P0142,A059,2018-02-01,,Commercial P&C
+P0143,A059,2021-09-01,,Commercial P&C
+P0144,A060,2016-06-01,,Commercial P&C
+P0145,A060,2004-12-01,,Commercial P&C
+P0146,A060,2017-11-01,,Commercial P&C
+P0147,A060,2024-04-01,,Employee Benefits
+P0148,A061,1992-12-01,,Personal Lines
+P0149,A061,1993-08-01,,Life & Financial Services
+P0150,A062,2002-05-01,,Employee Benefits
+P0151,A063,2006-11-01,,Personal Lines
+P0152,A063,2015-04-01,,Personal Lines
+P0153,A063,2014-10-01,,Commercial P&C
+P0154,A063,2009-06-01,,Personal Lines
+P0155,A064,2005-04-01,,Commercial P&C
+P0156,A064,1992-10-01,,Personal Lines
+P0157,A064,2024-01-01,,Commercial P&C
+P0158,A065,2015-08-01,,Personal Lines
+P0159,A065,2024-01-01,,Life & Financial Services
+P0160,A066,2002-06-01,,Commercial P&C
+P0161,A067,2008-12-01,,Employee Benefits
+P0162,A067,2019-12-01,,Personal Lines
+P0163,A067,2021-11-01,,Employee Benefits
+P0164,A068,2006-11-01,,Personal Lines
+P0165,A068,2014-07-01,,Employee Benefits
+P0166,A068,2017-08-01,,Commercial P&C
+P0167,A068,1993-03-01,,Commercial P&C
+P0168,A069,1993-04-01,,Employee Benefits
+P0169,A070,2002-03-01,,Commercial P&C
+P0170,A070,2006-12-01,,Commercial P&C
+P0171,A070,2012-04-01,,Commercial P&C
+P0172,A070,1992-06-01,,Life & Financial Services
+P0173,A070,2022-02-01,,Employee Benefits
+P0174,A070,2026-05-01,,Commercial P&C
+P0175,A071,2017-07-01,,Employee Benefits
+P0176,A071,2018-09-01,,Personal Lines
+P0177,A071,2011-01-01,,Commercial P&C
+P0178,A071,1992-11-01,,Employee Benefits
+P0179,A071,2014-08-01,,Personal Lines
+P0180,A071,2018-01-01,,Employee Benefits
+P0181,A072,2015-05-01,,Personal Lines
+P0182,A072,2013-02-01,,Life & Financial Services
+P0183,A072,2010-02-01,,Commercial P&C
+P0184,A073,2019-02-01,,Commercial P&C
+P0185,A073,2024-08-01,,Employee Benefits
+P0186,A074,1992-10-01,,Commercial P&C
+P0187,A074,2019-01-01,,Employee Benefits
+P0188,A075,2007-02-01,,Commercial P&C
+P0189,A075,2020-09-01,,Commercial P&C
+P0190,A075,2005-04-01,,Commercial P&C
+P0191,A075,1992-12-01,,Personal Lines
+P0192,A076,2008-02-01,,Personal Lines
+P0193,A076,1995-01-01,,Personal Lines
+P0194,A076,2015-02-01,,Commercial P&C
+P0195,A076,2024-03-01,,Commercial P&C
+P0196,A077,2013-09-01,,Commercial P&C
+P0197,A078,1994-08-01,,Commercial P&C
+P0198,A078,2011-01-01,,Personal Lines
+P0199,A078,2004-03-01,,Employee Benefits
+P0200,A078,2012-09-01,,Commercial P&C
+P0201,A078,2024-04-01,,Personal Lines
+P0202,A079,2017-09-01,,Life & Financial Services
+P0203,A079,1992-01-01,,Personal Lines
+P0204,A079,2009-10-01,,Commercial P&C
+P0205,A079,2022-08-01,,Life & Financial Services
+P0206,A080,1998-10-01,,Commercial P&C
+P0207,A080,2001-01-01,,Commercial P&C
+P0208,A080,2002-12-01,,Commercial P&C
+P0209,A080,1997-01-01,,Commercial P&C
+P0210,A080,2008-09-01,,Commercial P&C
+P0211,A080,2026-08-01,,Employee Benefits
+P0212,A080,2026-11-01,,Commercial P&C
+P0213,A081,1999-07-01,,Commercial P&C
+P0214,A081,1997-08-01,,Commercial P&C
+P0215,A081,2013-04-01,,Commercial P&C
+P0216,A081,2025-04-01,,Personal Lines
+P0217,A082,2011-09-01,,Employee Benefits
+P0218,A082,2011-12-01,,Personal Lines
+P0219,A083,1996-10-01,,Commercial P&C
+P0220,A083,2005-10-01,,Employee Benefits
+P0221,A083,2006-09-01,,Commercial P&C
+P0222,A083,2005-07-01,,Commercial P&C
+P0223,A083,2018-06-01,,Commercial P&C
+P0224,A083,2023-12-01,,Commercial P&C
+P0225,A084,2018-06-01,,Commercial P&C
+P0226,A085,2012-04-01,,Personal Lines
+P0227,A085,2006-11-01,,Commercial P&C
+P0228,A085,2017-05-01,,Commercial P&C
+P0229,A085,2026-03-01,,Commercial P&C
+P0230,A086,2006-04-01,,Personal Lines
+P0231,A086,2007-04-01,,Commercial P&C
+P0232,A086,1994-01-01,,Commercial P&C
+P0233,A086,2019-10-01,,Personal Lines
+P0234,A086,2008-01-01,,Personal Lines
+P0235,A086,2012-10-01,,Personal Lines
+P0236,A086,2022-07-01,,Life & Financial Services
+P0237,A087,2009-07-01,,Employee Benefits
+P0238,A088,2015-11-01,,Personal Lines
+P0239,A088,2012-10-01,,Commercial P&C
+P0240,A088,2000-08-01,,Commercial P&C
+P0241,A088,1999-12-01,,Commercial P&C
+P0242,A088,2007-05-01,2023-08-01,Commercial P&C
+P0243,A088,2011-03-01,,Personal Lines
+P0244,A088,2025-10-01,,Commercial P&C
+P0245,A088,2023-07-01,,Personal Lines
+P0246,A089,2017-01-01,,Employee Benefits
+P0247,A089,2014-04-01,,Commercial P&C
+P0248,A089,2022-10-01,,Personal Lines
+P0249,A090,2014-12-01,,Employee Benefits
+P0250,A090,2007-11-01,,Commercial P&C
+P0251,A090,2017-05-01,,Personal Lines
+P0252,A090,2024-11-01,,Commercial P&C
+P0253,A091,1995-12-01,,Employee Benefits
+P0254,A092,2009-10-01,,Commercial P&C
+P0255,A093,2015-03-01,,Commercial P&C
+P0256,A093,2007-02-01,,Commercial P&C
+P0257,A093,2025-09-01,,Employee Benefits
+P0258,A093,2023-09-01,,Commercial P&C
+P0259,A093,2022-10-01,,Commercial P&C
+P0260,A094,2009-11-01,,Commercial P&C
+P0261,A094,2003-01-01,,Personal Lines
+P0262,A094,1994-08-01,,Commercial P&C
+P0263,A094,2009-12-01,,Personal Lines
+P0264,A094,2013-06-01,,Employee Benefits
+P0265,A094,2025-06-01,,Life & Financial Services
+P0266,A095,1993-09-01,,Personal Lines
+P0267,A095,1995-06-01,,Personal Lines
+P0268,A096,2014-06-01,,Employee Benefits
+P0269,A096,2007-10-01,,Commercial P&C
+P0270,A096,2019-08-01,,Commercial P&C
+P0271,A096,2003-02-01,,Commercial P&C
+P0272,A096,2003-04-01,,Employee Benefits
+P0273,A096,2020-03-01,,Commercial P&C
+P0274,A096,2024-07-01,,Life & Financial Services
+P0275,A096,2022-08-01,,Employee Benefits
+P0276,A096,2025-04-01,,Personal Lines
+P0277,A097,2010-07-01,,Commercial P&C
+P0278,A098,2007-03-01,,Employee Benefits
+P0279,A098,1993-07-01,,Commercial P&C
+P0280,A098,2014-12-01,,Commercial P&C
+P0281,A098,2019-09-01,,Life & Financial Services
+P0282,A098,2012-09-01,,Personal Lines
+P0283,A098,2000-09-01,,Commercial P&C
+P0284,A098,2026-04-01,,Employee Benefits
+P0285,A099,2005-10-01,,Commercial P&C
+P0286,A100,2003-09-01,,Commercial P&C
+P0287,A101,2006-11-01,,Commercial P&C
+P0288,A101,2001-12-01,,Employee Benefits
+P0289,A102,2019-10-01,,Personal Lines
+P0290,A102,2024-03-01,,Commercial P&C
+P0291,A103,2002-06-01,,Commercial P&C
+P0292,A104,2009-07-01,,Commercial P&C
+P0293,A104,1992-08-01,,Personal Lines
+P0294,A104,2002-11-01,,Commercial P&C
+P0295,A104,2008-06-01,,Life & Financial Services
+P0296,A104,1994-09-01,,Personal Lines
+P0297,A104,1993-08-01,,Life & Financial Services
+P0298,A104,1998-04-01,,Employee Benefits
+P0299,A104,1993-01-01,,Personal Lines
+P0300,A104,2023-06-01,,Personal Lines
+P0301,A104,2023-03-01,,Commercial P&C
+P0302,A105,2007-04-01,,Personal Lines
+P0303,A105,1996-04-01,,Commercial P&C
+P0304,A106,2009-07-01,,Employee Benefits
+P0305,A106,1994-08-01,2023-04-01,Personal Lines
+P0306,A106,2006-07-01,,Personal Lines
+P0307,A107,2001-12-01,,Commercial P&C
+P0308,A108,1995-09-01,,Personal Lines
+P0309,A109,2008-05-01,,Life & Financial Services
+P0310,A109,2020-12-01,,Commercial P&C
+P0311,A109,2017-01-01,,Personal Lines
+P0312,A109,2023-01-01,,Personal Lines
+P0313,A109,2024-10-01,,Employee Benefits
+P0314,A110,2009-01-01,,Employee Benefits
+P0315,A110,2024-09-01,,Commercial P&C
+P0316,A111,2000-07-01,,Commercial P&C
+P0317,A111,1998-05-01,,Personal Lines
+P0318,A112,2016-05-01,2023-05-01,Employee Benefits
+P0319,A113,2013-08-01,2022-10-01,Commercial P&C
+P0320,A113,2015-09-01,,Commercial P&C
+P0321,A114,2020-09-01,,Commercial P&C
+P0322,A115,2002-03-01,,Commercial P&C
+P0323,A115,1997-03-01,,Commercial P&C
+P0324,A115,1999-06-01,,Personal Lines
+P0325,A115,1995-10-01,,Life & Financial Services
+P0326,A115,2000-08-01,,Commercial P&C
+P0327,A115,2025-05-01,,Commercial P&C
+P0328,A116,2004-12-01,,Personal Lines
+P0329,A117,1993-10-01,,Personal Lines
+P0330,A117,2009-04-01,,Commercial P&C
+P0331,A118,1995-02-01,,Personal Lines
+P0332,A118,2009-02-01,,Personal Lines
+P0333,A119,2018-07-01,,Commercial P&C
+P0334,A119,2001-01-01,,Commercial P&C
+P0335,A120,2004-02-01,,Personal Lines
+P0336,A120,2012-03-01,,Personal Lines
+P0337,A120,2019-08-01,2023-11-01,Personal Lines
+P0338,A120,2022-11-01,,Life & Financial Services
+P0339,A121,2003-09-01,,Commercial P&C
+P0340,A121,2000-08-01,,Life & Financial Services
+P0341,A122,2014-01-01,,Personal Lines
+P0342,A122,2010-01-01,,Personal Lines
+P0343,A122,2025-08-01,,Commercial P&C
+P0344,A123,1994-01-01,,Personal Lines
+P0345,A123,2020-01-01,,Commercial P&C
+P0346,A123,2026-09-01,,Life & Financial Services
+P0347,A124,2015-07-01,,Commercial P&C
+P0348,A125,2001-10-01,,Personal Lines
+P0349,A125,2020-11-01,,Personal Lines
+P0350,A125,1998-08-01,,Commercial P&C
+P0351,A125,2005-08-01,,Personal Lines
+P0352,A125,2019-02-01,,Commercial P&C
+P0353,A125,2023-10-01,,Commercial P&C
+P0354,A126,1994-10-01,,Commercial P&C
+P0355,A126,2011-04-01,,Commercial P&C
+P0356,A127,2007-06-01,,Commercial P&C
+P0357,A127,2006-01-01,,Commercial P&C
+P0358,A127,2010-05-01,,Personal Lines
+P0359,A128,2014-07-01,,Personal Lines
+P0360,A128,1997-01-01,,Commercial P&C
+P0361,A128,2007-05-01,,Commercial P&C
+P0362,A128,1996-05-01,,Personal Lines
+P0363,A128,2011-01-01,,Commercial P&C
+P0364,A128,2025-09-01,,Commercial P&C
+P0365,A129,2000-04-01,2023-08-01,Personal Lines
+P0366,A129,2012-01-01,,Commercial P&C
+P0367,A129,2025-12-01,,Commercial P&C
+P0368,A130,2018-07-01,,Commercial P&C
+P0369,A130,2012-11-01,,Personal Lines
+P0370,A130,2013-12-01,,Commercial P&C
+P0371,A130,1995-01-01,,Personal Lines
+P0372,A130,2004-12-01,,Employee Benefits
+P0373,A130,2002-10-01,,Commercial P&C
+P0374,A130,2006-06-01,,Commercial P&C
+P0375,A130,2008-02-01,,Commercial P&C
+P0376,A130,2013-01-01,,Commercial P&C
+P0377,A130,2011-07-01,,Employee Benefits
+P0378,A130,2010-02-01,,Life & Financial Services
+P0379,A130,1993-02-01,,Commercial P&C
+P0380,A130,2014-10-01,,Personal Lines
+P0381,A130,2025-07-01,,Commercial P&C
+P0382,A130,2023-07-01,,Employee Benefits
+P0383,A130,2025-07-01,,Commercial P&C
+P0384,A131,2006-07-01,,Life & Financial Services
+P0385,A131,1998-05-01,,Employee Benefits
+P0386,A131,2014-05-01,,Commercial P&C
+P0387,A131,2018-11-01,,Employee Benefits
+P0388,A131,2016-10-01,,Life & Financial Services
+P0389,A131,2013-08-01,,Personal Lines
+P0390,A131,1994-08-01,,Commercial P&C
+P0391,A131,2005-03-01,,Commercial P&C
+P0392,A131,2017-02-01,,Employee Benefits
+P0393,A132,1992-05-01,,Commercial P&C
+P0394,A132,2019-01-01,,Commercial P&C
+P0395,A132,2009-10-01,,Personal Lines
+P0396,A132,2024-07-01,,Personal Lines
+P0397,A132,2025-05-01,,Personal Lines
+P0398,A132,2025-07-01,,Commercial P&C
+P0399,A133,1995-08-01,,Commercial P&C
+P0400,A134,1993-07-01,2023-10-01,Commercial P&C
+P0401,A135,1998-09-01,,Personal Lines
+P0402,A136,2015-07-01,,Commercial P&C
+P0403,A137,2010-11-01,2023-06-01,Commercial P&C
+P0404,A137,2007-06-01,,Personal Lines
+P0405,A138,2009-06-01,,Personal Lines
+P0406,A139,1998-09-01,2023-11-01,Commercial P&C
+P0407,A139,2017-08-01,,Commercial P&C
+P0408,A140,2006-11-01,,Commercial P&C
+P0409,A140,2020-11-01,,Personal Lines
+P0410,A140,2024-02-01,,Personal Lines
+P0411,A141,1992-04-01,,Personal Lines
+P0412,A141,2017-10-01,2023-11-01,Commercial P&C
+P0413,A142,2015-01-01,,Employee Benefits
+P0414,A142,2026-08-01,,Personal Lines
+P0415,A143,2001-10-01,,Commercial P&C
+P0416,A143,1994-04-01,,Commercial P&C
+P0417,A143,2000-04-01,,Employee Benefits
+P0418,A143,1993-04-01,,Employee Benefits
+P0419,A143,2006-02-01,,Commercial P&C
+P0420,A143,2023-06-01,,Personal Lines
+P0421,A143,2024-03-01,,Commercial P&C
+P0422,A144,2014-12-01,,Personal Lines
+P0423,A144,2000-07-01,,Commercial P&C
+P0424,A144,2007-05-01,,Commercial P&C
+P0425,A144,2001-12-01,,Commercial P&C
+P0426,A144,2002-02-01,,Commercial P&C
+P0427,A144,1992-02-01,,Commercial P&C
+P0428,A144,2002-01-01,,Commercial P&C
+P0429,A145,1992-10-01,,Employee Benefits
+P0430,A145,2000-11-01,,Commercial P&C
+P0431,A145,2007-04-01,,Personal Lines
+P0432,A146,2011-03-01,,Personal Lines
+P0433,A146,1995-02-01,,Life & Financial Services
+P0434,A146,2006-12-01,,Commercial P&C
+P0435,A146,2003-09-01,,Personal Lines
+P0436,A146,2026-02-01,,Life & Financial Services
+P0437,A147,2013-12-01,,Personal Lines
+P0438,A147,1992-05-01,,Personal Lines
+P0439,A148,2001-08-01,,Commercial P&C
+P0440,A148,2012-09-01,,Employee Benefits
+P0441,A148,2007-07-01,,Commercial P&C
+P0442,A149,2004-10-01,,Personal Lines
+P0443,A149,1993-02-01,,Commercial P&C
+P0444,A149,1995-06-01,,Commercial P&C
+P0445,A149,2015-10-01,,Commercial P&C
+P0446,A149,2005-02-01,,Employee Benefits
+P0447,A149,2003-02-01,,Personal Lines
+P0448,A149,2016-12-01,,Commercial P&C
+P0449,A149,2017-01-01,,Personal Lines
+P0450,A149,2012-07-01,,Personal Lines
+P0451,A149,1997-08-01,,Commercial P&C
+P0452,A149,2025-01-01,,Employee Benefits
+P0453,A149,2023-06-01,,Personal Lines
+P0454,A149,2024-06-01,,Commercial P&C
+P0455,A149,2026-06-01,,Commercial P&C
+P0456,A149,2025-02-01,,Life & Financial Services
+P0457,A149,2026-02-01,,Employee Benefits
+P0458,A149,2023-08-01,,Personal Lines
+P0459,A150,2013-07-01,2024-10-01,Commercial P&C
+P0460,A151,2004-01-01,,Commercial P&C
+P0461,A151,2020-08-01,,Commercial P&C
+P0462,A151,1999-12-01,,Commercial P&C
+P0463,A151,2024-11-01,,Employee Benefits
+P0464,A152,2017-01-01,,Personal Lines
+P0465,A152,2001-02-01,,Commercial P&C
+P0466,A152,2015-10-01,,Personal Lines
+P0467,A153,1993-10-01,,Life & Financial Services
+P0468,A153,2014-05-01,,Life & Financial Services
+P0469,A153,2003-08-01,,Personal Lines
+P0470,A153,2008-04-01,,Personal Lines
+P0471,A153,2026-02-01,,Personal Lines
+P0472,A153,2025-01-01,,Personal Lines
+P0473,A154,2007-01-01,,Personal Lines
+P0474,A154,2002-01-01,,Commercial P&C
+P0475,A154,2014-12-01,,Personal Lines
+P0476,A154,2010-12-01,,Commercial P&C
+P0477,A154,2025-06-01,,Commercial P&C
+P0478,A154,2023-10-01,,Commercial P&C
+P0479,A154,2026-02-01,,Commercial P&C
+P0480,A155,2010-11-01,,Commercial P&C
+P0481,A155,2018-09-01,,Personal Lines
+P0482,A156,2015-08-01,,Commercial P&C
+P0483,A156,1994-10-01,,Life & Financial Services
+P0484,A156,2016-02-01,,Commercial P&C
+P0485,A157,1997-08-01,,Personal Lines
+P0486,A157,2025-07-01,,Personal Lines
+P0487,A158,2005-05-01,,Life & Financial Services
+P0488,A158,2004-05-01,2024-01-01,Commercial P&C
+P0489,A158,2006-01-01,,Employee Benefits
+P0490,A159,2015-03-01,2025-02-01,Life & Financial Services
+P0491,A159,2012-01-01,,Commercial P&C
+P0492,A160,2000-02-01,,Employee Benefits
+P0493,A160,2020-01-01,,Personal Lines
+P0494,A160,2010-07-01,,Employee Benefits
+P0495,A160,1999-12-01,,Employee Benefits
+P0496,A160,2024-10-01,,Commercial P&C
+P0497,A161,2000-02-01,,Personal Lines
+P0498,A162,2002-07-01,,Life & Financial Services
+P0499,A162,2014-06-01,,Employee Benefits
+P0500,A162,2025-06-01,,Personal Lines
+P0501,A163,2011-05-01,,Employee Benefits
+P0502,A163,2001-08-01,,Commercial P&C
+P0503,A163,1998-01-01,,Employee Benefits
+P0504,A163,2025-12-01,,Commercial P&C
+P0505,A164,2020-05-01,,Employee Benefits
+P0506,A165,2019-10-01,,Commercial P&C
+P0507,A165,1995-11-01,,Commercial P&C
+P0508,A166,2006-06-01,,Employee Benefits
+P0509,A166,2002-10-01,,Personal Lines
+P0510,A166,2008-04-01,,Life & Financial Services
+P0511,A166,2009-04-01,,Life & Financial Services
+P0512,A166,2008-08-01,,Life & Financial Services
+P0513,A166,2020-02-01,,Commercial P&C
+P0514,A166,1996-08-01,,Employee Benefits
+P0515,A166,2003-01-01,,Personal Lines
+P0516,A166,2019-12-01,,Commercial P&C
+P0517,A166,1995-08-01,,Personal Lines
+P0518,A166,2002-03-01,,Personal Lines
+P0519,A166,2006-04-01,,Commercial P&C
+P0520,A166,1995-11-01,,Commercial P&C
+P0521,A166,1993-01-01,,Commercial P&C
+P0522,A166,2001-07-01,,Commercial P&C
+P0523,A166,1995-10-01,,Personal Lines
+P0524,A166,2025-10-01,,Personal Lines
+P0525,A166,2025-03-01,,Personal Lines
+P0526,A166,2026-09-01,,Personal Lines
+P0527,A166,2025-06-01,,Life & Financial Services
+P0528,A166,2025-05-01,,Employee Benefits
+P0529,A167,2003-11-01,,Employee Benefits
+P0530,A167,2001-02-01,,Employee Benefits
+P0531,A167,2025-06-01,,Employee Benefits
+P0532,A168,2012-08-01,,Commercial P&C
+P0533,A168,2018-10-01,,Personal Lines
+P0534,A169,1995-05-01,,Commercial P&C
+P0535,A169,2009-11-01,,Commercial P&C
+P0536,A169,2010-09-01,,Personal Lines
+P0537,A169,2018-09-01,,Commercial P&C
+P0538,A169,2026-06-01,,Personal Lines
+P0539,A170,1997-02-01,,Personal Lines
+P0540,A171,1995-11-01,,Personal Lines
+P0541,A171,1992-08-01,,Life & Financial Services
+P0542,A171,2025-10-01,,Employee Benefits
+P0543,A172,1995-10-01,,Life & Financial Services
+P0544,A173,1997-01-01,,Commercial P&C
+P0545,A173,2015-03-01,,Life & Financial Services
+P0546,A173,2025-01-01,,Employee Benefits
+P0547,A174,2020-05-01,,Commercial P&C
+P0548,A174,2002-02-01,,Personal Lines
+P0549,A174,2010-05-01,2024-12-01,Commercial P&C
+P0550,A174,1999-04-01,,Personal Lines
+P0551,A174,2007-01-01,,Employee Benefits
+P0552,A175,1998-03-01,,Employee Benefits
+P0553,A176,2020-04-01,,Personal Lines
+P0554,A176,2019-12-01,,Commercial P&C
+P0555,A176,2013-06-01,,Commercial P&C
+P0556,A176,2005-09-01,,Commercial P&C
+P0557,A177,2018-06-01,,Commercial P&C
+P0558,A177,2019-07-01,,Personal Lines
+P0559,A177,2012-01-01,,Personal Lines
+P0560,A177,2025-04-01,,Employee Benefits
+P0561,A177,2026-07-01,,Commercial P&C
+P0562,A178,2020-04-01,,Life & Financial Services
+P0563,A178,2007-11-01,,Life & Financial Services
+P0564,A179,2009-05-01,,Commercial P&C
+P0565,A179,1996-03-01,,Personal Lines
+P0566,A179,2009-04-01,,Employee Benefits
+P0567,A179,2011-12-01,,Commercial P&C
+P0568,A179,2006-05-01,,Employee Benefits
+P0569,A179,2009-01-01,,Life & Financial Services
+P0570,A179,2006-11-01,,Personal Lines
+P0571,A179,2026-11-01,,Commercial P&C
+P0572,A179,2024-03-01,,Commercial P&C
+P0573,A180,2005-04-01,,Commercial P&C
+P0574,A180,2019-08-01,,Personal Lines
+P0575,A181,1998-06-01,,Personal Lines
+P0576,A181,2013-04-01,,Commercial P&C
+P0577,A181,2024-12-01,,Employee Benefits
+P0578,A182,1996-02-01,,Commercial P&C
+P0579,A182,2013-04-01,,Commercial P&C
+P0580,A182,2006-10-01,,Personal Lines
+P0581,A182,2015-07-01,,Life & Financial Services
+P0582,A182,2025-10-01,,Commercial P&C
+P0583,A183,2004-05-01,,Life & Financial Services
+P0584,A184,2018-03-01,,Commercial P&C
+P0585,A184,2014-09-01,,Life & Financial Services
+P0586,A184,1994-06-01,,Employee Benefits
+P0587,A184,1995-01-01,,Life & Financial Services
+P0588,A184,2008-10-01,,Commercial P&C
+P0589,A184,1994-03-01,,Commercial P&C
+P0590,A184,2008-10-01,,Personal Lines
+P0591,A184,2002-05-01,,Employee Benefits
+P0592,A184,1997-10-01,,Personal Lines
+P0593,A184,2002-08-01,,Employee Benefits
+P0594,A185,2002-02-01,,Commercial P&C
+P0595,A185,2000-04-01,,Commercial P&C
+P0596,A185,2012-05-01,,Commercial P&C
+P0597,A185,2016-10-01,,Life & Financial Services
+P0598,A185,2026-06-01,,Personal Lines
+P0599,A185,2024-12-01,,Life & Financial Services
+P0600,A186,1998-04-01,,Personal Lines
+P0601,A186,2019-05-01,,Personal Lines
+P0602,A186,2020-09-01,,Life & Financial Services
+P0603,A186,2008-09-01,,Commercial P&C
+P0604,A186,2007-03-01,,Employee Benefits
+P0605,A186,2000-05-01,,Commercial P&C
+P0606,A186,2015-08-01,,Commercial P&C
+P0607,A186,2018-09-01,,Personal Lines
+P0608,A186,1998-11-01,,Commercial P&C
+P0609,A186,1994-12-01,,Personal Lines
+P0610,A186,2006-03-01,,Commercial P&C
+P0611,A186,1998-07-01,,Commercial P&C
+P0612,A186,2011-05-01,,Personal Lines
+P0613,A186,1999-06-01,,Personal Lines
+P0614,A186,2025-12-01,,Commercial P&C
+P0615,A186,2026-03-01,,Commercial P&C
+P0616,A186,2024-02-01,,Employee Benefits
+P0617,A187,2015-06-01,,Commercial P&C
+P0618,A187,2006-02-01,,Life & Financial Services
+P0619,A187,1992-08-01,,Commercial P&C
+P0620,A187,2013-08-01,,Personal Lines
+P0621,A188,2000-04-01,,Employee Benefits
+P0622,A188,2024-02-01,,Personal Lines
+P0623,A189,2020-11-01,,Employee Benefits
+P0624,A189,2005-09-01,,Commercial P&C
+P0625,A189,2010-05-01,,Employee Benefits
+P0626,A190,1993-05-01,,Commercial P&C
+P0627,A190,2017-03-01,,Commercial P&C
+P0628,A191,1993-02-01,,Life & Financial Services
+P0629,A191,2013-02-01,,Personal Lines
+P0630,A191,1994-12-01,,Commercial P&C
+P0631,A191,1994-01-01,,Personal Lines
+P0632,A191,2014-11-01,,Commercial P&C
+P0633,A191,2002-08-01,,Personal Lines
+P0634,A191,2025-04-01,,Commercial P&C
+P0635,A191,2025-10-01,,Life & Financial Services
+P0636,A192,1996-05-01,,Personal Lines
+P0637,A192,2017-11-01,,Personal Lines
+P0638,A193,2006-07-01,,Life & Financial Services
+P0639,A193,2017-05-01,,Personal Lines
+P0640,A193,2010-02-01,,Life & Financial Services
+P0641,A193,2006-07-01,,Employee Benefits
+P0642,A193,2005-06-01,,Commercial P&C
+P0643,A193,2006-10-01,,Life & Financial Services
+P0644,A193,2004-08-01,,Life & Financial Services
+P0645,A193,2025-03-01,,Life & Financial Services
+P0646,A193,2025-06-01,,Employee Benefits
+P0647,A194,1992-11-01,,Commercial P&C
+P0648,A194,2004-09-01,,Employee Benefits
+P0649,A194,1992-10-01,,Personal Lines
+P0650,A194,2012-02-01,,Personal Lines
+P0651,A194,2013-06-01,,Commercial P&C
+P0652,A194,2016-10-01,,Commercial P&C
+P0653,A194,2026-06-01,,Commercial P&C
+P0654,A195,1993-02-01,,Personal Lines
+P0655,A195,2011-02-01,,Personal Lines
+P0656,A195,1994-12-01,,Commercial P&C
+P0657,A195,2018-07-01,,Commercial P&C
+P0658,A195,2024-08-01,,Commercial P&C
+P0659,A195,2026-09-01,,Employee Benefits
+P0660,A195,2025-09-01,,Commercial P&C
+P0661,A196,2012-12-01,,Personal Lines
+P0662,A196,2008-09-01,,Personal Lines
+P0663,A197,2014-03-01,,Commercial P&C
+P0664,A198,2005-11-01,,Personal Lines
+P0665,A198,1995-01-01,,Personal Lines
+P0666,A198,2013-10-01,,Personal Lines
+P0667,A198,2003-06-01,,Employee Benefits
+P0668,A198,2025-09-01,,Personal Lines
+P0669,A199,1992-12-01,,Commercial P&C
+P0670,A200,2007-06-01,,Employee Benefits
+P0671,A200,2003-09-01,,Personal Lines
+P0672,A200,2011-07-01,,Employee Benefits
+P0673,A200,1998-12-01,,Commercial P&C
+P0674,A200,2001-07-01,,Employee Benefits
+P0675,A200,2012-07-01,,Commercial P&C
+P0676,A200,2016-03-01,,Personal Lines
+P0677,A200,2010-01-01,,Personal Lines
+P0678,A200,2009-02-01,,Personal Lines
+P0679,A201,1993-01-01,,Employee Benefits
+P0680,A201,2026-11-01,,Commercial P&C
+P0681,A202,1992-07-01,,Life & Financial Services
+P0682,A202,2003-09-01,,Commercial P&C
+P0683,A202,2010-10-01,,Commercial P&C
+P0684,A202,2012-05-01,,Commercial P&C
+P0685,A203,2008-08-01,,Personal Lines
+P0686,A203,2015-06-01,,Personal Lines
+P0687,A203,2015-06-01,,Personal Lines
+P0688,A203,1996-03-01,,Employee Benefits
+P0689,A203,1994-09-01,,Personal Lines
+P0690,A203,2009-03-01,,Personal Lines
+P0691,A203,2008-09-01,,Commercial P&C
+P0692,A203,2026-08-01,,Commercial P&C
+P0693,A204,2010-06-01,,Employee Benefits
+P0694,A205,2015-05-01,,Commercial P&C
+P0695,A205,1994-03-01,,Commercial P&C
+P0696,A205,2011-03-01,,Personal Lines
+P0697,A205,2026-02-01,,Personal Lines
+P0698,A206,2019-06-01,,Personal Lines
+P0699,A207,2019-05-01,,Commercial P&C
+P0700,A207,1993-02-01,,Personal Lines
+P0701,A207,2006-08-01,,Commercial P&C
+P0702,A208,2005-10-01,,Life & Financial Services
+P0703,A208,2026-08-01,,Life & Financial Services
+P0704,A209,2002-06-01,,Commercial P&C
+P0705,A209,2001-09-01,,Commercial P&C
+P0706,A209,2011-11-01,,Commercial P&C
+P0707,A209,2026-10-01,,Commercial P&C
+P0708,A210,1995-07-01,,Employee Benefits
+P0709,A210,1994-07-01,,Personal Lines
+P0710,A211,1993-12-01,,Commercial P&C
+P0711,A211,2006-09-01,,Life & Financial Services
+P0712,A211,2004-04-01,,Personal Lines
+P0713,A211,2003-01-01,,Commercial P&C
+P0714,A211,2002-06-01,,Commercial P&C
+P0715,A211,2018-05-01,,Personal Lines
+P0716,A211,2007-07-01,,Employee Benefits
+P0717,A212,2018-12-01,,Life & Financial Services
+P0718,A212,2025-10-01,,Personal Lines
+P0719,A213,2008-06-01,,Commercial P&C
+P0720,A214,1994-04-01,,Personal Lines
+P0721,A214,2010-06-01,,Life & Financial Services
+P0722,A214,1996-10-01,,Personal Lines
+P0723,A214,2009-05-01,,Commercial P&C
+P0724,A215,2007-09-01,,Commercial P&C
+P0725,A215,2014-08-01,,Commercial P&C
+P0726,A215,2002-01-01,,Commercial P&C
+P0727,A215,1997-02-01,,Life & Financial Services
+P0728,A215,2020-10-01,,Employee Benefits
+P0729,A215,1997-10-01,,Commercial P&C
+P0730,A215,1993-06-01,,Commercial P&C
+P0731,A215,1993-01-01,,Commercial P&C
+P0732,A215,2007-02-01,,Life & Financial Services
+P0733,A215,2012-09-01,,Personal Lines
+P0734,A215,1998-12-01,,Employee Benefits
+P0735,A215,2019-05-01,,Personal Lines
+P0736,A215,2016-09-01,,Employee Benefits
+P0737,A215,2015-04-01,,Commercial P&C
+P0738,A215,2000-06-01,,Commercial P&C
+P0739,A215,2003-02-01,,Commercial P&C
+P0740,A215,2020-10-01,,Personal Lines
+P0741,A215,2010-03-01,,Personal Lines
+P0742,A215,2007-08-01,,Personal Lines
+P0743,A215,2020-06-01,,Employee Benefits
+P0744,A215,2025-04-01,,Life & Financial Services
+P0745,A215,2026-04-01,,Commercial P&C
+P0746,A215,2025-07-01,,Personal Lines
+P0747,A215,2026-06-01,,Commercial P&C
+P0748,A215,2026-06-01,,Commercial P&C
+P0749,A216,1995-03-01,,Employee Benefits
+P0750,A217,2012-05-01,,Life & Financial Services
+P0751,A218,1998-09-01,,Commercial P&C
+P0752,A218,2001-09-01,,Commercial P&C
+P0753,A218,2026-02-01,,Personal Lines
+P0754,A218,2026-08-01,,Commercial P&C
+P0755,A219,2002-06-01,,Employee Benefits
+P0756,A220,2004-10-01,,Commercial P&C
+P0757,A220,2009-09-01,,Life & Financial Services
+P0758,A220,2015-09-01,,Employee Benefits
+P0759,A220,1999-03-01,,Employee Benefits
+P0760,A220,2001-12-01,,Personal Lines
+P0761,A220,2011-02-01,,Commercial P&C
+P0762,A220,2012-12-01,,Employee Benefits
+P0763,A220,2005-04-01,,Commercial P&C
+P0764,A220,1994-03-01,,Employee Benefits
+P0765,A220,2025-11-01,,Commercial P&C
+P0766,A220,2026-07-01,,Employee Benefits
+P0767,A221,1999-12-01,,Commercial P&C
+P0768,A221,2017-04-01,,Commercial P&C
+P0769,A221,2001-01-01,,Commercial P&C
+P0770,A221,2026-11-01,,Personal Lines
+P0771,A221,2025-12-01,,Commercial P&C
+P0772,A222,1999-04-01,,Commercial P&C
+P0773,A222,1993-01-01,,Life & Financial Services
+P0774,A223,1998-11-01,,Commercial P&C
+P0775,A223,2010-11-01,,Commercial P&C
+P0776,A223,2020-07-01,,Commercial P&C
+P0777,A223,1992-10-01,,Employee Benefits
+P0778,A223,2011-08-01,,Life & Financial Services
+P0779,A223,1997-02-01,,Personal Lines
+P0780,A223,2011-04-01,,Commercial P&C
+P0781,A223,2001-04-01,,Personal Lines
+P0782,A223,1998-03-01,,Personal Lines
+P0783,A223,1997-07-01,,Commercial P&C
+P0784,A223,2016-01-01,,Personal Lines
+P0785,A223,2001-05-01,,Personal Lines
+P0786,A223,2004-11-01,,Personal Lines
+P0787,A223,2016-04-01,,Life & Financial Services
+P0788,A223,1995-03-01,,Commercial P&C
+P0789,A223,2019-06-01,,Employee Benefits
+P0790,A223,2000-05-01,,Commercial P&C
+P0791,A223,2011-08-01,,Personal Lines
+P0792,A223,2010-03-01,,Life & Financial Services
+P0793,A223,2005-10-01,,Commercial P&C
+P0794,A223,2010-02-01,,Commercial P&C
+P0795,A223,2026-09-01,,Personal Lines
+P0796,A224,2002-04-01,,Commercial P&C
+P0797,A225,2004-04-01,,Commercial P&C
+P0798,A225,1994-07-01,,Employee Benefits
+P0799,A226,1993-02-01,,Commercial P&C
+P0800,A226,2025-04-01,,Life & Financial Services
+P0801,A226,2025-06-01,,Commercial P&C
+P0802,A226,2025-08-01,,Personal Lines
+P0803,A227,2000-08-01,,Life & Financial Services
+P0804,A227,2011-08-01,,Commercial P&C
+P0805,A227,1996-02-01,,Personal Lines
+P0806,A228,2019-07-01,,Personal Lines
+P0807,A229,2013-03-01,,Commercial P&C
+P0808,A229,2019-06-01,,Personal Lines
+P0809,A230,2019-07-01,,Employee Benefits
+P0810,A230,2019-03-01,,Life & Financial Services
+P0811,A230,2013-04-01,,Personal Lines
+P0812,A230,2025-12-01,,Personal Lines
+P0813,A231,2009-11-01,,Commercial P&C
+P0814,A231,2026-09-01,,Personal Lines
+P0815,A232,1999-03-01,,Commercial P&C
+P0816,A232,2006-04-01,,Personal Lines
+P0817,A232,1993-07-01,,Commercial P&C
+P0818,A232,2026-11-01,,Personal Lines
+P0819,A233,2003-11-01,,Life & Financial Services
+P0820,A233,2005-01-01,,Personal Lines
+P0821,A233,2019-03-01,,Commercial P&C
+P0822,A234,1996-04-01,,Commercial P&C
+P0823,A235,2019-09-01,,Commercial P&C
+P0824,A236,1992-06-01,,Employee Benefits
+P0825,A237,2009-02-01,,Commercial P&C
+P0826,A237,2001-05-01,,Life & Financial Services
+P0827,A237,2009-01-01,,Commercial P&C
+P0828,A237,2026-06-01,,Employee Benefits
+P0829,A237,2026-05-01,,Life & Financial Services
+P0830,A237,2026-06-01,,Personal Lines
+P0831,A237,2026-05-01,,Personal Lines
+P0832,A238,2020-12-01,,Life & Financial Services
+P0833,A239,2007-08-01,,Personal Lines
+P0834,A239,2004-03-01,,Commercial P&C
+P0835,A240,1994-06-01,,Commercial P&C
+P0836,A240,2013-07-01,,Commercial P&C
+P0837,A241,2018-04-01,,Personal Lines
+P0838,A241,2002-11-01,,Employee Benefits
+P0839,A242,1998-10-01,,Life & Financial Services
+P0840,A242,2006-09-01,,Personal Lines
+P0841,A243,2013-12-01,,Commercial P&C
+P0842,A243,1996-12-01,,Employee Benefits
+P0843,A244,1994-04-01,,Commercial P&C
+P0844,A244,1994-10-01,,Personal Lines
+P0845,A244,2026-10-01,,Commercial P&C
+P0846,A245,2001-08-01,,Personal Lines
+P0847,A246,2012-02-01,,Life & Financial Services
+P0848,A246,1996-06-01,,Commercial P&C
+P0849,A246,2000-09-01,,Life & Financial Services
+P0850,A246,2014-10-01,,Employee Benefits
+P0851,A246,1999-10-01,,Personal Lines
+P0852,A246,2000-06-01,,Commercial P&C
+P0853,A246,2026-09-01,,Life & Financial Services
+P0854,A246,2026-07-01,,Personal Lines
+P0855,A246,2026-10-01,,Life & Financial Services
+P0856,A247,2005-10-01,,Personal Lines
+P0857,A248,2017-08-01,,Personal Lines
+P0858,A248,1995-02-01,,Commercial P&C
+P0859,A249,2007-02-01,,Personal Lines
+P0860,A250,2018-04-01,,Commercial P&C
+P0861,A250,2010-09-01,,Personal Lines
+P0862,A250,2002-03-01,,Commercial P&C
+P0863,A250,1999-01-01,,Personal Lines
+P0864,A251,2008-02-01,,Commercial P&C

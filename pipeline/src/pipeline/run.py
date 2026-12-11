@@ -3,10 +3,11 @@
 import json
 import logging
 from datetime import datetime, timezone
+from pathlib import Path
 
 import pandas as pd
 
-from . import bronze, contracts, dictionary, gold, onboarded, ops, silver
+from . import bronze, contracts, dictionary, gold, insurance, onboarded, ops, silver
 from .config import Settings
 from .lake import Lake
 from .lineage import LineageRecorder
@@ -23,13 +24,13 @@ def _with_metadata(df: pd.DataFrame, run_id: str, processed_at: str, source_uri:
     return df
 
 
-def _last_landed(lake: Lake, source: str) -> tuple[str, int] | None:
+def _last_landed(lake: Lake, source: str, filename: str) -> tuple[str, int] | None:
     """The newest bronze file of a core source and its record count, if one was landed before."""
     try:
         key = lake.latest_key(lake.settings.bronze_bucket, f"{source}/")
     except FileNotFoundError:
         return None
-    return key, bronze.count_records(bronze.SOURCES[source], lake.get_bytes(lake.settings.bronze_bucket, key))
+    return key, bronze.count_records(filename, lake.get_bytes(lake.settings.bronze_bucket, key))
 
 
 def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str = "manual") -> dict:
@@ -47,19 +48,27 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
     landed: dict[str, str] = {}
     dictionary_rows: list[dict] = []
     contract_rows: list[dict] = []
-    for source, filename in bronze.SOURCES.items():
-        previous = _last_landed(lake, source) if source in late else None
+    source_files = insurance.SOURCES if settings.insurance_dir else bronze.SOURCES
+    source_rows = {}
+    for source, filename in source_files.items():
+        previous = _last_landed(lake, source, filename) if source in late else None
+        source_id = f"source.{f'insurance/{filename}' if settings.insurance_dir else Path(filename).name}"
         description = (f"No new {filename} delivery: reuse the last landed file" if previous
                        else f"Land raw {filename} as-is in the bronze bucket")
         with rec.job(f"bronze_{source}", "bronze", description) as job:
-            key, rows = previous or bronze.ingest_one(lake, settings.sources_dir, source, run_ts)
-            job.input(f"source.{filename}", rows)
+            key, rows = previous or bronze.ingest_one(
+                lake, settings.insurance_dir or settings.sources_dir, source, run_ts, filename)
+            job.input(source_id, rows)
             job.output(f"bronze.{source}", rows=rows)
             landed[source] = key
-        raw_df = bronze.read_frame(filename, lake.get_bytes(settings.bronze_bucket, key))
+            source_rows[f"bronze.{source}"] = rows
+        raw = lake.get_bytes(settings.bronze_bucket, key)
+        raw_df = bronze.read_frame(filename, raw)
+        if source == "ezlynx_commissions" and settings.insurance_dir:
+            raw_df["carrier"] = raw_df["carrier"].astype(str)
         dictionary_rows += dictionary.profile(
             f"bronze.{source}", raw_df,
-            {c: [(f"source.{filename}", c, "landed as-is")] for c in raw_df.columns}, rec.run_id)
+            {c: [(source_id, c, "landed as-is")] for c in raw_df.columns}, rec.run_id)
 
     specs = onboarded.load(lake)
     errors: dict[str, str] = {}
@@ -83,6 +92,22 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
         dictionary_rows += dictionary.profile(f"bronze.{name}", raw_df, {c: [(src, c, "landed as-is")] for c in raw_df.columns},
                                               rec.run_id, onboarded.descriptions(spec, list(raw_df.columns)))
 
+    silver_tables: dict[str, pd.DataFrame] = {}
+    if settings.insurance_dir:
+        table = insurance.EXCEPTION_TABLE
+        with rec.job(f"audit_{table}", "lineage", "Surface unresolved raw source records without assigning mappings") as job:
+            for source in insurance.AUDIT_SOURCES:
+                job.input(f"bronze.{source}", source_rows[f"bronze.{source}"])
+
+            def read_audit_source(source):
+                return lake.get_bytes(settings.bronze_bucket, landed[source])
+
+            df = insurance.mapping_exceptions(read_audit_source)
+            stored = _with_metadata(df, rec.run_id, processed_at)
+            lake.append_parquet(settings.lineage_bucket, table, stored)
+            job.output(f"lineage.{table}", df)
+        dictionary_rows += dictionary.profile(f"lineage.{table}", stored, {}, rec.run_id)
+
     log.info("SILVER: filter, clean and AI enrichment (provider=%s)", settings.llm_provider)
     cleaners = {
         "orders": (silver.clean_orders, "Deduplicate, parse dates/prices, drop invalid orders"),
@@ -90,8 +115,7 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
         "reviews": (lambda raw: silver.clean_reviews(raw, settings.llm_provider, settings.llm_model),
                     "Clean reviews and AI-classify sentiment/topic"),
     }
-    silver_tables: dict[str, pd.DataFrame] = {}
-    for name, (clean, description) in cleaners.items():
+    for name, (clean, description) in ({} if settings.insurance_dir else cleaners).items():
         with rec.job(f"silver_{name}", "silver", description) as job:
             raw = lake.get_bytes(settings.bronze_bucket, landed[name])
             job.input(f"bronze.{name}", bronze.count_records(bronze.SOURCES[name], raw))
@@ -126,14 +150,20 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
                                               onboarded.descriptions(spec, list(df.columns)))
 
     log.info("GOLD: merge and combine into business datasets")
-    orders, customers, reviews = (silver_tables[k] for k in ("orders", "customers", "reviews"))
-    builders = {
-        "sales": lambda: gold.build_sales(orders, customers),
-        "customer_360": lambda: gold.build_customer_360(gold_tables["sales"], customers, reviews),
-        "product_performance": lambda: gold.build_product_performance(gold_tables["sales"], reviews),
-        "daily_revenue": lambda: gold.build_daily_revenue(gold_tables["sales"]),
-        "review_insights": lambda: gold.build_review_insights(reviews, gold_tables["sales"]),
-    }
+    def snapshot(name):
+        return insurance.read_snapshot(lake.get_bytes(settings.bronze_bucket, landed[f"{name}_snapshot"]))
+
+    if settings.insurance_dir:
+        builders = {name: lambda name=name: snapshot(name) for name in insurance.GRAINS}
+    else:
+        orders, customers, reviews = (silver_tables[k] for k in ("orders", "customers", "reviews"))
+        builders = {
+            "sales": lambda: gold.build_sales(orders, customers),
+            "customer_360": lambda: gold.build_customer_360(gold_tables["sales"], customers, reviews),
+            "product_performance": lambda: gold.build_product_performance(gold_tables["sales"], reviews),
+            "daily_revenue": lambda: gold.build_daily_revenue(gold_tables["sales"]),
+            "review_insights": lambda: gold.build_review_insights(reviews, gold_tables["sales"]),
+        }
     available = {f"silver.{k}": v for k, v in {**silver_tables, **onboarded_silver}.items()}
     enrichments: dict[str, list[dict]] = {}
     for spec in specs:
@@ -141,12 +171,23 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
             enrichments.setdefault(spec["feed"], []).append(spec)
     gold_tables: dict[str, pd.DataFrame] = {}
     for name, build in builders.items():
-        with rec.job(f"gold_{name}", "gold", (gold.__dict__[f"build_{name}"].__doc__ or name).strip()) as job:
-            for src in gold.GOLD_INPUTS[name]:
-                job.input(src, len(available[src]))
+        if settings.insurance_dir:
+            inputs = [f"bronze.{name}_snapshot"]
+            description = insurance.DESCRIPTION
+        else:
+            inputs = gold.GOLD_INPUTS[name]
+            description = (gold.__dict__[f"build_{name}"].__doc__ or name).strip()
+        with rec.job(f"gold_{name}", "gold", description) as job:
+            for src in inputs:
+                job.input(src, source_rows[src] if src in source_rows else len(available[src]))
             df = build()
-            columns = dict(gold.COLUMN_LINEAGE[name])
-            notes: dict[str, str] = {}
+            if settings.insurance_dir:
+                columns = {c: [(inputs[0], c, "direct copy from synthetic snapshot")]
+                           for c in df if not c.startswith("_")}
+                notes = {"_data_origin": insurance.DESCRIPTION}
+            else:
+                columns = dict(gold.COLUMN_LINEAGE[name])
+                notes = {}
             for spec in enrichments.get(f"gold.{name}", []):
                 try:
                     df, extra = onboarded.enrich_feed(df, onboarded_silver[spec["name"]], spec)
@@ -163,7 +204,8 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
             gold_tables[name] = df
             available[f"gold.{name}"] = df
         dictionary_rows += dictionary.profile(f"gold.{name}", stored, columns, rec.run_id, notes)
-        contract_rows += contracts.evaluate(name, df, rec.run_id)
+        contract_rows += contracts.evaluate(name, df, rec.run_id,
+                                             insurance.contract(name, df) if settings.insurance_dir else None)
 
     for spec in specs:
         name, feed = spec["name"], spec["feed"]
@@ -209,7 +251,7 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
                    **{name: len(df) for name, df in onboarded_silver.items()}},
         "gold": {name: len(df) for name, df in gold_tables.items()},
         "dropped": {j.name: j.quality for j in rec.jobs if j.quality},
-        "enrichment": reviews["enrichment_method"].value_counts().to_dict(),
+        "enrichment": ({} if settings.insurance_dir else reviews["enrichment_method"].value_counts().to_dict()),
         "onboarded": {s["name"]: s["feed"] for s in specs if s["name"] in onboarded_silver and s["name"] not in errors},
         "onboarding_errors": errors,
         "contracts_failed": sorted({r["dataset"] for r in contract_rows if r["status"] == "fail"}),

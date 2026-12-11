@@ -1,0 +1,18 @@
+source_system,source_txn_type,revenue_type
+Applied Epic,NEW,New Business
+Applied Epic,REN,Renewal
+Applied Epic,FEE,Fee Income
+Applied Epic,CONT,Contingent Commission
+AMS360,N,New Business
+AMS360,R,Renewal
+AMS360,F,Fee Income
+AMS360,C,Contingent Commission
+HawkSoft,New Business,New Business
+HawkSoft,Renewal,Renewal
+HawkSoft,Fee,Fee Income
+HawkSoft,Contingency,Contingent Commission
+EZLynx,new,New Business
+EZLynx,renewal,Renewal
+EZLynx,fee,Fee Income
+EZLynx,contingent,Contingent Commission
+Applied Epic,CXL,New Business

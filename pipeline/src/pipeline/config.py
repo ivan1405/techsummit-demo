@@ -12,6 +12,7 @@ class Settings:
     s3_access_key: str = _env("S3_ACCESS_KEY", "lakeadmin")
     s3_secret_key: str = _env("S3_SECRET_KEY", "lakeadmin-secret")
     sources_dir: str = _env("SOURCES_DIR", "data/sources")
+    insurance_dir: str = _env("INSURANCE_DIR")
     bronze_bucket: str = _env("BRONZE_BUCKET", "bronze")
     silver_bucket: str = _env("SILVER_BUCKET", "silver")
     gold_bucket: str = _env("GOLD_BUCKET", "gold")

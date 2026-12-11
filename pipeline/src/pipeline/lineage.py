@@ -33,6 +33,8 @@ def dataset_namespace(dataset: str) -> tuple[str, str]:
     """Map 'layer.name' keys to OpenLineage (namespace, name)."""
     layer, name = dataset.split(".", 1)
     if layer == "source":
+        if name.startswith("insurance/"):
+            return "file://data/insurance", name.removeprefix("insurance/")
         return "file://data/sources", name
     return f"s3://{layer}", name
 

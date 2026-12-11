@@ -1,0 +1,21 @@
+carrier_id,carrier_name,carrier_type,preferred_partner
+C001,Summit National Insurance Co,Standard,True
+C002,Great Lakes Mutual,Regional mutual,True
+C003,Harborview Casualty,Standard,False
+C004,Pinecrest Indemnity,Regional mutual,False
+C005,Keystone General,Standard,True
+C006,Bluewater Specialty,E&S,False
+C007,Ironbridge Workers Comp Fund,Monoline WC,False
+C008,Meridian Health Plans,Health,True
+C009,Cardinal Benefit Life,Life & Health,True
+C010,Northstar Life & Annuity,Life,False
+C011,Coastal Home & Auto,Standard,False
+C012,Frontier Farm Bureau Mutual,Regional mutual,False
+C013,Atlas Commercial Underwriters,MGA,False
+C014,Evergreen Health Alliance,Health,False
+C015,Riverbend Insurance Exchange,Standard,False
+C016,Granite State Casualty,Standard,True
+C017,Sunbelt Property & Casualty,Standard,False
+C018,Prairie Mutual,Regional mutual,False
+C019,Lighthouse Excess & Surplus,E&S,False
+C020,Unity Dental & Vision,Ancillary,False

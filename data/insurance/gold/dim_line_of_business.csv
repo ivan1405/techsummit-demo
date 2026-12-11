@@ -1,0 +1,16 @@
+sub_line_code,line_of_business,sub_line,typical_new_commission_rate,typical_renewal_commission_rate
+PL-AUTO,Personal Lines,Personal Auto,0.13,0.12
+PL-HOME,Personal Lines,Homeowners,0.15,0.14
+PL-UMB,Personal Lines,Personal Umbrella,0.15,0.15
+CL-PKG,Commercial P&C,Commercial Package,0.16,0.15
+CL-WC,Commercial P&C,Workers Compensation,0.1,0.09
+CL-AUTO,Commercial P&C,Commercial Auto,0.13,0.12
+CL-GL,Commercial P&C,General Liability,0.15,0.15
+EB-MED,Employee Benefits,Group Medical,0.045,0.04
+EB-ANC,Employee Benefits,Group Ancillary,0.1,0.1
+LF-LIFE,Life & Financial Services,Individual Life,0.65,0.04
+SP-PROG,Specialty,Specialty Programs,0.17,0.16
+EB-FEE,Employee Benefits,Benefits Consulting Fees,,
+CL-FEE,Commercial P&C,Broker Service Fees,,
+PL-FEE,Personal Lines,Policy Fees,,
+CONT,Contingent,Contingent / Profit Sharing,,

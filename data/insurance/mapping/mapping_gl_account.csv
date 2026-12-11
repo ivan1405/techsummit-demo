@@ -1,0 +1,15 @@
+gl_account_prefix,pl_line,expense_class
+6100,Producer Compensation,Operating
+6200,Staff Compensation,Operating
+6250,Payroll Taxes & Benefits,Operating
+6400,Occupancy,Operating
+6500,Technology & Software,Operating
+6600,Marketing & Advertising,Operating
+6700,Travel & Entertainment,Operating
+6800,Professional Fees,Operating
+6850,Insurance & E&O,Operating
+6900,Other Operating,Operating
+7900,Integration & Deal Costs,Non-recurring
+8100,Corporate Shared Services,Operating
+8200,Corporate Technology,Operating
+8300,M&A Team & Diligence,Non-recurring
