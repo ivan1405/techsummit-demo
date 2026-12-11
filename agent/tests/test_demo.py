@@ -113,3 +113,21 @@ def test_scripted_insurance_questions_dispatch_to_live_sql(monkeypatch):
 
         monkeypatch.setattr(demo, "call", fake_call)
         assert QUERIES[key].title in asyncio.run(demo.answer(question))
+
+
+def test_model_metric_tool_uses_the_same_live_queries_as_demo(monkeypatch):
+    from app import mcp_tools
+    from app.insurance import QUERIES, query_insurance_metric
+
+    for metric, answer in QUERIES.items():
+        async def fake_call(name, *, sql):
+            assert (name, sql) == ("query", answer.sql.strip())
+            return {"columns": ["figure"], "rows": [[42.50]]}
+
+        monkeypatch.setattr(mcp_tools, "call", fake_call)
+        result = asyncio.run(query_insurance_metric.ainvoke({"metric": metric}))
+        assert result["rows"] == [[42.50]]
+        assert result["returned_row_count"] == 1
+        assert result["note"] == answer.note
+        assert result["sources"] == [f"gold.{table}" for table in answer.sources]
+        assert result["sql"] == answer.sql.strip()

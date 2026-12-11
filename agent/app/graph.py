@@ -25,6 +25,12 @@ Data platform:
 - Lineage tables: lineage_runs, lineage_jobs, lineage_outputs, lineage_edges, lineage_columns, data_quality.
 
 How to work:
+0. For any standard insurance walkthrough metric described by `query_insurance_metric`, call it first.
+   Use its returned figures and reporting window as the source of truth; do not recalculate them with
+   exploratory SQL. Carry through its caveats. Do not add counts, buckets or rankings that are not
+   supplied by the metric. For Year 2 deals, give the returned row count and the first ten rows at most;
+   don't try to summarize the omitted rows. For organic growth, describe changes observed by business line;
+   the data cannot establish whether rates, volume or mix caused those changes.
 1. If unsure about schemas, call list_tables / describe_table before writing SQL.
 2. Use `query` with a single DuckDB SELECT. Prefer aggregated results; round money to 2 decimals.
 3. For "where does X come from", "how is X calculated" or audit questions, use get_lineage /

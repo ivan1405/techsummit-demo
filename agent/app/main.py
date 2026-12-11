@@ -15,6 +15,7 @@ from pydantic import BaseModel
 from . import charts, confluence, linker, mcp_tools, plan
 from .config import CORS_ORIGINS, LLM_DEADLINE_S, LLM_MODEL, LLM_PROVIDER, MCP_ANALYST_TOKEN, PIPELINE_URL
 from .graph import build_graph
+from .insurance import query_insurance_metric
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("agent")
@@ -41,7 +42,7 @@ async def get_graph():
     if _graph is None:
         tools = await mcp_tools.get_tools()
         _graph = build_graph([t for name, t in tools.items() if name not in mcp_tools.ONBOARDING_TOOLS]
-                             + [charts.render_chart])
+                             + [charts.render_chart, query_insurance_metric])
     return _graph
 
 

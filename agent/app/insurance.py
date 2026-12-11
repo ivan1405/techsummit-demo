@@ -1,6 +1,11 @@
-"""Read-only DuckDB queries for the no-key insurance walkthrough."""
+"""Governed DuckDB queries for the insurance walkthrough."""
 
 from dataclasses import dataclass
+from typing import Literal
+
+from langchain_core.tools import tool
+
+from . import mcp_tools
 
 
 @dataclass(frozen=True)
@@ -184,3 +189,22 @@ INTENTS = [
     (("rank agencies", "league table"), "rank"),
     (("migrated", "migration", "technology spend"), "migration"),
 ]
+
+
+@tool
+async def query_insurance_metric(metric: Literal["organic", "retention", "contingent", "deal", "captive",
+                                                  "budget", "carrier", "fte", "rank", "migration"]) -> dict:
+    """Run the governed insurance metric against live gold data. Use this for the standard walkthrough:
+    organic = comparable-cohort growth in 2024 and 2025; retention = 2024 personal-lines retention by region;
+    contingent = Southeast 2024–25 contingent income and the prior-year loss ratios;
+    deal = 2022–24 acquisitions below their completed Year 2 model; captive = captive conversion EBITDA trend;
+    budget = November 2026 YTD actual vs. budget by region; carrier = top five carriers and trailing concentration;
+    fte = trailing revenue per average FTE by region; rank = top agencies by trailing margin and revenue growth;
+    migration = paired agency technology spending before and after Applied Epic migration.
+    For a different period, region or metric definition, use the ordinary SQL tools instead.
+    """
+    answer = QUERIES[metric]
+    sql = answer.sql.strip()
+    result = await mcp_tools.call("query", sql=sql)
+    return {"title": answer.title, "note": answer.note, "sources": [f"gold.{table}" for table in answer.sources],
+            "returned_row_count": len(result.get("rows", [])), **result, "sql": sql}
