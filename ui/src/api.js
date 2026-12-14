@@ -33,7 +33,6 @@ export const api = {
   reviewExpenseReconciliation: (action, period, branch_code, reason) =>
     post("/api/expense/reconciliation-review", { action, period, branch_code, reason }),
   expenseTrialBalance: (action, content) => post("/api/expense/trial-balance", { action, content }),
-  changeMapping: (action, expected_version) => post("/api/insurance/mappings", { action, expected_version }),
   dictionary: () => request("/api/dictionary"),
   query: (sql, max_rows) => post("/api/query", { sql, max_rows }),
   contracts: () => request("/api/contracts"),

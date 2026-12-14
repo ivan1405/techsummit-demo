@@ -123,3 +123,17 @@ def test_model_metric_tool_uses_the_same_live_queries_as_demo(monkeypatch):
         assert result["note"] == answer.note
         assert result["sources"] == [f"gold.{table}" for table in answer.sources]
         assert result["sql"] == answer.sql.strip()
+
+
+def test_quality_fallback_uses_expense_exceptions(monkeypatch):
+    from app.expense import QUERIES
+
+    async def fake_call(name, **kwargs):
+        if name == "get_data_quality":
+            return {"run_id": "abcde1234", "total_rows_dropped": 0, "rules": [],
+                    "expense_exceptions": [{"local_account": "6455"}]}
+        assert name == "query" and kwargs["sql"] == QUERIES["exceptions"].sql.strip()
+        return {"columns": ["local_account"], "rows": [["6455"]]}
+
+    monkeypatch.setattr(demo, "call", fake_call)
+    assert "| 6455 |" in asyncio.run(demo.answer("What data quality issues were found?"))

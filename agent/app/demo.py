@@ -137,12 +137,6 @@ async def answer(question: str) -> str:
         rows = [[r["job_name"], r["rule"], r["rows_affected"]] for r in res["rules"]]
         out = (f"**Data quality, run `{res['run_id'][:8]}`: {res['total_rows_dropped']} rows dropped**\n\n"
                + md_table(["job", "rule", "rows dropped"], rows) + "\n\nSources: `data_quality`")
-        if exceptions := res.get("mapping_exceptions"):
-            out += ("\n\n**Unresolved source records** (candidates require approval before they can affect gold)\n\n"
-                    + md_table(["source", "issue", "status", "records", "candidates", "integration path"],
-                               [[r["source_dataset"], r["issue"], r["mapping_status"], r["rows_affected"],
-                                 r["candidate_mappings"], r["integration_suggestion"]] for r in exceptions])
-                    + "\n\nSource: `insurance_mapping_exceptions`")
         if res.get("expense_exceptions"):
             return await answer_query("exceptions")
         return out
