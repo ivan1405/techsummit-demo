@@ -133,6 +133,11 @@ class Catalog:
             reader.execute(f'CREATE TABLE "{name}" AS SELECT * FROM _incoming')
             reader.unregister("_incoming")
         for c in (con, reader):
+            for bucket in sorted({bucket for bucket, _ in tables.values()}):
+                c.execute(f"CREATE SCHEMA IF NOT EXISTS {_ident(bucket)}")
+            for name, (bucket, _) in tables.items():
+                qualified = f"{_ident(bucket)}.{_ident(name)}"
+                c.execute(f"CREATE VIEW {qualified} AS SELECT * FROM main.{_ident(name)}")
             c.execute("SET enable_external_access = false")
             c.execute("SET lock_configuration = true")
         old = (self._con, self._reader)
@@ -196,7 +201,10 @@ class Catalog:
 
     def query(self, sql: str, max_rows: int = DEFAULT_MAX_ROWS, role: str = READER) -> dict:
         """Read-only SELECT. The reader role queries copies of the tables with PII columns masked."""
-        statements = duckdb.extract_statements(sql)
+        try:
+            statements = duckdb.extract_statements(sql)
+        except duckdb.Error as exc:
+            raise QueryError(str(exc)) from exc
         if len(statements) != 1:
             raise QueryError("Exactly one SQL statement is allowed.")
         if statements[0].type != duckdb.StatementType.SELECT:

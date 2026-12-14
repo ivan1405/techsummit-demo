@@ -29,6 +29,7 @@ export const api = {
   quality: () => request("/api/quality"),
   changeMapping: (action, expected_version) => post("/api/insurance/mappings", { action, expected_version }),
   dictionary: () => request("/api/dictionary"),
+  query: (sql, max_rows) => post("/api/query", { sql, max_rows }),
   contracts: () => request("/api/contracts"),
   runs: (limit = 20) => request(`/api/runs?limit=${limit}`),
   runDiff: (runId, base) =>

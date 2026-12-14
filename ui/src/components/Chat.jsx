@@ -57,6 +57,7 @@ export default function Chat({ question, hidden }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const endRef = useRef(null);
+  const inputRef = useRef(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -66,7 +67,12 @@ export default function Chat({ question, hidden }) {
   useEffect(() => {
     if (!question || asked.current === question.id) return;
     asked.current = question.id;
-    send(question.text);
+    if (question.draft) {
+      setInput(question.text);
+      inputRef.current?.focus();
+    } else {
+      send(question.text);
+    }
   }, [question]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function send(text) {
@@ -138,6 +144,7 @@ export default function Chat({ question, hidden }) {
         }}
       >
         <input
+          ref={inputRef}
           name="message"
           aria-label="Message"
           value={input}

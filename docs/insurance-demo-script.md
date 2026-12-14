@@ -37,6 +37,12 @@ All quoted questions below work verbatim without a model. Type them in **Chat �
 
 If short on time, keep the budget, retention, mapping approval and rollback; show the other steps during Q&A. If a chart or screen is unavailable, read the verified numbers above and use the results table or MCP tool output. Do not represent an unexecuted approval as completed.
 
+### Optional: explore a table from the data dictionary (about 2 minutes)
+
+1. In **Data dictionary**, search for `gold.dim_agency` and click **Preview**. The first 50 rows load on demand. Scroll to `agency_president`: Reader sees masked names; switching to Analyst reloads the preview with the fictional names visible. Switch back to Reader.
+2. Click **Query** and replace the starter SQL with `SELECT region, COUNT(*) AS agencies FROM gold.dim_agency GROUP BY region ORDER BY agencies DESC`. Click **Run query** or press **Ctrl/Cmd+Enter**. Show the regional counts and execution time. **Reset** restores the starter SQL.
+3. Click **Ask in chat** to draft a question about the agency table. Edit it if needed, then click **Send** when ready. Preview and Query are available on the MCP-queryable Gold and lineage tables and do not require an LLM.
+
 ### Optional: onboard a carrier claims file (about 4 minutes)
 
 1. Open **Data dictionary → + Add data source → File upload**. Choose [`carrier_claims_2024.json`](../data/insurance/samples/carrier_claims_2024.json) and use dataset name `carrier_claims_2024`. Click **Profile source**: there are **17 rows**, but only **16 distinct claim IDs**. The repeated record is an exact duplicate. `cat_event_code` is blank on eight routine claims by design (47.1% of the upload).

@@ -67,6 +67,26 @@ def test_query_cannot_read_local_files(catalog):
         catalog.query("SELECT * FROM read_csv('/etc/passwd')")
 
 
+def test_qualified_query_preserves_role_masking_and_cap():
+    table = pa.Table.from_pylist
+    cat = Catalog.from_tables({
+        "dim_agency": ("gold", table([{"agency_president": "Avery Alder"}] * 501)),
+        "lineage_runs": ("lineage", table([{"run_id": RUN, "started_at": "2026-01-01"}])),
+        "data_dictionary": ("lineage", table([{"run_id": RUN, "dataset": "gold.dim_agency",
+                                                "column_name": "agency_president", "pii": "name",
+                                                "sample_values": "Avery Alder"}])),
+    })
+    sql = "SELECT agency_president FROM gold.dim_agency"
+    reader = cat.query(sql, max_rows=500)
+    assert reader["row_count"] == 500 and reader["truncated"]
+    assert len(reader["rows"]) == 500 and reader["rows"][0][0].startswith("A***-")
+    assert cat.query(sql, max_rows=1, role="analyst")["rows"] == [["Avery Alder"]]
+    with pytest.raises(QueryError, match="Only read-only SELECT"):
+        cat.query("DROP VIEW gold.dim_agency")
+    with pytest.raises(QueryError, match="Parser Error"):
+        cat.query("SELECT FROM")
+
+
 def test_lineage_graph_filters_to_dataset(catalog):
     graph = catalog.lineage_graph("gold.sales")
     assert {n["id"] for n in graph["nodes"]} == {"bronze.orders", "silver.orders", "gold.sales"}

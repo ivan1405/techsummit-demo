@@ -3,6 +3,7 @@
 import asyncio
 import json
 import logging
+from time import perf_counter
 from typing import Literal
 
 import httpx
@@ -145,6 +146,26 @@ async def quality():
 @app.get("/api/dictionary")
 async def dictionary(dataset: str = "", search: str = ""):
     return await _tool("get_data_dictionary", dataset=dataset, search=search)
+
+
+class QueryRequest(BaseModel):
+    sql: str
+    max_rows: int = 500
+
+
+@app.post("/api/query")
+async def query(req: QueryRequest):
+    started = perf_counter()
+    try:
+        result = await mcp_tools.call("query", sql=req.sql, max_rows=max(1, min(req.max_rows, 500)))
+    except Exception as exc:
+        log.warning("Dictionary query failed: %s", type(exc).__name__)
+        raise HTTPException(502, "The query service is unavailable. Try again.") from exc
+    if not isinstance(result, dict):
+        raise HTTPException(502, "The query service returned an unexpected response.")
+    if "error" in result:
+        raise HTTPException(400, result["error"])
+    return {**result, "elapsed_ms": round((perf_counter() - started) * 1000)}
 
 
 class ImpactRequest(BaseModel):

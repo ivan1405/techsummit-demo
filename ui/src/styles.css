@@ -129,6 +129,16 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .dict-table table { width: 100%; }
 .dict-table td { vertical-align: top; color: var(--hub-copy); }
 .dict-table .samples { max-width: 220px; overflow-wrap: anywhere; }
+.dict-query-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; }
+.dict-query-actions button:disabled { opacity: .5; cursor: default; }
+.dict-query-actions [aria-expanded="true"] { background: var(--hub-alt); }
+.dict-query { padding: 12px; margin: 8px 0; border: 1px solid var(--hub-line); border-radius: 8px; background: var(--hub-side-card); font-size: 13px; }
+.dict-query textarea { display: block; width: 100%; margin-top: 4px; padding: 8px; resize: vertical; border: 1px solid var(--hub-line); border-radius: 8px; background: var(--hub-field); color: var(--hub-copy); font: 13px var(--font-mono); }
+.dict-query-results { max-height: 350px; overflow: auto; background: var(--hub-surface); }
+.dict-query-results table { margin: 0; border-collapse: separate; border-spacing: 0; }
+.dict-query-results th { position: sticky; top: 0; white-space: nowrap; }
+.dict-query-results td { white-space: nowrap; }
+.dict-query p[role="alert"] { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .impact { display: grid; grid-template-columns: 300px 1fr 300px; height: 100%; }
 .graph svg.fit { max-width: 100%; height: auto; }

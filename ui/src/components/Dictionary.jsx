@@ -3,6 +3,7 @@ import { api } from "../api.js";
 import { columnQuestion } from "./Chat.jsx";
 import AddSource, { RegisteredSources } from "./Sources.jsx";
 import { ContractBadge } from "./Contract.jsx";
+import TableData from "./TableData.jsx";
 
 const LAYERS = ["all", "bronze", "silver", "gold"];
 
@@ -10,7 +11,7 @@ function matches(text, needle) {
   return (text || "").toLowerCase().includes(needle);
 }
 
-export default function Dictionary({ onAsk, role }) {
+export default function Dictionary({ onAsk, onDraft, role }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState("");
@@ -18,6 +19,7 @@ export default function Dictionary({ onAsk, role }) {
   const [showMeta, setShowMeta] = useState(false);
   const [piiOnly, setPiiOnly] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [open, setOpen] = useState(null);
 
   const [version, setVersion] = useState(0);
   const reload = () => setVersion((v) => v + 1);
@@ -25,11 +27,14 @@ export default function Dictionary({ onAsk, role }) {
   const [contracts, setContracts] = useState({});
 
   useEffect(() => {
-    api.dictionary().then(setData).catch((e) => setError(e.message));
+    let active = true;
+    api.dictionary().then((result) => { if (active) setData(result); })
+      .catch((e) => { if (active) setError(e.message); });
     api
       .contracts()
       .then((c) => setContracts(Object.fromEntries(c.datasets.map((d) => [d.dataset, d]))))
       .catch(() => setContracts({}));
+    return () => { active = false; };
   }, [version, role]);
 
   const datasets = useMemo(() => {
@@ -95,7 +100,11 @@ export default function Dictionary({ onAsk, role }) {
       <p className="muted" aria-live="polite">
         {datasets.length} tables · {total} columns
       </p>
-      {datasets.map((d) => (
+      {datasets.map((d) => {
+        const mode = open?.dataset === d.dataset ? open.mode : null;
+        const queryable = d.layer === "gold" || d.layer === "lineage";
+        const toggle = (next) => setOpen(mode === next ? null : { dataset: d.dataset, mode: next });
+        return (
         <article key={d.dataset} className="dict-table">
           <header>
             <span className={`chip ${d.layer}`}>{d.layer}</span>
@@ -104,6 +113,17 @@ export default function Dictionary({ onAsk, role }) {
             <ContractBadge contract={contracts[d.dataset]} />
           </header>
           {d.description && <p className="muted">{d.description}</p>}
+          <div className="dict-query-actions">
+            {["preview", "query"].map((action) => (
+              <button key={action} className="button-link" aria-expanded={mode === action} disabled={!queryable}
+                onClick={() => toggle(action)}>{action === "preview" ? "Preview" : "Query"}</button>
+            ))}
+            <button className="button-link" onClick={() =>
+              onDraft(`Tell me about ${d.dataset}: what does it contain and what are notable patterns?`)
+            }>Ask in chat</button>
+            {!queryable && <span className="muted">SQL is available for Gold and lineage tables.</span>}
+          </div>
+          {mode && <TableData key={`${d.dataset}:${mode}:${role}`} dataset={d} mode={mode} />}
           <div className="table-wrap">
             <table>
               <thead>
@@ -135,7 +155,7 @@ export default function Dictionary({ onAsk, role }) {
                     <td>{c.description || <span className="muted">Undocumented</span>}</td>
                     <td className="num">{c.null_pct}%</td>
                     <td className="num">{c.distinct_count}</td>
-                    <td className="muted samples">{c.sample_values}</td>
+                    <td className="muted samples">{role === "reader" && c.pii ? "***" : c.sample_values}</td>
                     <td>
                       {c.upstream && <code>{c.upstream}</code>}
                       {c.transformation && <div className="muted">{c.transformation}</div>}
@@ -146,7 +166,8 @@ export default function Dictionary({ onAsk, role }) {
             </table>
           </div>
         </article>
-      ))}
+        );
+      })}
     </section>
   );
 }

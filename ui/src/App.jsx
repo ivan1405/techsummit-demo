@@ -35,8 +35,8 @@ export default function App() {
     history.replaceState(null, "", location.pathname + location.hash);
   };
   const [question, setQuestion] = useState(null);
-  const ask = (text) => {
-    setQuestion({ text, id: Date.now() });
+  const ask = (text, draft = false) => {
+    setQuestion({ text, draft, id: Date.now() });
     setTab("chat");
   };
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
@@ -105,7 +105,7 @@ export default function App() {
       <main>
         <Chat question={question} hidden={tab !== "chat"} />
         {tab === "lineage" && <Lineage onAsk={ask} />}
-        {tab === "dictionary" && <Dictionary onAsk={ask} role={role} />}
+        {tab === "dictionary" && <Dictionary onAsk={ask} onDraft={(text) => ask(text, true)} role={role} />}
         {tab === "impact" && <Impact />}
         {tab === "quality" && <Quality role={role} />}
         {tab === "runs" && <Runs onAlerts={refreshAlerts} />}
