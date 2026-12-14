@@ -74,7 +74,8 @@ def build_graph(tools: list, demo_mode: bool = False):
             for i, (name, args, result) in enumerate(recorded):
                 call_id = f"demo-{i}"
                 messages.append(AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": call_id}]))
-                messages.append(ToolMessage(content=json.dumps(result, default=str), tool_call_id=call_id, name=name))
+                messages.append(ToolMessage(content=json.dumps(result, ensure_ascii=False, default=str),
+                                            tool_call_id=call_id, name=name))
             messages.append(AIMessage(content=reply))
             return {"messages": messages}
 

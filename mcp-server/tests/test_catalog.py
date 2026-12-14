@@ -376,6 +376,13 @@ def test_role_from_headers_requires_the_analyst_token(monkeypatch):
     assert server.role_from_headers({"x-data-role": "analyst", "x-data-token": ""}) == "reader"
 
 
+def test_mcp_tool_result_preserves_unicode(monkeypatch):
+    from datalake_mcp import server
+
+    monkeypatch.setattr(server.catalog, "list_tables", lambda: [{"description": "Québec 2022–24"}])
+    assert "Québec 2022–24" in server.list_tables()
+
+
 def test_alerts_report_the_latest_run_and_recent_history():
     t = pa.Table.from_pylist
     alert = {"severity": "critical", "kind": "late_source", "dataset": "bronze.orders", "message": "late"}

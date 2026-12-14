@@ -35,7 +35,7 @@ def _scalar(v):
     if isinstance(v, (datetime, date)):
         return v.isoformat()
     if isinstance(v, (dict, list)):
-        return json.dumps(v, default=str)
+        return json.dumps(v, ensure_ascii=False, default=str)
     return v
 
 

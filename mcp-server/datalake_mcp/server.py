@@ -58,9 +58,9 @@ def _role(ctx: Context) -> str:
 
 def _safe(fn, *args, **kwargs) -> str:
     try:
-        return json.dumps(fn(*args, **kwargs), default=str)
+        return json.dumps(fn(*args, **kwargs), ensure_ascii=False, default=str)
     except (QueryError, sources.SourceError) as exc:
-        return json.dumps({"error": str(exc)})
+        return json.dumps({"error": str(exc)}, ensure_ascii=False)
 
 
 @mcp.tool()

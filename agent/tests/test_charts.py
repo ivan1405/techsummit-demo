@@ -20,3 +20,8 @@ def test_from_messages_keeps_only_charts():
             ToolMessage(json.dumps({"error": "x"}), tool_call_id="2", name="render_chart"),
             ToolMessage(json.dumps({"chart": spec}), tool_call_id="3", name="query")]
     assert charts.from_messages(msgs) == [spec]
+
+
+def test_render_chart_preserves_unicode():
+    result = charts.render_chart.invoke({"kind": "line", "title": "2022–24", "labels": ["Québec"], "values": [1]})
+    assert "2022–24" in result and "Québec" in result

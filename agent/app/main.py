@@ -113,7 +113,7 @@ def _failure(exc: Exception) -> str:
 
 
 def _preview(content, limit: int = 1500) -> str:
-    text = json.dumps(mcp_tools.parse_result(content), default=str) if content is not None else ""
+    text = json.dumps(mcp_tools.parse_result(content), ensure_ascii=False, default=str) if content is not None else ""
     return text if len(text) <= limit else text[:limit] + "…"
 
 

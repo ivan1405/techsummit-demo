@@ -25,6 +25,11 @@ def test_read_json_object_flattens_and_unwraps_single_list():
     assert wrapped.num_rows == 2
 
 
+def test_read_json_preserves_unicode_in_nested_list_cells():
+    table = sources.read_json(r'[{"regions":["Qu\u00e9bec"]}]')
+    assert table.column("regions").to_pylist() == ['["Québec"]']
+
+
 def test_insurance_claims_upload_profiles_duplicate_id_and_optional_event():
     sample = Path(__file__).resolve().parents[2] / "data/insurance/samples/carrier_claims_2024.json"
     table = sources.read_file(sample.name, sample.read_text(encoding="utf-8"))

@@ -45,7 +45,8 @@ function formatTruncatedJson(preview) {
     } else if (previous === ":") {
       output += " ";
     }
-    output += token;
+    output += token.startsWith('"') ? token.replace(/\\(?:u([\da-fA-F]{4})|[\s\S])/g,
+      (escape, hex) => hex ? String.fromCharCode(parseInt(hex, 16)) : escape) : token;
     if (token === "{" || token === "[") depth++;
   });
   return output;

@@ -19,6 +19,13 @@ class Demo:
         return {"messages": [*state["messages"], AIMessage(content="Revenue by country: ...")]}
 
 
+def test_tool_preview_preserves_unicode_before_truncating():
+    assert main._preview(r'{"title":"2022\u201324","note":"12\u201323"}') == (
+        '{"title": "2022–24", "note": "12–23"}'
+    )
+    assert main._preview(r'{"title":"2022\u201324"}', limit=18) == '{"title": "2022–24…'
+
+
 def test_chat_falls_back_to_demo_mode_when_the_llm_fails(monkeypatch):
     async def broken_graph():
         return Broken()

@@ -34,9 +34,9 @@ def render_chart(kind: Literal["pie", "donut", "bar", "line"], title: str, label
     line: trends over time (labels in time order). value_label names the measure, e.g. "revenue (EUR)".
     """
     try:
-        return json.dumps({"chart": chart_spec(kind, title, labels, values, value_label)})
+        return json.dumps({"chart": chart_spec(kind, title, labels, values, value_label)}, ensure_ascii=False)
     except (TypeError, ValueError) as exc:
-        return json.dumps({"error": str(exc)})
+        return json.dumps({"error": str(exc)}, ensure_ascii=False)
 
 
 def from_messages(messages: list) -> list[dict]:
