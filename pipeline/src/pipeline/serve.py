@@ -101,6 +101,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._handle(self._expense_mapping)
         if self.path == "/expense/suggestion-context":
             return self._handle(lambda: expense.suggestion_context(_lake(), self._body().get("local_account")))
+        if self.path == "/expense/reconciliation-review":
+            return self._handle(self._reconciliation_review)
+        if self.path == "/expense/trial-balance":
+            return self._handle(self._trial_balance)
         if self.path.startswith("/arrivals/") and self.path.endswith("/late"):
             source = self.path.removeprefix("/arrivals/").removesuffix("/late")
             return self._handle(lambda: ops.delay(_lake(), source, self._body().get("minutes")))
@@ -152,6 +156,16 @@ class Handler(BaseHTTPRequestHandler):
         body = self._body()
         with _run_lock:
             return expense.change_mapping(_lake(), body)
+
+    def _reconciliation_review(self) -> dict:
+        body = self._body()
+        with _run_lock:
+            return expense.review_break(_lake(), body)
+
+    def _trial_balance(self) -> dict:
+        body = self._body()
+        with _run_lock:
+            return expense.change_trial_balance(_lake(), body)
 
     def _sample(self, name: str) -> dict:
         body = self._body()

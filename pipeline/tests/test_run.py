@@ -55,6 +55,28 @@ def test_expense_pipeline_reconciles_and_versions_raw_inputs():
         reset = expense.change_mapping(lake, {"action": "reset",
             "expected_version": changed["mapping_versions"]["local_coa_mapping"]})
         assert all(row["passed"] for row in reset["reconciliation"])
+        recon_before = lake.read_parquet("gold", expense.RECON)
+        review = {"period": "2026-09", "branch_code": "BR183", "action": "resolve", "reason": "Timing difference documented."}
+        with pytest.raises(expense.ApprovalError, match="resolution reason"):
+            expense.review_break(lake, {**review, "reason": " "})
+        expense.review_break(lake, review)
+        expense.review_break(lake, {**review, "action": "reset"})
+        audit = lake.read_parquet("lineage", "expense_reconciliation_reviews")
+        assert audit.action.tolist() == ["resolve", "reset"]
+        assert audit.reason.iloc[0] == review["reason"]
+        assert lake.read_parquet("gold", expense.RECON).equals(recon_before)
+        content = (SOURCES.parent / "expense/samples/br039_nov_2026_trial_balance.csv").read_text()
+        with pytest.raises(expense.ApprovalError, match="November 2026"):
+            expense.change_trial_balance(lake, {"action": "upload", "content": content.replace("2026-11", "2026-10")})
+        expense.change_trial_balance(lake, {"action": "upload", "content": content})
+        pnl = lake.read_parquet("gold", expense.PNL).query("branch_code == 'BR039' and period == '2026-11'")
+        assert not pnl.source.str.startswith("Estimate").any()
+        assert len(pnl.query("source == 'Trial balance'")) > 0
+        missing = "branch_code == 'BR039' and issue == 'Trial balance not received'"
+        assert lake.read_parquet("gold", expense.EXC).query(missing).empty
+        reset_tb = expense.change_trial_balance(lake, {"action": "reset"})
+        assert all(row["passed"] for row in reset_tb["reconciliation"])
+        assert len(lake.read_parquet("gold", expense.EXC).query(missing)) == 1
 
 
 def test_full_pipeline_writes_all_layers_and_lineage(lake):

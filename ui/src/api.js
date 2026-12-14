@@ -30,6 +30,9 @@ export const api = {
   suggestExpenseMapping: (local_account) => post("/api/expense/suggestions", { local_account }),
   changeExpenseMapping: (action, expected_version, local_account, account) =>
     post("/api/expense/mappings", { action, expected_version, local_account, account }),
+  reviewExpenseReconciliation: (action, period, branch_code, reason) =>
+    post("/api/expense/reconciliation-review", { action, period, branch_code, reason }),
+  expenseTrialBalance: (action, content) => post("/api/expense/trial-balance", { action, content }),
   changeMapping: (action, expected_version) => post("/api/insurance/mappings", { action, expected_version }),
   dictionary: () => request("/api/dictionary"),
   query: (sql, max_rows) => post("/api/query", { sql, max_rows }),

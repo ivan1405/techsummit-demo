@@ -53,6 +53,74 @@ function ExpenseReview({ data, role, refresh }) {
   </>;
 }
 
+function PayrollReview({ breaks, role, refresh }) {
+  const [selected, setSelected] = useState("");
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const id = row => `${row.branch_code} ${row.period}`;
+  const branch = breaks.find(row => id(row) === selected) || breaks[0];
+  const resolved = branch?.action === "resolve";
+  const usd = value => value.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  async function submit(e) {
+    e.preventDefault();
+    setBusy(true);
+    setMessage("");
+    try {
+      await api.reviewExpenseReconciliation(resolved ? "reset" : "resolve", branch.period, branch.branch_code, reason);
+      await refresh();
+      setReason("");
+      setMessage(resolved ? "Reopened. The review history was retained." : "Resolved. The underlying ledger variance is unchanged.");
+    } catch (error) { setMessage(error.message); }
+    finally { setBusy(false); }
+  }
+  if (!branch) return null;
+  return <form onSubmit={submit}>
+    <h3>Review payroll reconciliation</h3>
+    <p>{breaks.filter(row => row.action !== "resolve").length} breaks awaiting review.</p>
+    <label>Payroll break <select value={id(branch)} onChange={e => { setSelected(e.target.value); setReason(""); setMessage(""); }}>
+      {breaks.map(row => <option key={id(row)}>{id(row)}</option>)}
+    </select></label>
+    <p>{resolved ? "Resolved" : "Open"} · Ledger {usd(branch.ledger_compensation)} · Payroll {usd(branch.payroll_register_compensation)}
+      {" · "}Variance {usd(branch.variance)} ({(100 * branch.variance_pct).toFixed(2)}%)</p>
+    {resolved ? <p>{branch.reason} · {branch.reviewed_by} · {new Date(branch.reviewed_at).toLocaleString()}</p> :
+      <label>Resolution reason <input value={reason} maxLength={500} disabled={role !== "analyst" || busy}
+        onChange={e => setReason(e.target.value)} /></label>}
+    {" "}<button disabled={role !== "analyst" || busy || (!resolved && !reason.trim())}>
+      {resolved ? "Reopen break" : "Mark resolved"}</button>
+    {role !== "analyst" && <p className="muted">Switch to Analyst to record a review.</p>}
+    {message && <p role="status">{message}</p>}
+  </form>;
+}
+
+function TrialBalanceUpload({ uploaded, role, refresh }) {
+  const [file, setFile] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
+  async function submit(e) {
+    e.preventDefault();
+    setBusy(true);
+    setStatus("");
+    try {
+      if (file?.size > 50000) throw new Error("Choose a CSV smaller than 50 KB.");
+      await api.expenseTrialBalance(uploaded ? "reset" : "upload", uploaded ? "" : await file.text());
+      setFile(null);
+      await refresh();
+      setStatus(uploaded ? "Baseline estimate restored." : "Submission rebuilt from YTD balances; the branch estimate was replaced.");
+    } catch (error) { setStatus(error.message); }
+    finally { setBusy(false); }
+  }
+  return <form onSubmit={submit}>
+    <h3>November 2026 trial-balance delivery</h3>
+    <p>{uploaded ? "A late branch submission is active." : "Submit a CSV for one missing branch to replace its estimate."}</p>
+    {!uploaded && <label>Trial-balance CSV <input key={String(uploaded)} type="file" accept=".csv,text/csv"
+      disabled={busy || role !== "analyst"} onChange={e => setFile(e.target.files[0])} /></label>}
+    {" "}<button disabled={busy || role !== "analyst" || (!uploaded && !file)}>
+      {busy ? "Rebuilding…" : uploaded ? "Reset trial-balance upload" : "Upload trial balance and rerun"}</button>
+    {status && <p role="status">{status}</p>}
+  </form>;
+}
+
 export default function Quality({ role }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -95,7 +163,7 @@ export default function Quality({ role }) {
       </p>
       {data.expense_reconciliation?.length > 0 && <>
         <h3>Rebuild vs. supplied Gold</h3>
-        <ul>{data.expense_reconciliation.map(item => <li key={item.table}><code>{item.table}</code>: {item.passed ? "Exact match" : item.baseline ? "Different" : "Differs from baseline after approval"}
+        <ul>{data.expense_reconciliation.map(item => <li key={item.table}><code>{item.table}</code>: {item.passed ? "Exact match" : item.tb_uploaded ? "Differs after late submission" : item.baseline ? "Different" : "Differs from baseline after approval"}
           {" · "}{item.actual_rows.toLocaleString()} rebuilt / {item.expected_rows.toLocaleString()} reference rows</li>)}</ul>
         <ExpenseReview data={data} role={role} refresh={async () => { setData(await api.quality()); setContracts(await api.contracts()); }} />
       </>}
@@ -109,6 +177,10 @@ export default function Quality({ role }) {
           </tr>)}</tbody>
         </table></div>
       </>}
+      {data.expense_recon_breaks?.length > 0 &&
+        <PayrollReview breaks={data.expense_recon_breaks} role={role} refresh={async () => setData(await api.quality())} />}
+      {data.expense_reconciliation?.length > 0 &&
+        <TrialBalanceUpload uploaded={data.expense_reconciliation[0].tb_uploaded} role={role} refresh={async () => setData(await api.quality())} />}
       <table>
         <thead>
           <tr>

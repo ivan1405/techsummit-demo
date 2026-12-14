@@ -34,6 +34,19 @@ then `make up`.
    reclassifications, not new spending. The supplied Gold itself already uses
    current payroll rules, so it is not the as-reported reference.
 
+Optional: in **Data quality → Review payroll reconciliation**, select
+**BR183 2026-09** as Analyst. Ledger exceeds payroll by **$2,395.05**.
+Record a reason and click **Mark resolved**. This records a review, not a journal
+adjustment; the variance does not change. **Reopen break** restores the open
+status and keeps both actions in the audit table.
+
+Optional: in **Data quality → November 2026 trial-balance delivery** as Analyst,
+upload [the BR039 sample](../data/expense/samples/br039_nov_2026_trial_balance.csv).
+The intake lands the file as a versioned Bronze object and re-differences the YTD
+balances. BR039's estimate is replaced by a trial-balance result, and the late
+submission count drops from three to two. **Reset trial-balance upload** restores
+the estimate. The sample is synthetic, based on October activity plus 4%.
+
 | Exact question | Baseline takeaway |
 |---|---|
 | Why did operating expenses grow faster than revenue in the last 12 months? | Dec 2025–Nov 2026 versus prior 12 months: adjusted opex +16.04%, revenue +15.38%. Adjusted EBITDA margin declined from 27.32% to 26.91%. |

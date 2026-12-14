@@ -450,6 +450,32 @@ async def change_expense_mapping(req: ExpenseMappingRequest):
     return await _pipeline("POST", "/expense/mappings", json=req.model_dump())
 
 
+class ReconciliationReview(BaseModel):
+    period: str
+    branch_code: str
+    action: Literal["resolve", "reset"]
+    reason: str = Field(default="", max_length=500)
+
+
+class TrialBalanceUpload(BaseModel):
+    action: Literal["upload", "reset"]
+    content: str = Field(default="", max_length=50_000)
+
+
+@app.post("/api/expense/trial-balance")
+async def expense_trial_balance(req: TrialBalanceUpload):
+    if mcp_tools.role.get() != "analyst" or not MCP_ANALYST_TOKEN:
+        raise HTTPException(403, "Switch to Analyst to upload or reset a trial balance.")
+    return await _pipeline("POST", "/expense/trial-balance", json=req.model_dump())
+
+
+@app.post("/api/expense/reconciliation-review")
+async def review_expense_reconciliation(req: ReconciliationReview):
+    if mcp_tools.role.get() != "analyst" or not MCP_ANALYST_TOKEN:
+        raise HTTPException(403, "Switch to Analyst to record a reconciliation review.")
+    return await _pipeline("POST", "/expense/reconciliation-review", json=req.model_dump())
+
+
 class ScheduleRequest(BaseModel):
     enabled: bool
     interval_minutes: int = 5

@@ -28,6 +28,7 @@ TABLE_DOCS = {
     "fact_payroll_drivers_monthly": "Synthetic snapshot of aggregate monthly pay, headcount and benefits by branch and role.",
     "fact_ap_spend_by_vendor_monthly": "Synthetic snapshot of ERP accounts payable spend by branch, month, account and vendor.",
     "expense_gold_reconciliation": "Run-level comparison of rebuilt Gold against delivered references.",
+    "expense_reconciliation_reviews": "Append-only audit of payroll reconciliation review decisions and resets.",
     "insurance_mapping_exceptions": "Run-scoped unresolved AMS records and candidate mappings awaiting approval.",
     "insurance_rule_usage": "Exact versioned mapping rules applied to each gold field, by run.",
     "insurance_reconciliation": "Financial reconciliation against supplied comparison snapshots, in integer cents.",
@@ -328,13 +329,25 @@ class Catalog:
         result = {"run_id": run_id, "rules": rules, "total_rows_dropped": sum(r["rows_affected"] for r in rules)}
         if "expense_gold_reconciliation" in self.tables:
             result["expense_reconciliation"] = self._rows(
-                'SELECT "table", actual_rows, expected_rows, passed, baseline, local_mapping_version FROM expense_gold_reconciliation WHERE _run_id=? ORDER BY "table"',
+                'SELECT "table", actual_rows, expected_rows, passed, baseline, local_mapping_version'
+                + (', tb_uploaded' if 'tb_uploaded' in _columns(self.con, 'expense_gold_reconciliation') else ', false AS tb_uploaded')
+                + ' FROM expense_gold_reconciliation WHERE _run_id=? ORDER BY "table"',
                 [run_id])
             result["expense_exceptions"] = self._rows(
                 "SELECT issue, status, local_account, MAX(local_account_name) AS local_account_name, "
                 "suggested_account, count(*) AS records, round(sum(abs(amount)),2) AS gross_usd "
                 "FROM fact_mapping_exceptions GROUP BY issue, status, local_account, suggested_account "
                 "ORDER BY status='Open' DESC, records DESC", [])
+            reviews = ("LEFT JOIN (SELECT * FROM expense_reconciliation_reviews QUALIFY "
+                       "row_number() OVER (PARTITION BY period, branch_code ORDER BY reviewed_at DESC)=1) v "
+                       "USING (period, branch_code)" if "expense_reconciliation_reviews" in self.tables else "")
+            review_fields = ("v.action, v.reason, v.reviewed_at, v.reviewed_by" if reviews
+                             else "NULL AS action, NULL AS reason, NULL AS reviewed_at, NULL AS reviewed_by")
+            result["expense_recon_breaks"] = self._rows(
+                "SELECT e.period, e.branch_code, r.ledger_compensation, r.payroll_register_compensation, "
+                "r.variance, r.variance_pct, " + review_fields + " FROM fact_mapping_exceptions e "
+                "JOIN fact_reconciliation_monthly r USING (period, branch_code) " + reviews +
+                " WHERE e.issue='Reconciliation break >3%' AND e.status='Open' ORDER BY e.period, e.branch_code", [])
         if "insurance_mapping_exceptions" in self.tables:
             result["mapping_exceptions"] = self._rows(
                 "SELECT source_dataset, issue, mapping_status, source_code, candidate_mappings, "

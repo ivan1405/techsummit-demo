@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
+from botocore.exceptions import ClientError
 
 from . import bronze, contracts, dictionary, ops
 from .lineage import LineageRecorder
@@ -167,7 +168,7 @@ def compare(name, actual, expected):
     return {"table": name, "actual_rows": len(actual), "expected_rows": len(expected), "passed": passed}
 
 
-def run_expense(lake, trigger, local_override=None):
+def run_expense(lake, trigger, local_override=None, tb_override=None):
     settings = lake.settings
     root = Path(settings.expense_dir)
     lake.ensure_buckets()
@@ -223,6 +224,18 @@ def run_expense(lake, trigger, local_override=None):
             job.output(f"bronze.{name}", frame, columns=columns)
         entries.extend(dictionary.profile(f"bronze.{name}", frame, columns, rec.run_id))
 
+    upload = active_tb(lake) if tb_override is None else tb_override
+    if upload:
+        version = hashlib.sha256(upload).hexdigest()
+        key = f"trial_balance_seed/versions/{version}.csv"
+        lake.put_bytes(settings.bronze_bucket, key, upload)
+        source = f"source.expense/upload/{version}.csv"
+        seed = read_csv(upload)
+        with rec.job("bronze_trial_balance_seed", "bronze", "Land validated late trial-balance submission") as job:
+            job.input(source, len(seed))
+            job.output("bronze.trial_balance_seed", seed, columns={c: [(source, c, "Landed as uploaded")] for c in seed})
+        frames["trial_balance_ytd"] = pd.concat([frames["trial_balance_ytd"], seed], ignore_index=True)
+
     silver = ({n: lake.read_parquet(settings.silver_bucket, n).drop(columns=list(meta)) for n in RAW}
               if scoped else normalize(frames))
     for name, frame in silver.items():
@@ -233,8 +246,14 @@ def run_expense(lake, trigger, local_override=None):
                                   ("bronze.branch_master", "branch_code", "Canonical branch crosswalk")]
         inputs = [f"bronze.{name}", "bronze.branch_master"]
         if name == "trial_balance_ytd":
+            if upload:
+                inputs.append("bronze.trial_balance_seed")
+                for c in seed:
+                    columns[c].append(("bronze.trial_balance_seed", c, "Append missing submission"))
             columns["template"] = [("bronze.branch_master", "local_coa_template", "Select branch chart template")]
             columns["balance"] = [(f"bronze.{name}", c, "YTD debit less credit") for c in ("ytd_debit", "ytd_credit")]
+            if upload:
+                columns["balance"] += [("bronze.trial_balance_seed", c, "YTD debit less credit") for c in ("ytd_debit", "ytd_credit")]
             columns["activity"] = [(f"silver.{name}", "balance", "Subtract prior YTD balance within branch, account and year")]
         if name == "payroll_register":
             inputs.append("bronze.job_title_mapping")
@@ -245,7 +264,7 @@ def run_expense(lake, trigger, local_override=None):
     outputs = build(silver, frames)
     reports = [compare(n, frame, read_csv((root / "gold" / f"{n}.csv").read_bytes())) for n, frame in outputs.items()]
     baseline = versions["local_coa_mapping"] == hashlib.sha256(base_local(lake)).hexdigest()
-    if baseline and not all(r["passed"] for r in reports):
+    if baseline and not upload and not all(r["passed"] for r in reports):
         raise ValueError(f"Expense rebuild did not match supplied Gold: {reports}")
     historic_silver = {n: f.loc[f[("fiscal_period" if n == "erp_journal_lines" else "period")].str.startswith("2024")]
                        for n, f in silver.items()}
@@ -287,7 +306,7 @@ def run_expense(lake, trigger, local_override=None):
     for name, frame in rec.tables().items():
         lake.append_parquet(settings.lineage_bucket, name, frame)
     lake.append_parquet(settings.lineage_bucket, "expense_gold_reconciliation", pd.DataFrame(reports).assign(
-        baseline=baseline, local_mapping_version=versions["local_coa_mapping"], **meta))
+        baseline=baseline, tb_uploaded=bool(upload), local_mapping_version=versions["local_coa_mapping"], **meta))
     lake.append_parquet(settings.lineage_bucket, "data_dictionary", dictionary.table(dictionary.tag_pii(entries)))
     lake.append_parquet(settings.lineage_bucket, "contract_checks", contracts.table(checks))
     alerts = ops.alerts(rec.run_id, freshness, checks, {})
@@ -305,10 +324,52 @@ def run_expense(lake, trigger, local_override=None):
 
 
 ACTIVE_LOCAL = "expense/active_local_mapping.json"
+ACTIVE_TB = "expense/active_trial_balance.csv"
 
 
 class ApprovalError(ValueError):
     pass
+
+
+def active_tb(lake):
+    try:
+        return lake.get_bytes(lake.settings.registry_bucket, ACTIVE_TB)
+    except ClientError as exc:
+        if exc.response["Error"]["Code"] not in ("NoSuchKey", "404"):
+            raise
+        return b""
+
+
+def change_trial_balance(lake, body):
+    previous = active_tb(lake)
+    action = body.get("action")
+    if action == "reset" and previous:
+        candidate = b""
+    elif action == "upload" and not previous:
+        candidate = (body.get("content") or "").encode()
+        if not candidate or len(candidate) > 50_000:
+            raise ApprovalError("Upload a trial-balance CSV under 50 KB.")
+        try:
+            seed = read_csv(candidate)
+        except (ValueError, UnicodeError) as exc:
+            raise ApprovalError("The uploaded file is not a valid CSV.") from exc
+        baseline = read_csv((Path(lake.settings.expense_dir) / RAW["trial_balance_ytd"]).read_bytes())
+        if set(seed) != set(baseline) or seed.empty or seed.isna().any().any() or not seed.period.eq(AS_OF).all():
+            raise ApprovalError("Use all original trial-balance columns and only November 2026 rows.")
+        codes = seed.submitter_code.unique()
+        if len(codes) != 1 or baseline.loc[baseline.period.eq(AS_OF), "submitter_code"].isin(codes).any():
+            raise ApprovalError("Upload one branch whose November submission is missing.")
+        prior = baseline.loc[baseline.submitter_code.isin(codes) & baseline.period.eq("2026-10")]
+        if prior.empty or seed.local_account.duplicated().any() or set(prior.local_account) != set(seed.local_account):
+            raise ApprovalError("Include each prior-month local account exactly once.")
+        amounts = seed[["ytd_debit", "ytd_credit"]].apply(pd.to_numeric, errors="coerce")
+        if not (amounts.ge(0) & amounts.le(1e12)).all().all():
+            raise ApprovalError("YTD debit and credit must be nonnegative finite USD amounts.")
+    else:
+        raise ApprovalError("Reset the current seed before uploading another, or upload one before resetting.")
+    result = run_expense(lake, f"trial_balance_{action}", tb_override=candidate)
+    lake.put_bytes(lake.settings.registry_bucket, ACTIVE_TB, candidate)
+    return result
 
 
 def base_local(lake):
@@ -316,7 +377,6 @@ def base_local(lake):
 
 
 def active_local(lake):
-    from botocore.exceptions import ClientError
     try:
         key = json.loads(lake.get_bytes(lake.settings.registry_bucket, ACTIVE_LOCAL))["key"]
     except ClientError as exc:
@@ -324,6 +384,36 @@ def active_local(lake):
             raise
         return base_local(lake)
     return lake.get_bytes(lake.settings.bronze_bucket, key)
+
+
+def review_break(lake, body):
+    period, branch = body.get("period"), body.get("branch_code")
+    action, reason = body.get("action"), (body.get("reason") or "").strip()
+    breaks = lake.read_parquet(lake.settings.gold_bucket, EXC)
+    matches = breaks.loc[breaks.period.eq(period) & breaks.branch_code.eq(branch)
+                         & breaks.issue.eq("Reconciliation break >3%") & breaks.status.eq("Open")]
+    if len(matches) != 1:
+        raise ApprovalError("Select an open payroll reconciliation break.")
+    bucket, table = lake.settings.lineage_bucket, "expense_reconciliation_reviews"
+    try:
+        history = lake.read_parquet(bucket, table)
+    except ClientError as exc:
+        if exc.response["Error"]["Code"] not in ("NoSuchKey", "404"):
+            raise
+        history = pd.DataFrame(columns=["period", "branch_code", "action"])
+    prior = history.loc[history.period.eq(period) & history.branch_code.eq(branch)]
+    resolved = not prior.empty and prior.iloc[-1].action == "resolve"
+    if action == "resolve" and (resolved or not 1 <= len(reason) <= 500):
+        raise ApprovalError("Enter a resolution reason of up to 500 characters for an open break.")
+    if action == "reset" and not resolved:
+        raise ApprovalError("This break was not resolved in the demo.")
+    if action not in ("resolve", "reset"):
+        raise ApprovalError("Unknown reconciliation review action.")
+    event = {"period": period, "branch_code": branch, "action": action,
+             "reason": reason if action == "resolve" else "Restore delivered open status",
+             "reviewed_at": datetime.now(timezone.utc).isoformat(), "reviewed_by": "Analyst (demo role)"}
+    lake.append_parquet(bucket, table, pd.DataFrame([event]))
+    return event
 
 
 def change_mapping(lake, body):
