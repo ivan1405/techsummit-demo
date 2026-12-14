@@ -1,25 +1,22 @@
 from pathlib import Path
-from runpy import run_path
 
 import duckdb
 import pytest
 
-from datalake_mcp.catalog import Catalog
+from app.insurance import QUERIES
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ANSWERS = run_path(str(ROOT / "agent/app/insurance.py"))["QUERIES"]
 
 
 @pytest.fixture(scope="module")
-def insurance_catalog():
+def insurance_db():
     with duckdb.connect() as con:
-        gold = {
-            path.stem: ("gold", con.sql("SELECT * FROM read_csv_auto(?)", params=[str(path)]).to_arrow_table())
-            for path in (ROOT / "data/insurance/gold").glob("*.csv")
-        }
+        gold = sorted((ROOT / "data/insurance/gold").glob("*.csv"))
         assert len(gold) == 12
-        return Catalog.from_tables(gold)
+        for path in gold:
+            con.execute(f'CREATE TABLE "{path.stem}" AS SELECT * FROM read_csv_auto(?)', [str(path)])
+        yield con
 
 
 @pytest.mark.parametrize("key, row, expected", [
@@ -37,7 +34,7 @@ def insurance_catalog():
     ("rank", 0, {0: "Erie Insurance Associates", 2: 40.56, 3: 15.03}),
     ("migration", 0, {0: 58, 3: pytest.approx(-14.3, abs=0.05)}),
 ])
-def test_scripted_gold_answers(insurance_catalog, key, row, expected):
-    rows = insurance_catalog.query(ANSWERS[key].sql)["rows"]
+def test_scripted_gold_answers(insurance_db, key, row, expected):
+    rows = insurance_db.execute(QUERIES[key].sql).fetchall()
     for column, value in expected.items():
         assert rows[row][column] == value
