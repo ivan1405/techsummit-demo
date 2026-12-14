@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { api } from "../api.js";
@@ -18,6 +18,18 @@ const SUGGESTIONS = [
 
 export const columnQuestion = (dataset, column) =>
   `How is ${dataset}.${column} calculated and where does it come from?`;
+
+function SuggestedQuestions({ id, onAsk, disabled, hidden }) {
+  return (
+    <div id={id} className="suggestions" hidden={hidden}>
+      {SUGGESTIONS.map((question) => (
+        <button type="button" key={question} disabled={disabled} onClick={() => onAsk(question)}>
+          {question}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function formatToolPayload(payload) {
   if (typeof payload === "string") {
@@ -56,12 +68,15 @@ export default function Chat({ question, hidden }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const suggestionsId = useId();
   const endRef = useRef(null);
   const inputRef = useRef(null);
+  const activeRequest = useRef(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, loading]);
+  }, [messages, loading, showSuggestions]);
 
   const asked = useRef(null);
   useEffect(() => {
@@ -75,20 +90,40 @@ export default function Chat({ question, hidden }) {
     }
   }, [question]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  function newChat() {
+    activeRequest.current?.abort();
+    activeRequest.current = null;
+    setMessages([]);
+    setInput("");
+    setLoading(false);
+    setShowSuggestions(false);
+    inputRef.current?.focus();
+  }
+
   async function send(text) {
     const content = text.trim();
-    if (!content || loading) return;
+    if (!content || activeRequest.current) return;
+    const request = new AbortController();
+    activeRequest.current = request;
     const history = [...messages, { role: "user", content }];
     setMessages(history);
     setInput("");
     setLoading(true);
+    setShowSuggestions(false);
     try {
-      const res = await api.chat(history.map(({ role, content }) => ({ role, content })));
-      setMessages([...history, { role: "assistant", content: res.reply, steps: res.steps, charts: res.charts }]);
+      const res = await api.chat(history.map(({ role, content }) => ({ role, content })), request.signal);
+      if (!request.signal.aborted) {
+        setMessages([...history, { role: "assistant", content: res.reply, steps: res.steps, charts: res.charts }]);
+      }
     } catch (err) {
-      setMessages([...history, { role: "assistant", content: `**Error:** ${err.message}`, error: true }]);
+      if (!request.signal.aborted) {
+        setMessages([...history, { role: "assistant", content: `**Error:** ${err.message}`, error: true }]);
+      }
     } finally {
-      setLoading(false);
+      if (activeRequest.current === request) {
+        activeRequest.current = null;
+        setLoading(false);
+      }
     }
   }
 
@@ -100,13 +135,7 @@ export default function Chat({ question, hidden }) {
             <img className="mark" src="/assets/parser-mark.svg" alt="" />
             <h2>Ask your data lake</h2>
             <p>Answers come from the gold layer, with full lineage back to the raw sources.</p>
-            <div className="suggestions">
-              {SUGGESTIONS.map((s) => (
-                <button key={s} onClick={() => send(s)}>
-                  {s}
-                </button>
-              ))}
-            </div>
+            {!showSuggestions && <SuggestedQuestions onAsk={send} />}
           </div>
         )}
         {messages.map((m, i) => (
@@ -135,6 +164,14 @@ export default function Chat({ question, hidden }) {
           </div>
         )}
         <div ref={endRef} />
+      </div>
+      <div className="chat-actions">
+        <button type="button" aria-expanded={showSuggestions} aria-controls={suggestionsId}
+                onClick={() => setShowSuggestions((open) => !open)}>
+          Suggested questions
+        </button>
+        <button type="button" onClick={newChat}>New chat</button>
+        <SuggestedQuestions id={suggestionsId} onAsk={send} disabled={loading} hidden={!showSuggestions} />
       </div>
       <form
         className="composer"

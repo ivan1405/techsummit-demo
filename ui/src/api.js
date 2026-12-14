@@ -17,9 +17,10 @@ const post = (path, body) =>
 
 export const api = {
   health: () => request("/api/health"),
-  chat: (messages) =>
+  chat: (messages, signal) =>
     request("/api/chat", {
       method: "POST",
+      signal,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages }),
     }),
