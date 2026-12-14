@@ -73,11 +73,7 @@ def test_insights_draw_charts(monkeypatch):
     from app import mcp_tools
 
     async def fake_call(name, sql, **kwargs):
-        if "retention_pct" in sql:
-            return {"columns": ["region", "retention_pct"], "rows": [["Southeast", 81.2]]}
-        if "margin_pct" in sql:
-            return {"columns": ["reporting_year", "margin_pct"], "rows": [["2021", 16.7], ["2026", 32.8]]}
-        return {"columns": ["carrier_name", "share_pct"], "rows": [["Prairie Mutual", 8.2]]}
+        return {"columns": ["year", "annualized_health_per_enrolled"], "rows": [["2024", 12960.0]]}
 
     monkeypatch.setattr(demo, "call", fake_call)
     recorded = []
@@ -87,24 +83,20 @@ def test_insights_draw_charts(monkeypatch):
     finally:
         mcp_tools.calls.reset(token)
     charts = [r for r in recorded if r[0] == "render_chart"]
-    assert [c[2]["chart"]["kind"] for c in charts] == ["bar", "line", "bar"]
-    assert charts[0][2]["chart"]["labels"] == ["Southeast"] and "81.20" in out and "Prairie Mutual" in out
+    assert [c[2]["chart"]["kind"] for c in charts] == ["line"]
+    assert charts[0][2]["chart"]["labels"] == ["2024"] and "12,960.00" in out
 
 
-def test_scripted_insurance_questions_dispatch_to_live_sql(monkeypatch):
-    from app.insurance import QUERIES
+def test_scripted_expense_questions_dispatch_to_live_sql(monkeypatch):
+    from app.expense import QUERIES
 
     questions = {
-        "organic": "What was our organic growth in 2025 vs 2024, and what's driving the slowdown?",
-        "retention": "Which region had the worst personal lines retention in 2024?",
-        "contingent": "Why did contingent income in the Southeast fall in 2025?",
-        "deal": "Which acquisitions from 2022 to 2024 are tracking below their deal model in year 2?",
-        "captive": "How has EBITDA margin for the captive conversion cohort changed since acquisition?",
-        "budget": "Are we ahead of budget this year? Which regions are behind?",
-        "carrier": "Who are our top 5 carriers by revenue and how concentrated are we?",
-        "fte": "Show revenue per FTE by region",
-        "rank": "Rank agencies by margin and growth",
-        "migration": "Did agencies that migrated to Applied Epic reduce technology spend?",
+        "growth": "Why did operating expenses grow faster than revenue in the last 12 months?",
+        "bridge": "Split the cost increase between acquired branches and same-store.",
+        "health": "How has health cost per employee changed since 2024?",
+        "coverage": "Which branches have expenses we can't explain below the trial balance, and how much?",
+        "exceptions": "Show open mapping exceptions and the suggested fix.",
+        "restatement": "What would the 2024 P&L look like under today's mapping rules?",
     }
     for key, question in questions.items():
         async def fake_call(name, *, sql):
@@ -117,7 +109,7 @@ def test_scripted_insurance_questions_dispatch_to_live_sql(monkeypatch):
 
 def test_model_metric_tool_uses_the_same_live_queries_as_demo(monkeypatch):
     from app import mcp_tools
-    from app.insurance import QUERIES, query_insurance_metric
+    from app.expense import QUERIES, query_expense_metric
 
     for metric, answer in QUERIES.items():
         async def fake_call(name, *, sql):
@@ -125,7 +117,7 @@ def test_model_metric_tool_uses_the_same_live_queries_as_demo(monkeypatch):
             return {"columns": ["figure"], "rows": [[42.50]]}
 
         monkeypatch.setattr(mcp_tools, "call", fake_call)
-        result = asyncio.run(query_insurance_metric.ainvoke({"metric": metric}))
+        result = asyncio.run(query_expense_metric.ainvoke({"metric": metric}))
         assert result["rows"] == [[42.50]]
         assert result["returned_row_count"] == 1
         assert result["note"] == answer.note

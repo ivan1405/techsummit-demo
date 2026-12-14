@@ -1,6 +1,5 @@
 import json
 import sqlite3
-from pathlib import Path
 
 import pyarrow as pa
 import pytest
@@ -28,20 +27,6 @@ def test_read_json_object_flattens_and_unwraps_single_list():
 def test_read_json_preserves_unicode_in_nested_list_cells():
     table = sources.read_json(r'[{"regions":["Qu\u00e9bec"]}]')
     assert table.column("regions").to_pylist() == ['["Québec"]']
-
-
-def test_insurance_claims_upload_profiles_duplicate_id_and_optional_event():
-    sample = Path(__file__).resolve().parents[2] / "data/insurance/samples/carrier_claims_2024.json"
-    table = sources.read_file(sample.name, sample.read_text(encoding="utf-8"))
-    columns = {column["column_name"]: column for column in sources.profile(table)}
-
-    assert table.num_rows == 17
-    assert columns["claim_id"]["distinct_count"] == 16
-    assert columns["cat_event_code"]["null_pct"] == 47.1
-    storm = {row["claim_id"]: row for row in table.to_pylist() if row["cat_event_code"] == "DEMO-SEP24-STORM"}
-    assert len(storm) == 8
-    assert sum(row["paid_usd"] for row in storm.values()) == 324_700
-    assert sum(row["case_reserve_usd"] for row in storm.values()) == 120_400
 
 
 def test_read_db_sqlite_is_read_only_and_rejects_writes(tmp_path):

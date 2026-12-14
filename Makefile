@@ -1,10 +1,10 @@
-COMPOSE := docker compose --profile sources
-UI_URL ?= http://localhost:3000
+COMPOSE := docker compose -p techsummit-expense
+UI_URL ?= http://localhost:3100
 PYTEST ?= pytest
 
-.PHONY: demo up down reset insurance-demo-reset check test
+.PHONY: demo up down reset expense-demo-reset check test
 
-## Reset the lake, start the whole stack with the demo Postgres, check every feature and open the guided tour
+## Reset the expense lake, start the stack, run checks, and open the guided tour
 demo: reset up check
 	@python3 scripts/demo.py --tour --url $(UI_URL)
 
@@ -20,8 +20,8 @@ down:
 reset:
 	$(COMPOSE) down -v --remove-orphans
 
-## Clear the insurance demo lake, including mapping approvals, schedule and saved sources
-insurance-demo-reset: reset
+## Clear only the expense demo lake, including approvals, schedule and saved sources
+expense-demo-reset: reset
 
 ## Smoke-test every demo feature through the UI's /api proxy
 check:

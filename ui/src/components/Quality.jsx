@@ -2,6 +2,57 @@ import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import Contracts from "./Contract.jsx";
 
+function ExpenseReview({ data, role, refresh }) {
+  const [suggestions, setSuggestions] = useState({});
+  const [busy, setBusy] = useState("");
+  const [message, setMessage] = useState("");
+  const reference = data.expense_reconciliation[0];
+  const analyst = role === "analyst";
+  const open = data.expense_exceptions.filter(row => row.issue === "Local account not in mapping" && row.status === "Open");
+  async function act(key, fn) {
+    setBusy(key);
+    setMessage("");
+    try { await fn(); } catch (error) { setMessage(error.message); }
+    finally { setBusy(""); }
+  }
+  function change(action, local, account) {
+    return act(action, async () => {
+      const run = await api.changeExpenseMapping(action, reference.local_mapping_version, local, account);
+      setSuggestions({});
+      await refresh();
+      setMessage(`Scoped rerun complete · ${run.run_id.slice(0, 8)}. See mapping_rule_id and mapping_version in Lineage.`);
+    });
+  }
+  return <>
+    <h3>Review suspense mappings</h3>
+    <p>{open.reduce((n, row) => n + row.records, 0)} local account records remain in suspense. Active local chart version:{" "}
+      <code title={reference.local_mapping_version}>{reference.local_mapping_version.slice(0, 12)}</code>.</p>
+    {!analyst && <p className="muted">Switch to Analyst to approve or restore a rule. Suggestions never change data.</p>}
+    <div className="table-wrap"><table>
+      <thead><tr><th>Local account</th><th>Dataset suggests</th><th>AI suggestion</th><th>Review action</th></tr></thead>
+      <tbody>{open.map(row => {
+        const code = row.local_account;
+        const suggestion = suggestions[code];
+        return <tr key={code}>
+          <td>{code} {row.local_account_name} · {row.records} records</td>
+          <td>{row.suggested_account}</td>
+          <td>{suggestion ? <>
+            <strong>{suggestion.account} {suggestion.account_name}</strong> · {Math.round(suggestion.confidence * 100)}% confidence ({suggestion.source})
+            <div>{suggestion.rationale}</div>
+          </> : <button disabled={!!busy} onClick={() => act(code, async () => {
+            const result = await api.suggestExpenseMapping(code);
+            setSuggestions(current => ({ ...current, [code]: result }));
+          })}>{busy === code ? "Getting suggestion…" : "Suggest mapping with AI"}</button>}</td>
+          <td><button disabled={!analyst || !!busy || !suggestion}
+            onClick={() => change("approve", code, suggestion.account)}>Approve {code}{suggestion ? ` → ${suggestion.account}` : ""} and rerun</button></td>
+        </tr>;
+      })}</tbody>
+    </table></div>
+    {!reference.baseline && <button disabled={!analyst || !!busy} onClick={() => change("reset")}>Restore baseline mapping</button>}
+    {message && <p role="status">{message}</p>}
+  </>;
+}
+
 export default function Quality({ role }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -42,6 +93,22 @@ export default function Quality({ role }) {
       <p className="muted">
         Run <code>{data.run_id}</code>: <strong>{data.total_rows_dropped}</strong> rows dropped by pipeline rules.
       </p>
+      {data.expense_reconciliation?.length > 0 && <>
+        <h3>Rebuild vs. supplied Gold</h3>
+        <ul>{data.expense_reconciliation.map(item => <li key={item.table}><code>{item.table}</code>: {item.passed ? "Exact match" : item.baseline ? "Different" : "Differs from baseline after approval"}
+          {" · "}{item.actual_rows.toLocaleString()} rebuilt / {item.expected_rows.toLocaleString()} reference rows</li>)}</ul>
+        <ExpenseReview data={data} role={role} refresh={async () => { setData(await api.quality()); setContracts(await api.contracts()); }} />
+      </>}
+      {data.expense_exceptions?.length > 0 && <>
+        <h3>Mapping and reconciliation exceptions</h3>
+        <div className="table-wrap"><table>
+          <thead><tr><th>Issue</th><th>Status</th><th>Local account</th><th>Suggested fix</th><th>Records</th><th>Gross USD</th></tr></thead>
+          <tbody>{data.expense_exceptions.map(item => <tr key={JSON.stringify([item.issue, item.status, item.local_account])}>
+            <td>{item.issue}</td><td>{item.status}</td><td>{item.local_account} {item.local_account_name}</td>
+            <td>{item.suggested_account}</td><td>{item.records}</td><td>{item.gross_usd.toLocaleString()}</td>
+          </tr>)}</tbody>
+        </table></div>
+      </>}
       <table>
         <thead>
           <tr>

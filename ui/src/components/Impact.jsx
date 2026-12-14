@@ -11,22 +11,22 @@ const TYPES = {
   remove_dataset: { label: "Drop dataset", fields: ["dataset"] },
 };
 const PLACEHOLDER = {
-  dataset: "gold.carrier_scorecard",
+  dataset: "gold.expense_scorecard",
   column: "column name",
   new_name: "new column name",
-  sources: "gold.fact_revenue_monthly.revenue, gold.dim_carrier.carrier_id",
-  inputs: "gold.fact_revenue_monthly, gold.dim_carrier",
-  transformation: "SUM(revenue) by carrier",
+  sources: "gold.fact_pnl_mapped_monthly.amount, gold.dim_account.pl_line",
+  inputs: "gold.fact_pnl_mapped_monthly, gold.dim_account",
+  transformation: "SUM(amount) by reporting line",
 };
 const LISTS = ["sources", "inputs"];
 const EXAMPLES = {
-  "Carrier scorecard": [
-    { type: "add_dataset", dataset: "gold.carrier_scorecard", inputs: ["gold.fact_revenue_monthly", "gold.dim_carrier"] },
-    { type: "add_column", dataset: "gold.carrier_scorecard", column: "carrier_revenue",
-      sources: ["gold.fact_revenue_monthly.revenue"], transformation: "SUM(revenue) by carrier" },
+  "Expense scorecard": [
+    { type: "add_dataset", dataset: "gold.expense_scorecard", inputs: ["gold.fact_pnl_mapped_monthly", "gold.dim_account"] },
+    { type: "add_column", dataset: "gold.expense_scorecard", column: "expense",
+      sources: ["gold.fact_pnl_mapped_monthly.amount"], transformation: "SUM(amount) by reporting line" },
   ],
-  "Drop source revenue": [{ type: "remove_column", dataset: "bronze.epic_commissions", column: "AgencyCommission" }],
-  "Rename agency president": [{ type: "rename_column", dataset: "bronze.dim_agency_snapshot", column: "agency_president", new_name: "agency_lead" }],
+  "Drop TB debits": [{ type: "remove_column", dataset: "bronze.trial_balance_ytd", column: "ytd_debit" }],
+  "Rename payroll ID": [{ type: "rename_column", dataset: "bronze.payroll_register", column: "employee_id", new_name: "worker_id" }],
 };
 const STATUS_ORDER = ["broken", "removed", "impacted", "renamed", "modified", "added"];
 

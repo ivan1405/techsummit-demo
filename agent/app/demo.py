@@ -7,23 +7,20 @@ import json
 import re
 
 from .charts import render_chart
-from .insurance import INTENTS, QUERIES
+from .expense import INTENTS, QUERIES
 from .mcp_tools import call, calls
 
 COLUMN_REF = re.compile(r"\b((?:bronze|silver|gold)\.[a-z0-9_]+)\.([a-z0-9_]+)\b", re.I)
 
 HELP = """I'm running in **demo mode** (no LLM configured), so I understand a fixed set of questions:
 
-- *How did organic growth change between 2024 and 2025?*
-- *Which region had the worst personal-lines retention in 2024?*
-- *Why did Southeast contingent income fall in 2025?*
-- *Which acquisitions are below their Year 2 deal model?*
-- *How has captive-conversion EBITDA margin changed?*
-- *Are we ahead of budget? Which regions are behind?*
-- *Who are the top five carriers by revenue?*
-- *Show revenue per FTE by region* or *Rank agencies by margin and growth*
-- *Did agencies migrating to Applied Epic reduce technology spend?*
-- *How is gold.fact_revenue_monthly.revenue calculated?* (or use **?** in the dictionary)
+- *Why did operating expenses grow faster than revenue in the last 12 months?*
+- *Split the cost increase between acquired branches and same-store.*
+- *How has health cost per employee changed since 2024?*
+- *Which branches have expenses we can't explain below the trial balance, and how much?*
+- *Show open mapping exceptions and the suggested fix.*
+- *What would the 2024 P&L look like under today's mapping rules?*
+- *How is gold.fact_pnl_mapped_monthly.mapping_rule_id calculated?*
 - *Show the pipeline lineage*
 - *What data quality issues were found?*
 - *Which mappings are unresolved?*
@@ -118,12 +115,12 @@ async def answer(question: str) -> str:
         return await answer_query(intent)
 
     if intent == "column_lineage":
-        res = await call("get_column_lineage", dataset="gold.fact_revenue_monthly", column="revenue")
+        res = await call("get_column_lineage", dataset="gold.fact_pnl_mapped_monthly", column="amount")
         if "error" in res:
             return f"Error: {res['error']}"
         rows = [[f'{s["target_dataset"]}.{s["target_column"]}', f'{s["source_dataset"]}.{s["source_column"]}',
                  s["transformation"]] for s in res["steps"]]
-        return ("**Lineage of `gold.fact_revenue_monthly.revenue`**\n\n" + md_table(["column", "derived from", "transformation"], rows)
+        return ("**Lineage of `gold.fact_pnl_mapped_monthly.amount`**\n\n" + md_table(["column", "derived from", "transformation"], rows)
                 + "\n\nOriginal source columns: " + ", ".join(f"`{o}`" for o in res["origins"])
                 + f"\n\nSources: `lineage_columns` (run `{res['run_id'][:8]}`)")
 
@@ -146,6 +143,8 @@ async def answer(question: str) -> str:
                                [[r["source_dataset"], r["issue"], r["mapping_status"], r["rows_affected"],
                                  r["candidate_mappings"], r["integration_suggestion"]] for r in exceptions])
                     + "\n\nSource: `insurance_mapping_exceptions`")
+        if res.get("expense_exceptions"):
+            return await answer_query("exceptions")
         return out
 
     if intent == "alerts":
@@ -189,7 +188,7 @@ async def answer(question: str) -> str:
             "`data_dictionary`, `data_quality`, `contract_checks`"
 
     if intent == "insights":
-        return "\n\n".join([await answer_query(key) for key in ("retention", "captive", "carrier")])
+        return await answer_query("health")
 
     if intent == "tables":
         res = await call("list_tables")

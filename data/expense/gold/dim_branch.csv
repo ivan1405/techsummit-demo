@@ -1,0 +1,252 @@
+branch_code,branch_name,region,state,city,acquisition_date,erp_integrated,erp_cutover_month,erp_entity,local_coa_template,tb_submitter_code,central_payroll,payroll_company_code
+BR001,Mercer Risk Advisors,Southeast,TN,Knoxville,2018-10-01,True,2021-12,ENT0001,,,True,PC001
+BR003,Fenton Insurance Center,Central,MO,Fenton,2018-10-01,True,2021-05,ENT0003,,,True,PC003
+BR002,Zeller Family Insurance,Central,CO,Denver,2018-12-01,True,2020-04,ENT0002,,,True,PC002
+BR007,Fairbanks Benefits Group,Southeast,TN,Nashville,2019-02-01,True,2021-11,ENT0007,,,True,PC007
+BR009,McAllister Benefits Group,Central,TX,Austin,2019-06-01,False,NaT,,T3-XERO,MCALLI-009,True,PC009
+BR005,Winslow Agency,Mid-Atlantic & Carolinas,MD,Annapolis,2019-07-01,True,2022-04,ENT0005,,,True,PC005
+BR004,Delaney Benefits Group,Southeast,FL,Naples,2019-10-01,True,2022-03,ENT0004,,,True,PC004
+BR008,Sheffield & Ingram Insurance,Northeast,NY,Saratoga Springs,2019-10-01,False,NaT,,T3-XERO,SHEFFI-008,True,PC008
+BR006,Lancaster Insurance Associates,Northeast,PA,Lancaster,2019-12-01,True,2022-05,ENT0006,,,True,PC006
+BR017,Hartwell Benefits Group,Mid-Atlantic & Carolinas,MD,Frederick,2020-01-01,True,2021-06,ENT0017,,,True,PC017
+BR014,Jansen-Ainsworth Insurance Services,Mid-Atlantic & Carolinas,SC,Charleston,2020-01-01,False,NaT,,T1-QB,JANSEN-014,True,PC014
+BR019,Lindgren & Siebold Insurance,Mid-Atlantic & Carolinas,NC,Asheville,2020-02-01,True,2022-08,ENT0019,,,True,PC019
+BR016,Dunmore Benefits Group,Central,IA,Des Moines,2020-02-01,True,2021-02,ENT0016,,,True,PC016
+BR021,Gallagher Insurance Agency,Mid-Atlantic & Carolinas,SC,Charleston,2020-02-01,False,NaT,,T2-SAGE,GALLAG-021,True,PC021
+BR018,Fenwick Benefits Group,Mid-Atlantic & Carolinas,VA,Roanoke,2020-03-01,True,2022-07,ENT0018,,,True,PC018
+BR020,Thorne Risk Advisors,Great Lakes,WI,Green Bay,2020-04-01,True,2023-05,ENT0020,,,True,PC020
+BR012,Sutton-Wakefield Insurance Services,Great Lakes,IL,Naperville,2020-05-01,True,2023-08,ENT0012,,,True,PC012
+BR013,Underwood Benefits Group,Central,IA,Des Moines,2020-05-01,False,NaT,,T2-SAGE,UNDERW-013,True,PC013
+BR010,Ellison-Hadley Insurance Services,Southeast,TN,Nashville,2020-07-01,True,2021-12,ENT0010,,,True,PC010
+BR011,Everly Insurance Group,Mid-Atlantic & Carolinas,MD,Frederick,2020-08-01,False,NaT,,T1-QB,EVERLY-011,True,PC011
+BR015,Dunmore Agency,Northeast,NJ,Toms River,2020-09-01,True,2022-03,ENT0015,,,True,PC015
+BR022,Langley Insurance Group,Mid-Atlantic & Carolinas,MD,Annapolis,2021-01-01,True,2023-04,ENT0022,,,True,PC022
+BR064,Calloway Insurance Group,Northeast,NJ,Toms River,2021-01-01,True,2022-09,ENT0064,,,True,PC064
+BR029,Siebold Insurance Agency,Southeast,TN,Chattanooga,2021-01-01,True,2023-08,ENT0029,,,True,PC029
+BR077,Harrisburg Insurance Associates,Northeast,PA,Harrisburg,2021-02-01,True,2022-04,ENT0077,,,True,PC077
+BR024,Prescott Benefits Group,Great Lakes,MI,Grand Rapids,2021-02-01,True,2022-03,ENT0024,,,True,PC024
+BR061,Annapolis Insurance Center,Mid-Atlantic & Carolinas,MD,Annapolis,2021-02-01,False,NaT,,T2-SAGE,ANNAPO-061,True,PC061
+BR060,Kimball Benefits Group,Mid-Atlantic & Carolinas,SC,Columbia,2021-02-01,True,2021-11,ENT0060,,,True,PC060
+BR070,Kimball & Dunmore Insurance,Great Lakes,MI,Kalamazoo,2021-03-01,True,2023-02,ENT0070,,,True,PC070
+BR073,Radcliffe Insurance Agency,West,WA,Spokane,2021-04-01,True,2022-06,ENT0073,,,True,PC073
+BR066,Thorne Benefits Group,Northeast,CT,Hartford,2021-04-01,True,2022-09,ENT0066,,,True,PC066
+BR023,Marchetti Risk Advisors,Mid-Atlantic & Carolinas,MD,Frederick,2021-04-01,True,2024-05,ENT0023,,,True,PC023
+BR026,Sheffield Risk Advisors,Central,MO,Kansas City,2021-05-01,True,2024-03,ENT0026,,,True,PC026
+BR031,Kessler Insurance Group,West,OR,Eugene,2021-06-01,True,2024-04,ENT0031,,,True,PC031
+BR072,Carroll Insurance Agency,Southeast,FL,Naples,2021-06-01,True,2023-08,ENT0072,,,True,PC072
+BR079,Langley-Vaughn Insurance Services,Mid-Atlantic & Carolinas,NC,Asheville,2021-06-01,True,2022-05,ENT0079,,,True,PC079
+BR027,Delaney & Dunmore Insurance,West,OR,Oregon City,2021-07-01,True,2024-02,ENT0027,,,True,PC027
+BR062,Dunmore Insurance Agency,Northeast,CT,Hartford,2021-07-01,True,2023-10,ENT0062,,,True,PC062
+BR059,Winslow Benefits Group,Mid-Atlantic & Carolinas,VA,Richmond,2021-08-01,True,2024-09,ENT0059,,,True,PC059
+BR078,Toledo Insurance Associates,Great Lakes,OH,Toledo,2021-08-01,True,2023-07,ENT0078,,,True,PC078
+BR076,Hartwell Family Insurance,Great Lakes,IN,Carmel,2021-09-01,False,NaT,,T1-QB,HARTWE-076,True,PC076
+BR074,Pruitt Risk Advisors,Great Lakes,MI,Troy,2021-10-01,True,2022-11,ENT0074,,,True,PC074
+BR071,Garrison Risk Advisors,Central,IA,Des Moines,2021-10-01,True,2024-01,ENT0071,,,True,PC071
+BR069,Galloway Insurance Agency,Central,CO,Denver,2021-10-01,False,NaT,,T1-QB,GALLOW-069,False,
+BR030,Mercer Agency,Great Lakes,WI,Madison,2021-10-01,True,2023-08,ENT0030,,,True,PC030
+BR067,Norcross & Hadley Insurance,West,AZ,Scottsdale,2021-10-01,True,2024-03,ENT0067,,,True,PC067
+BR075,Blackwood-Langley Insurance Services,Mid-Atlantic & Carolinas,MD,Annapolis,2021-10-01,True,2023-06,ENT0075,,,True,PC075
+BR028,Vaughn Agency,Central,MO,Springfield,2021-11-01,True,2023-04,ENT0028,,,True,PC028
+BR065,Kalamazoo Insurance Associates,Great Lakes,MI,Kalamazoo,2021-11-01,False,NaT,,T3-XERO,KALAMA-065,True,PC065
+BR068,Grand Rapids Insurance Center,Great Lakes,MI,Grand Rapids,2021-11-01,False,NaT,,T1-QB,GRAND-068,True,PC068
+BR057,Osborne Family Insurance,Southeast,FL,Sarasota,2021-12-01,True,2022-12,ENT0057,,,True,PC057
+BR025,Siebold Risk Advisors,Great Lakes,OH,Columbus,2021-12-01,True,2025-02,ENT0025,,,True,PC025
+BR058,Carroll Risk Advisors,Mid-Atlantic & Carolinas,SC,Columbia,2021-12-01,True,2024-08,ENT0058,,,True,PC058
+BR063,Galloway Benefits Group,Northeast,NY,Saratoga Springs,2021-12-01,True,2023-10,ENT0063,,,True,PC063
+BR032,Holloway Benefits Group,Mid-Atlantic & Carolinas,MD,Frederick,2021-12-01,True,2023-03,ENT0032,,,True,PC032
+BR054,Dalton & Sheffield Insurance,Mid-Atlantic & Carolinas,NC,Wilmington,2021-12-01,True,2024-04,ENT0054,,,True,PC054
+BR033,Savannah Insurance Center,Southeast,GA,Savannah,2021-12-01,True,2023-09,ENT0033,,,True,PC033
+BR034,Gallagher Agency,Mid-Atlantic & Carolinas,MD,Frederick,2021-12-01,True,2024-04,ENT0034,,,True,PC034
+BR035,Baker & Pruitt Insurance,Northeast,PA,Harrisburg,2021-12-01,True,2022-10,ENT0035,,,True,PC035
+BR036,Calloway & Anderson Insurance,Mid-Atlantic & Carolinas,NC,Asheville,2021-12-01,True,2023-01,ENT0036,,,True,PC036
+BR037,Athens Insurance Center,Southeast,GA,Athens,2021-12-01,False,NaT,,T4-LEGACY,ATHENS-037,True,PC037
+BR038,Fletcher Agency,Southeast,FL,Orlando,2021-12-01,True,2024-07,ENT0038,,,True,PC038
+BR039,Sutton & Pruitt Insurance,Northeast,NJ,Toms River,2021-12-01,False,NaT,,T4-LEGACY,SUTTON-039,True,PC039
+BR040,Ramsey Risk Advisors,Southeast,GA,Winder,2021-12-01,True,2022-09,ENT0040,,,True,PC040
+BR041,Naples Insurance Center,Southeast,FL,Naples,2021-12-01,True,2024-05,ENT0041,,,True,PC041
+BR042,Underwood Family Insurance,Mid-Atlantic & Carolinas,MD,Frederick,2021-12-01,True,2023-09,ENT0042,,,True,PC042
+BR055,Ainsworth Family Insurance,Southeast,TN,Nashville,2021-12-01,True,2022-08,ENT0055,,,True,PC055
+BR043,Frederick Insurance Associates,Mid-Atlantic & Carolinas,MD,Frederick,2021-12-01,True,2024-08,ENT0043,,,True,PC043
+BR045,Rutledge Risk Advisors,Mid-Atlantic & Carolinas,VA,Roanoke,2021-12-01,True,2024-06,ENT0045,,,True,PC045
+BR046,Cortland Insurance Group,Mid-Atlantic & Carolinas,MD,Annapolis,2021-12-01,True,2024-10,ENT0046,,,True,PC046
+BR047,Carroll-Brennan Insurance Services,Southeast,FL,Tampa,2021-12-01,True,2024-12,ENT0047,,,True,PC047
+BR048,Dunmore Risk Advisors,Northeast,NY,Albany,2021-12-01,True,2024-07,ENT0048,,,True,PC048
+BR049,Ingram Agency,Southeast,TN,Chattanooga,2021-12-01,True,2024-10,ENT0049,,,True,PC049
+BR050,Zeller Insurance Group,Mid-Atlantic & Carolinas,NC,Wilmington,2021-12-01,True,2022-11,ENT0050,,,True,PC050
+BR051,Radcliffe Agency,Mid-Atlantic & Carolinas,VA,Richmond,2021-12-01,True,2025-01,ENT0051,,,True,PC051
+BR052,Sutton-Kimball Insurance Services,Mid-Atlantic & Carolinas,VA,Richmond,2021-12-01,True,2025-01,ENT0052,,,True,PC052
+BR053,Charleston Insurance Associates,Mid-Atlantic & Carolinas,SC,Charleston,2021-12-01,True,2024-06,ENT0053,,,True,PC053
+BR044,Frederick Insurance Center,Mid-Atlantic & Carolinas,MD,Frederick,2021-12-01,False,NaT,,T4-LEGACY,FREDER-044,True,PC044
+BR056,Ellison Benefits Group,Southeast,GA,Athens,2021-12-01,True,2024-09,ENT0056,,,True,PC056
+BR113,Eastman Agency,Northeast,PA,Erie,2022-01-01,True,2024-08,ENT0113,,,True,PC113
+BR082,Ellison Risk Advisors,Central,MO,Fenton,2022-01-01,True,2025-01,ENT0082,,,True,PC082
+BR118,Newcomb-Olsen Insurance Services,Great Lakes,MI,Kalamazoo,2022-02-01,True,2025-02,ENT0118,,,True,PC118
+BR087,Erie Insurance Associates,Northeast,PA,Erie,2022-02-01,True,2024-02,ENT0087,,,True,PC087
+BR080,Kendrick Family Insurance,Central,IA,Cedar Rapids,2022-03-01,True,2025-01,ENT0080,,,True,PC080
+BR107,Eastman Family Insurance,Mid-Atlantic & Carolinas,SC,Charleston,2022-03-01,True,2025-04,ENT0107,,,True,PC107
+BR122,Hadley Benefits Group,Southeast,TN,Chattanooga,2022-04-01,True,2023-09,ENT0122,,,True,PC122
+BR121,Whitaker Insurance Agency,Great Lakes,WI,Green Bay,2022-04-01,True,2023-01,ENT0121,,,True,PC121
+BR114,Kessler & Pemberton Insurance,Mid-Atlantic & Carolinas,MD,Frederick,2022-04-01,False,NaT,,T2-SAGE,KESSLE-114,False,
+BR083,Lancaster Insurance Center,Northeast,PA,Lancaster,2022-05-01,True,2023-06,ENT0083,,,True,PC083
+BR091,Irwin Family Insurance,Mid-Atlantic & Carolinas,NC,Wilmington,2022-05-01,True,2023-01,ENT0091,,,True,PC091
+BR094,Blackwood Benefits Group,Mid-Atlantic & Carolinas,VA,Richmond,2022-05-01,True,2024-02,ENT0094,,,True,PC094
+BR108,Underwood Agency,Northeast,NY,Saratoga Springs,2022-05-01,True,2023-01,ENT0108,,,True,PC108
+BR106,Ellison Agency,Central,MO,Fenton,2022-05-01,True,2023-09,ENT0106,,,True,PC106
+BR086,Norcross-Lockhart Insurance Services,Great Lakes,IL,Peoria,2022-06-01,True,2023-10,ENT0086,,,True,PC086
+BR089,Norcross-Pemberton Insurance Services,Mid-Atlantic & Carolinas,VA,Richmond,2022-06-01,True,2024-12,ENT0089,,,True,PC089
+BR115,Fletcher Insurance Group,Northeast,NJ,Toms River,2022-07-01,True,2023-10,ENT0115,,,True,PC115
+BR081,Kendrick Benefits Group,Central,CO,Colorado Springs,2022-07-01,False,NaT,,T1-QB,KENDRI-081,True,PC081
+BR102,Abbott Benefits Group,Mid-Atlantic & Carolinas,MD,Annapolis,2022-07-01,True,2025-09,ENT0102,,,True,PC102
+BR109,Stanton Insurance Group,Mid-Atlantic & Carolinas,MD,Frederick,2022-07-01,True,2023-09,ENT0109,,,True,PC109
+BR096,Delaney Family Insurance,Central,TX,San Antonio,2022-07-01,True,2025-10,ENT0096,,,True,PC096
+BR092,Abbott-Galloway Insurance Services,Central,IA,Cedar Rapids,2022-07-01,True,2024-09,ENT0092,,,True,PC092
+BR097,Hartwell Insurance Agency,West,AZ,Tucson,2022-08-01,True,2023-11,ENT0097,,,True,PC097
+BR090,Jacksonville Insurance Center,Southeast,FL,Jacksonville,2022-08-01,False,NaT,,T3-XERO,JACKSO-090,True,PC090
+BR093,Hartford Insurance Associates,Northeast,CT,Hartford,2022-08-01,True,2023-05,ENT0093,,,True,PC093
+BR084,Yardley Insurance Agency,Great Lakes,MI,Lansing,2022-09-01,False,NaT,,T1-QB,YARDLE-084,True,PC084
+BR103,Pruitt Agency,Northeast,PA,Lancaster,2022-09-01,True,2024-02,ENT0103,,,True,PC103
+BR104,Kansas City Insurance Associates,Central,MO,Kansas City,2022-09-01,False,NaT,,T1-QB,KANSAS-104,True,PC104
+BR123,McAllister Risk Advisors,West,AZ,Scottsdale,2022-09-01,True,2024-11,ENT0123,,,True,PC123
+BR112,Kimball Insurance Agency,Great Lakes,MI,Grand Rapids,2022-09-01,True,2023-08,ENT0112,,,True,PC112
+BR099,Marchetti Insurance Agency,Mid-Atlantic & Carolinas,VA,Roanoke,2022-10-01,True,2023-11,ENT0099,,,True,PC099
+BR105,Pemberton Risk Advisors,Northeast,NJ,Morristown,2022-10-01,True,2023-09,ENT0105,,,True,PC105
+BR111,Underwood Risk Advisors,Mid-Atlantic & Carolinas,VA,Roanoke,2022-10-01,True,2025-03,ENT0111,,,True,PC111
+BR120,Yardley & Driscoll Insurance,Mid-Atlantic & Carolinas,SC,Greenville,2022-11-01,False,NaT,,T1-QB,YARDLE-120,True,PC120
+BR116,Emerson Insurance Group,Northeast,NJ,Morristown,2022-11-01,True,2023-09,ENT0116,,,True,PC116
+BR110,Lockhart Insurance Group,Central,IA,Cedar Rapids,2022-11-01,False,NaT,,T1-QB,LOCKHA-110,True,PC110
+BR098,Prescott Insurance Agency,Mid-Atlantic & Carolinas,VA,Richmond,2022-11-01,True,2023-07,ENT0098,,,True,PC098
+BR101,Denver Insurance Center,Central,CO,Denver,2022-11-01,True,2024-09,ENT0101,,,True,PC101
+BR119,Truitt Benefits Group,Central,IA,Des Moines,2022-11-01,True,2024-04,ENT0119,,,True,PC119
+BR088,Mercer & Olsen Insurance,Great Lakes,MI,Lansing,2022-12-01,True,2025-02,ENT0088,,,True,PC088
+BR100,Blackwood Insurance Agency,Great Lakes,WI,Madison,2022-12-01,True,2026-02,ENT0100,,,True,PC100
+BR085,Tolliver Benefits Group,Southeast,TN,Nashville,2022-12-01,True,2025-11,ENT0085,,,True,PC085
+BR095,Driscoll Family Insurance,Mid-Atlantic & Carolinas,NC,Wilmington,2022-12-01,False,NaT,,T3-XERO,DRISCO-095,True,PC095
+BR117,Carroll & Pruitt Insurance,Mid-Atlantic & Carolinas,MD,Frederick,2022-12-01,False,NaT,,T3-XERO,CARROL-117,True,PC117
+BR125,Baker Benefits Group,Northeast,PA,Erie,2023-01-01,True,2025-02,ENT0125,,,True,PC125
+BR144,Stanton Agency,Northeast,PA,Lancaster,2023-01-01,True,2025-05,ENT0144,,,True,PC144
+BR137,Garrison Benefits Group,West,AZ,Scottsdale,2023-01-01,True,2025-10,ENT0137,,,True,PC137
+BR138,Brennan Family Insurance,Central,CO,Colorado Springs,2023-02-01,True,2024-11,ENT0138,,,True,PC138
+BR157,Stanton & Vance Insurance,Southeast,FL,Tampa,2023-02-01,True,2025-07,ENT0157,,,True,PC157
+BR146,Dunmore & McAllister Insurance,Mid-Atlantic & Carolinas,MD,Frederick,2023-02-01,True,2024-04,ENT0146,,,True,PC146
+BR130,Crandall Family Insurance,Northeast,NJ,Toms River,2023-02-01,True,2025-05,ENT0130,,,True,PC130
+BR158,Hadley Insurance Group,Northeast,NY,Buffalo,2023-03-01,True,2024-06,ENT0158,,,True,PC158
+BR142,Vaughn Insurance Agency,Great Lakes,IL,Peoria,2023-03-01,False,NaT,,T3-XERO,VAUGHN-142,True,PC142
+BR126,Abbott Risk Advisors,Northeast,NJ,Toms River,2023-03-01,True,2024-05,ENT0126,,,True,PC126
+BR129,Vance Benefits Group,Central,MO,Fenton,2023-03-01,True,2025-11,ENT0129,,,True,PC129
+BR147,Grand Rapids Insurance Associates,Great Lakes,MI,Grand Rapids,2023-04-01,True,2025-06,ENT0147,,,True,PC147
+BR139,Abbott & Langley Insurance,Great Lakes,WI,Madison,2023-04-01,True,2024-12,ENT0139,,,True,PC139
+BR134,Vance Agency,Great Lakes,OH,Toledo,2023-05-01,True,2024-02,ENT0134,,,True,PC134
+BR133,Anderson Family Insurance,Mid-Atlantic & Carolinas,VA,Richmond,2023-05-01,True,2024-08,ENT0133,,,True,PC133
+BR124,Lindgren Benefits Group,Central,TX,Austin,2023-05-01,True,2026-02,ENT0124,,,True,PC124
+BR156,Fletcher Benefits Group,Mid-Atlantic & Carolinas,VA,Roanoke,2023-05-01,True,2025-03,ENT0156,,,True,PC156
+BR152,Eastman-Thorne Insurance Services,West,AZ,Tucson,2023-05-01,False,NaT,,T2-SAGE,EASTMA-152,True,PC152
+BR140,Carmel Insurance Center,Great Lakes,IN,Carmel,2023-05-01,True,2026-07,ENT0140,,,True,PC140
+BR141,Cortland & Pruitt Insurance,Southeast,FL,Orlando,2023-05-01,True,2026-05,ENT0141,,,True,PC141
+BR143,Emerson Risk Advisors,Southeast,GA,Winder,2023-06-01,True,2026-05,ENT0143,,,True,PC143
+BR149,Whitaker Benefits Group,West,WA,Spokane,2023-06-01,True,2024-02,ENT0149,,,True,PC149
+BR136,Eastman & Fletcher Insurance,Great Lakes,IN,Fort Wayne,2023-06-01,True,2024-03,ENT0136,,,True,PC136
+BR145,Hartwell & Yardley Insurance,Mid-Atlantic & Carolinas,SC,Charleston,2023-07-01,True,2025-09,ENT0145,,,True,PC145
+BR131,Fairbanks Insurance Group,Central,CO,Colorado Springs,2023-07-01,True,2025-01,ENT0131,,,True,PC131
+BR153,Spokane Insurance Center,West,WA,Spokane,2023-08-01,True,2026-06,ENT0153,,,True,PC153
+BR155,Jansen Risk Advisors,West,AZ,Tucson,2023-08-01,True,2025-02,ENT0155,,,True,PC155
+BR127,Anderson Benefits Group,West,AZ,Tucson,2023-09-01,True,2024-09,ENT0127,,,True,PC127
+BR135,Oregon City Insurance Center,West,OR,Oregon City,2023-09-01,False,NaT,,T1-QB,OREGON-135,True,PC135
+BR154,Everly Benefits Group,Mid-Atlantic & Carolinas,NC,Raleigh,2023-09-01,True,2024-08,ENT0154,,,True,PC154
+BR128,Jansen Insurance Group,Northeast,PA,Harrisburg,2023-10-01,True,2025-03,ENT0128,,,True,PC128
+BR150,Fenwick Risk Advisors,Southeast,FL,Orlando,2023-10-01,True,2026-02,ENT0150,,,True,PC150
+BR148,Lockhart Agency,Mid-Atlantic & Carolinas,SC,Greenville,2023-11-01,True,2024-11,ENT0148,,,True,PC148
+BR132,Crandall-Bellamy Insurance Services,Great Lakes,OH,Toledo,2023-12-01,True,2026-08,ENT0132,,,True,PC132
+BR151,Delaney-Jansen Insurance Services,Great Lakes,WI,Green Bay,2023-12-01,True,2025-05,ENT0151,,,True,PC151
+BR188,Bellamy Family Insurance,Great Lakes,OH,Dayton,2024-01-01,True,2025-07,ENT0188,,,True,PC188
+BR186,Fenwick Insurance Agency,Great Lakes,IL,Peoria,2024-01-01,False,NaT,,T1-QB,FENWIC-186,True,PC186
+BR195,Roanoke Insurance Associates,Mid-Atlantic & Carolinas,VA,Roanoke,2024-01-01,True,2026-06,ENT0195,,,True,PC195
+BR173,Marchetti & Emerson Insurance,Southeast,GA,Athens,2024-01-01,True,2026-08,ENT0173,,,True,PC173
+BR194,Everly-Newcomb Insurance Services,West,AZ,Tucson,2024-02-01,True,2025-11,ENT0194,,,True,PC194
+BR187,Fairbanks Risk Advisors,Great Lakes,IL,Peoria,2024-02-01,True,2026-08,ENT0187,,,True,PC187
+BR185,Yardley Insurance Group,Northeast,NY,Albany,2024-02-01,True,2025-07,ENT0185,,,True,PC185
+BR179,Saratoga Springs Insurance Center,Northeast,NY,Saratoga Springs,2024-03-01,True,2025-03,ENT0179,,,True,PC179
+BR177,Pemberton-Ingram Insurance Services,Central,TX,San Antonio,2024-03-01,False,NaT,,T3-XERO,PEMBER-177,True,PC177
+BR159,Fenwick-Cortland Insurance Services,Great Lakes,IN,Carmel,2024-04-01,True,2026-08,ENT0159,,,True,PC159
+BR175,Saratoga Springs Insurance Associates,Northeast,NY,Saratoga Springs,2024-05-01,False,NaT,,T2-SAGE,SARATO-175,False,
+BR184,Kendrick Insurance Agency,Great Lakes,OH,Columbus,2024-05-01,True,2026-08,ENT0184,,,True,PC184
+BR192,Rutledge Benefits Group,Mid-Atlantic & Carolinas,NC,Raleigh,2024-05-01,True,2026-08,ENT0192,,,True,PC192
+BR170,Whitaker-Vance Insurance Services,Mid-Atlantic & Carolinas,NC,Wilmington,2024-05-01,True,2026-08,ENT0170,,,True,PC170
+BR164,Nolan Insurance Group,Northeast,CT,Hartford,2024-05-01,True,2026-04,ENT0164,,,True,PC164
+BR181,Sheffield Insurance Agency,Central,MO,Springfield,2024-06-01,True,2025-08,ENT0181,,,True,PC181
+BR166,Cortland Insurance Agency,Great Lakes,IL,Naperville,2024-06-01,True,2026-08,ENT0166,,,True,PC166
+BR183,Osborne & Fletcher Insurance,West,WA,Spokane,2024-06-01,False,NaT,,T1-QB,OSBORN-183,True,PC183
+BR167,Ainsworth Benefits Group,West,WA,Spokane,2024-06-01,True,2026-08,ENT0167,,,True,PC167
+BR191,Scottsdale Insurance Associates,West,AZ,Scottsdale,2024-06-01,True,2026-02,ENT0191,,,True,PC191
+BR168,Osborne & Marchetti Insurance,Central,MO,Kansas City,2024-06-01,True,2026-08,ENT0168,,,True,PC168
+BR169,Driscoll Benefits Group,Southeast,FL,Naples,2024-06-01,True,2025-10,ENT0169,,,True,PC169
+BR197,Langley Family Insurance,Great Lakes,MI,Troy,2024-07-01,False,NaT,,T3-XERO,LANGLE-197,False,
+BR193,Pruitt-Lindgren Insurance Services,Northeast,PA,Erie,2024-07-01,False,NaT,,T2-SAGE,PRUITT-193,True,PC193
+BR174,Fort Worth Insurance Associates,Central,TX,Fort Worth,2024-07-01,False,NaT,,T3-XERO,FORT-174,True,PC174
+BR190,Richmond Insurance Associates,Mid-Atlantic & Carolinas,VA,Richmond,2024-08-01,False,NaT,,T1-QB,RICHMO-190,True,PC190
+BR176,Fenwick Agency,Great Lakes,WI,Madison,2024-08-01,False,NaT,,T3-XERO,FENWIC-176,True,PC176
+BR163,Ashford-Prescott Insurance Services,Southeast,GA,Athens,2024-09-01,False,NaT,,T2-SAGE,ASHFOR-163,True,PC163
+BR160,Langley Benefits Group,Mid-Atlantic & Carolinas,SC,Charleston,2024-09-01,False,NaT,,T2-SAGE,LANGLE-160,True,PC160
+BR182,Kessler Insurance Agency,Great Lakes,WI,Madison,2024-10-01,False,NaT,,T3-XERO,KESSLE-182,True,PC182
+BR189,Sutton Agency,West,WA,Spokane,2024-10-01,False,NaT,,T1-QB,SUTTON-189,True,PC189
+BR171,Annapolis Insurance Associates,Mid-Atlantic & Carolinas,MD,Annapolis,2024-10-01,False,NaT,,T1-QB,ANNAPO-171,True,PC171
+BR161,Holloway-Blackwood Insurance Services,Mid-Atlantic & Carolinas,SC,Columbia,2024-11-01,False,NaT,,T2-SAGE,HOLLOW-161,False,
+BR172,Irwin Insurance Group,Great Lakes,MI,Grand Rapids,2024-11-01,False,NaT,,T3-XERO,IRWIN-172,False,
+BR165,Pemberton & Hartwell Insurance,Great Lakes,IN,Carmel,2024-11-01,False,NaT,,T1-QB,PEMBER-165,True,PC165
+BR178,Eastman-Rutledge Insurance Services,Northeast,PA,Erie,2024-12-01,False,NaT,,T2-SAGE,EASTMA-178,False,
+BR196,Toledo Insurance Center,Great Lakes,OH,Toledo,2024-12-01,False,NaT,,T1-QB,TOLEDO-196,True,PC196
+BR180,Sheffield Insurance Group,Great Lakes,WI,Green Bay,2024-12-01,False,NaT,,T2-SAGE,SHEFFI-180,True,PC180
+BR198,Osborne & Rutledge Insurance,Central,TX,San Antonio,2024-12-01,False,NaT,,T3-XERO,OSBORN-198,True,PC198
+BR162,Norcross Insurance Agency,Northeast,PA,Lancaster,2024-12-01,False,NaT,,T1-QB,NORCRO-162,True,PC162
+BR213,Vaughn Insurance Group,Mid-Atlantic & Carolinas,VA,Roanoke,2025-01-01,False,NaT,,T2-SAGE,VAUGHN-213,True,PC213
+BR226,Gallagher Risk Advisors,Mid-Atlantic & Carolinas,MD,Frederick,2025-02-01,False,NaT,,T1-QB,GALLAG-226,False,
+BR202,Eastman Benefits Group,Northeast,NY,Saratoga Springs,2025-02-01,False,NaT,,T3-XERO,EASTMA-202,True,PC202
+BR216,Olsen Family Insurance,Southeast,GA,Winder,2025-02-01,False,NaT,,T2-SAGE,OLSEN-216,False,
+BR199,Wilmington Insurance Associates,Mid-Atlantic & Carolinas,NC,Wilmington,2025-02-01,False,NaT,,T1-QB,WILMIN-199,False,
+BR203,Toms River Insurance Center,Northeast,NJ,Toms River,2025-03-01,False,NaT,,T2-SAGE,TOMS-203,True,PC203
+BR208,Fairbanks & Winslow Insurance,Great Lakes,IL,Naperville,2025-03-01,False,NaT,,T2-SAGE,FAIRBA-208,False,
+BR223,Garrison Family Insurance,Southeast,TN,Knoxville,2025-03-01,False,NaT,,T2-SAGE,GARRIS-223,True,PC223
+BR210,Rutledge Insurance Group,Mid-Atlantic & Carolinas,SC,Charleston,2025-03-01,False,NaT,,T1-QB,RUTLED-210,True,PC210
+BR219,Troy Insurance Associates,Great Lakes,MI,Troy,2025-03-01,False,NaT,,T2-SAGE,TROY-219,False,
+BR215,Langley & Hartwell Insurance,West,OR,Eugene,2025-03-01,False,NaT,,T2-SAGE,LANGLE-215,True,PC215
+BR217,Carmel Insurance Associates,Great Lakes,IN,Carmel,2025-03-01,False,NaT,,T3-XERO,CARMEL-217,False,
+BR228,Hartford Insurance Center,Northeast,CT,Hartford,2025-03-01,False,NaT,,T1-QB,HARTFO-228,False,
+BR206,Bellamy Benefits Group,Central,MO,Fenton,2025-04-01,False,NaT,,T2-SAGE,BELLAM-206,False,
+BR224,Stanton & Driscoll Insurance,Great Lakes,IN,Fort Wayne,2025-04-01,False,NaT,,T2-SAGE,STANTO-224,False,
+BR201,Delaney & Ashford Insurance,Great Lakes,IN,Fort Wayne,2025-04-01,False,NaT,,T2-SAGE,DELANE-201,True,PC201
+BR229,Galloway-Radcliffe Insurance Services,Southeast,GA,Athens,2025-05-01,False,NaT,,T1-QB,GALLOW-229,True,PC229
+BR230,Crandall Risk Advisors,Central,IA,Cedar Rapids,2025-05-01,False,NaT,,T2-SAGE,CRANDA-230,True,PC230
+BR211,Underwood Insurance Group,Great Lakes,IN,Carmel,2025-05-01,False,NaT,,T1-QB,UNDERW-211,True,PC211
+BR205,Wakefield Insurance Agency,West,WA,Spokane,2025-06-01,False,NaT,,T1-QB,WAKEFI-205,True,PC205
+BR222,Whitaker Agency,Southeast,FL,Sarasota,2025-07-01,False,NaT,,T3-XERO,WHITAK-222,True,PC222
+BR207,Dalton Family Insurance,Mid-Atlantic & Carolinas,SC,Charleston,2025-07-01,False,NaT,,T1-QB,DALTON-207,True,PC207
+BR212,Yardley Family Insurance,Great Lakes,IL,Peoria,2025-08-01,False,NaT,,T2-SAGE,YARDLE-212,False,
+BR214,Greenville Insurance Associates,Mid-Atlantic & Carolinas,SC,Greenville,2025-08-01,False,NaT,,T3-XERO,GREENV-214,True,PC214
+BR220,Calloway & Fletcher Insurance,Central,CO,Colorado Springs,2025-09-01,False,NaT,,T2-SAGE,CALLOW-220,True,PC220
+BR209,Radcliffe Benefits Group,West,WA,Tacoma,2025-09-01,False,NaT,,T2-SAGE,RADCLI-209,True,PC209
+BR225,Ramsey Agency,Northeast,PA,Lancaster,2025-09-01,False,NaT,,T3-XERO,RAMSEY-225,False,
+BR227,Des Moines Insurance Associates,Central,IA,Des Moines,2025-09-01,False,NaT,,T2-SAGE,DES-227,True,PC227
+BR221,Chattanooga Insurance Associates,Southeast,TN,Chattanooga,2025-11-01,False,NaT,,T2-SAGE,CHATTA-221,False,
+BR200,Dalton Benefits Group,Mid-Atlantic & Carolinas,SC,Greenville,2025-11-01,False,NaT,,T3-XERO,DALTON-200,True,PC200
+BR218,Dalton Insurance Group,Mid-Atlantic & Carolinas,VA,Roanoke,2025-12-01,False,NaT,,T2-SAGE,DALTON-218,True,PC218
+BR204,Yardley Benefits Group,Great Lakes,IL,Peoria,2025-12-01,False,NaT,,T2-SAGE,YARDLE-204,True,PC204
+BR251,Brennan Insurance Agency,Central,CO,Denver,2026-01-01,False,NaT,,T1-QB,BRENNA-251,False,
+BR248,Pruitt-Hadley Insurance Services,Mid-Atlantic & Carolinas,VA,Roanoke,2026-02-01,False,NaT,,T2-SAGE,PRUITT-248,True,PC248
+BR244,Everly Insurance Agency,Great Lakes,IL,Naperville,2026-02-01,False,NaT,,T1-QB,EVERLY-244,False,
+BR240,Brennan Insurance Group,Great Lakes,OH,Columbus,2026-02-01,False,NaT,,T2-SAGE,BRENNA-240,False,
+BR243,Thorne-Langley Insurance Services,Central,MO,Fenton,2026-03-01,False,NaT,,T1-QB,THORNE-243,False,
+BR241,Ramsey Insurance Group,Central,TX,Austin,2026-04-01,False,NaT,,T2-SAGE,RAMSEY-241,True,PC241
+BR233,Calloway Benefits Group,Northeast,NJ,Toms River,2026-04-01,False,NaT,,T3-XERO,CALLOW-233,False,
+BR237,Galloway Family Insurance,Northeast,NJ,Toms River,2026-05-01,False,NaT,,T2-SAGE,GALLOW-237,False,
+BR239,Ainsworth Insurance Group,Central,TX,San Antonio,2026-05-01,False,NaT,,T1-QB,AINSWO-239,True,PC239
+BR246,Abbott Family Insurance,Mid-Atlantic & Carolinas,NC,Wilmington,2026-06-01,False,NaT,,T3-XERO,ABBOTT-246,False,
+BR231,Tolliver & Norcross Insurance,Northeast,PA,Harrisburg,2026-06-01,False,NaT,,T1-QB,TOLLIV-231,False,
+BR234,Abbott Insurance Agency,Great Lakes,IL,Peoria,2026-07-01,False,NaT,,T3-XERO,ABBOTT-234,False,
+BR235,Wakefield & Ainsworth Insurance,Great Lakes,IL,Naperville,2026-08-01,False,NaT,,T3-XERO,WAKEFI-235,False,
+BR238,Kessler Risk Advisors,Great Lakes,IL,Peoria,2026-09-01,False,NaT,,T1-QB,KESSLE-238,False,
+BR232,Rutledge & Hartwell Insurance,Central,CO,Colorado Springs,2026-09-01,False,NaT,,T2-SAGE,RUTLED-232,True,PC232
+BR245,Sutton & Radcliffe Insurance,Southeast,FL,Jacksonville,2026-10-01,False,NaT,,T1-QB,SUTTON-245,False,
+BR236,Newcomb Insurance Agency,Central,IA,Des Moines,2026-11-01,False,NaT,,T1-QB,NEWCOM-236,False,
+BR247,Sarasota Insurance Associates,Southeast,FL,Sarasota,2026-11-01,False,NaT,,T3-XERO,SARASO-247,False,
+BR250,Green Bay Insurance Associates,Great Lakes,WI,Green Bay,2026-11-01,False,NaT,,T2-SAGE,GREEN-250,False,
+BR249,Radcliffe-Olsen Insurance Services,Northeast,NY,Rochester,2026-11-01,False,NaT,,T2-SAGE,RADCLI-249,True,PC249
+HQ,Corporate HQ,Corporate,MI,Traverse City,,True,2019-01,ENT0000,,,True,PC000

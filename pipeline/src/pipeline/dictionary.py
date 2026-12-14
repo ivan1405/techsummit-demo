@@ -316,6 +316,7 @@ COLUMNS = ["run_id", "dataset", "layer", "column_name", "position", "data_type",
            "distinct_count", "sample_values", "upstream", "transformation", "pii", "pii_origin"]
 
 PII_PATTERNS = {
+    "employee_id": re.compile(r"^employee_id$"),
     "email": re.compile(r"(^|_)e_?mail(_|$)"),
     "name": re.compile(r"^(full_?name|first_?name|last_?name|surname|customer_name|contact_name|agency_president|name)$"),
     "phone": re.compile(r"(^|_)(phone|mobile|tel)(_|$)"),
@@ -326,7 +327,63 @@ PII_PATTERNS = {
 NOT_PROPAGATED = re.compile(r"(?<![a-z])(count|sum|avg|mean|min|max|hash)(?![a-z])", re.I)
 
 
+EXPENSE_COLUMNS = {
+    "period": "Fiscal reporting month (YYYY-MM).", "branch_code": "Canonical branch identifier.",
+    "branch_name": "Display name of the fictional branch.", "region": "Branch operating region.",
+    "state": "State of the branch office.", "city": "City of the branch office.",
+    "acquisition_date": "Date the branch joined the group.", "erp_integrated": "Branch reports through the group ERP.",
+    "erp_cutover_month": "First month of transaction-level ERP reporting.", "erp_entity": "Branch's ERP entity code.",
+    "local_coa_template": "Local chart of accounts used by the branch.",
+    "tb_submitter_code": "Branch code on trial-balance submissions.",
+    "central_payroll": "Branch uses the central payroll register.", "payroll_company_code": "Branch code in payroll.",
+    "account": "Consolidated chart of accounts code.", "account_name": "Consolidated account name.",
+    "pl_group": "Top-level P&L classification.", "pl_line": "Reporting line for the consolidated P&L.",
+    "in_adjusted_ebitda": "Account participates in adjusted EBITDA.",
+    "year": "Calendar year of the reporting month.", "quarter": "Calendar quarter of the reporting month.",
+    "month_start": "First calendar day of the month.",
+    "source": "Delivery or estimate supplying the financial record.",
+    "detail_level": "Indicates transaction detail or summary-only reporting.",
+    "mapping_rule_id": "Applied local, payroll, vendor, direct ERP, suspense or estimate rule.",
+    "mapping_version": "SHA-256 of the applicable mapping reference retained in Bronze.",
+    "review_required": "True for unresolved suspense entries and late-delivery estimates.",
+    "amount": "USD amount; the mapped P&L uses natural revenue and expense signs.",
+    "exception_id": "Generated row identifier within the exception output.",
+    "local_account": "Account code in a branch's local chart.", "local_account_name": "Delivered local account name.",
+    "issue": "Control or mapping problem that generated the exception.",
+    "suggested_account": "Dataset's suggested consolidated account or follow-up action.",
+    "confidence": "Confidence supplied with the dataset suggestion (0–1).",
+    "status": "Current exception or reconciliation status.",
+    "ledger_compensation": "Compensation taken from ERP or mapped TB, in USD.",
+    "payroll_register_compensation": "Compensation from central payroll, in USD.",
+    "variance": "Ledger compensation minus payroll register compensation, in USD.",
+    "variance_pct": "Variance divided by payroll register compensation (fraction).",
+    "role": "Canonical employee role mapped from the delivered job title.",
+    "headcount": "Employees in the payroll cohort for the month.", "base_pay": "Base salary in USD.",
+    "commission_pay": "Commissions paid in USD.", "bonus_pay": "Bonuses paid in USD.",
+    "employer_taxes": "Employer payroll taxes in USD.", "health_benefits": "Employer health benefit costs in USD.",
+    "retirement_match": "Employer retirement contributions in USD.", "benefits_enrolled": "Employees enrolled in benefits.",
+    "vendor_category": "Vendor classification used by expense reclassification rules.", "vendor": "Vendor display name.",
+    "as_reported": "2024 USD amount using rules effective in the reporting period.",
+    "restated": "2024 USD amount using current rules.",
+    "journal_line_id": "Journal entry line identifier.", "posting_date": "Date posted to the ledger.",
+    "fiscal_period": "Fiscal posting month (YYYY-MM).", "entity": "Delivered ERP entity code.",
+    "description": "Delivered journal-line description.", "submitter_code": "Delivered branch submitter code.",
+    "ytd_debit": "Cumulative year-to-date debits in USD.", "ytd_credit": "Cumulative year-to-date credits in USD.",
+    "balance": "YTD debit less YTD credit in USD.", "activity": "Signed monthly activity after differencing YTD balances.",
+    "template": "Local chart template used to find mapping candidates.",
+    "employee_id": "Sensitive identifier for an individual employee.", "job_title": "Job title recorded in the payroll register.",
+}
+EXPENSE_DATASETS = {
+    "dim_branch", "dim_account", "dim_date", "fact_pnl_mapped_monthly", "fact_mapping_exceptions",
+    "fact_reconciliation_monthly", "fact_pnl_restatement_2024", "fact_payroll_drivers_monthly",
+    "fact_ap_spend_by_vendor_monthly", "erp_journal_lines", "trial_balance_ytd", "payroll_register",
+}
+
+
 def describe(dataset: str, column: str) -> str:
+    name = dataset.split(".", 1)[-1]
+    if name in EXPENSE_DATASETS and column in EXPENSE_COLUMNS:
+        return EXPENSE_COLUMNS[column]
     return DESCRIPTIONS.get(dataset, {}).get(column) or METADATA.get(column, "")
 
 

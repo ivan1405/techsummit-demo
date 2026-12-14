@@ -38,6 +38,9 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
         carrier_csv: bytes | None = None) -> dict:
     settings = settings or Settings()
     lake = lake or Lake(settings)
+    if settings.expense_dir:
+        from .expense import run_expense
+        return run_expense(lake, trigger)
     lake.ensure_buckets()
     rec = LineageRecorder(emit_url=settings.openlineage_url, trigger=trigger)
     run_ts = datetime.now(timezone.utc)

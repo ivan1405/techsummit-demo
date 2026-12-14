@@ -19,6 +19,15 @@ from . import impact, sources
 log = logging.getLogger(__name__)
 
 TABLE_DOCS = {
+    "dim_branch": "Synthetic branch master: reporting system, ERP cutover, acquisition and payroll identifiers.",
+    "dim_account": "Consolidated chart of accounts, reporting lines, and adjusted EBITDA treatment.",
+    "fact_pnl_mapped_monthly": "Rebuilt monthly P&L from ERP, YTD trial balances and payroll. Includes detail level, rule ID and mapping version.",
+    "fact_mapping_exceptions": "Rebuilt unresolved mappings, reclassifications, late trial balances and payroll reconciliation breaks.",
+    "fact_reconciliation_monthly": "Rebuilt monthly comparison of ledger compensation to the payroll register by branch.",
+    "fact_pnl_restatement_2024": "2024 amounts by account under effective-dated rules and current mapping rules.",
+    "fact_payroll_drivers_monthly": "Synthetic snapshot of aggregate monthly pay, headcount and benefits by branch and role.",
+    "fact_ap_spend_by_vendor_monthly": "Synthetic snapshot of ERP accounts payable spend by branch, month, account and vendor.",
+    "expense_gold_reconciliation": "Run-level comparison of rebuilt Gold against delivered references.",
     "insurance_mapping_exceptions": "Run-scoped unresolved AMS records and candidate mappings awaiting approval.",
     "insurance_rule_usage": "Exact versioned mapping rules applied to each gold field, by run.",
     "insurance_reconciliation": "Financial reconciliation against supplied comparison snapshots, in integer cents.",
@@ -317,6 +326,15 @@ class Catalog:
             "SELECT job_name, dataset, rule, rows_affected FROM data_quality WHERE run_id = ? "
             "ORDER BY rows_affected DESC", [run_id])
         result = {"run_id": run_id, "rules": rules, "total_rows_dropped": sum(r["rows_affected"] for r in rules)}
+        if "expense_gold_reconciliation" in self.tables:
+            result["expense_reconciliation"] = self._rows(
+                'SELECT "table", actual_rows, expected_rows, passed, baseline, local_mapping_version FROM expense_gold_reconciliation WHERE _run_id=? ORDER BY "table"',
+                [run_id])
+            result["expense_exceptions"] = self._rows(
+                "SELECT issue, status, local_account, MAX(local_account_name) AS local_account_name, "
+                "suggested_account, count(*) AS records, round(sum(abs(amount)),2) AS gross_usd "
+                "FROM fact_mapping_exceptions GROUP BY issue, status, local_account, suggested_account "
+                "ORDER BY status='Open' DESC, records DESC", [])
         if "insurance_mapping_exceptions" in self.tables:
             result["mapping_exceptions"] = self._rows(
                 "SELECT source_dataset, issue, mapping_status, source_code, candidate_mappings, "

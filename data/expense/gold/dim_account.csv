@@ -1,0 +1,33 @@
+account,account_name,pl_group,pl_line,in_adjusted_ebitda
+4000,Commission Revenue - New Business,Revenue,Revenue,True
+4010,Commission Revenue - Renewal,Revenue,Revenue,True
+4100,Contingent Commission,Revenue,Revenue,True
+4200,Fee Income,Revenue,Revenue,True
+5000,Producer Commissions & Bonuses,Compensation,Producer compensation,True
+5100,Salaries - Producers (base),Compensation,Salaries,True
+5110,Salaries - Service & Admin,Compensation,Salaries,True
+5120,Salaries - Branch Management,Compensation,Salaries,True
+5130,Salaries - Corporate,Compensation,Salaries,True
+5150,Bonuses - Staff,Compensation,Salaries,True
+5200,Payroll Taxes,Compensation,Benefits & payroll taxes,True
+5210,Health & Welfare Benefits,Compensation,Benefits & payroll taxes,True
+5220,Retirement Plan Match,Compensation,Benefits & payroll taxes,True
+5300,Temporary & Contract Labor,Compensation,Temporary labor,True
+6000,Rent,Occupancy,Occupancy,True
+6010,Utilities,Occupancy,Occupancy,True
+6100,Software & SaaS Licences,Technology,Technology,True
+6110,IT Support & Hardware,Technology,Technology,True
+6120,Telecom,Technology,Technology,True
+6200,Marketing & Advertising,Sales & marketing,Sales & marketing,True
+6210,Lead Generation,Sales & marketing,Sales & marketing,True
+6300,Travel & Entertainment,Other operating,Travel & entertainment,True
+6400,Professional Fees - Legal,Other operating,Professional fees,True
+6410,Professional Fees - Accounting,Other operating,Professional fees,True
+6500,E&O Insurance,Other operating,Insurance & licensing,True
+6510,Licences & Carrier Appointments,Other operating,Insurance & licensing,True
+6600,Office Supplies & Postage,Other operating,Other G&A,True
+6700,Dues & Subscriptions,Other operating,Other G&A,True
+6800,Bank & Merchant Fees,Other operating,Other G&A,True
+6900,Other G&A,Other operating,Other G&A,True
+7900,Integration & Deal Costs,Non-recurring,Non-recurring,False
+9999,Suspense - Unmapped,Suspense,Suspense,False

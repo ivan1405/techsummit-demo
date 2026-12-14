@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 
 from . import connectors, insurance_approval, onboarded, ops
 from .config import Settings
+from . import expense
 from .lake import Lake
 from .run import run
 
@@ -66,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
     def _handle(self, fn) -> None:
         try:
             self._send(200, fn())
-        except (onboarded.OnboardError, connectors.ConnectorError, ops.OpsError, insurance_approval.ApprovalError,
+        except (onboarded.OnboardError, connectors.ConnectorError, ops.OpsError, insurance_approval.ApprovalError, expense.ApprovalError,
                 json.JSONDecodeError) as exc:
             self._send(400, {"detail": str(exc)})
         except Exception as exc:  # noqa: BLE001
@@ -96,6 +97,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._handle(lambda: _run(_lake()))
         if self.path == "/insurance/mappings":
             return self._handle(self._mapping)
+        if self.path == "/expense/mappings":
+            return self._handle(self._expense_mapping)
+        if self.path == "/expense/suggestion-context":
+            return self._handle(lambda: expense.suggestion_context(_lake(), self._body().get("local_account")))
         if self.path.startswith("/arrivals/") and self.path.endswith("/late"):
             source = self.path.removeprefix("/arrivals/").removesuffix("/late")
             return self._handle(lambda: ops.delay(_lake(), source, self._body().get("minutes")))
@@ -142,6 +147,11 @@ class Handler(BaseHTTPRequestHandler):
             summary = run(lake.settings, lake, f"mapping_{body['action']}", carrier_csv=csv)
             insurance_approval.activate(lake, csv)
             return summary
+
+    def _expense_mapping(self) -> dict:
+        body = self._body()
+        with _run_lock:
+            return expense.change_mapping(_lake(), body)
 
     def _sample(self, name: str) -> dict:
         body = self._body()

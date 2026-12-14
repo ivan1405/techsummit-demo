@@ -9,6 +9,7 @@ Standard library only, so `make demo` runs without installing anything on the ho
 
 import argparse
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -16,31 +17,13 @@ import urllib.request
 import webbrowser
 
 TOUR = [
-    ("Chat", "#chat", 'Ask "Are we ahead of budget this year?" then drill into Southeast retention. Expand the SQL and MCP calls.'),
-    ("Lineage", "#lineage", "Trace gold.fact_revenue_monthly.revenue to the four AMS feeds and carrier_id to its CSV version."),
-    ("Data dictionary", "#dictionary",
-     "Personal data is tagged (PII) and masked for the reader role. Switch to Analyst in the header to see raw "
-     "values. Click ? next to a column to ask how it is calculated."),
-    ("Onboard a source", "#dictionary",
-     "+ Add data source > Saved connection 'brokerage', table agency_service_cases. "
-     "Review the suggested agency link, validate, approve, then Accept & implement."),
-    ("Impact analysis", "#impact", "Preview dropping AgencyCommission from bronze.epic_commissions."),
-    ("Data quality", "#quality", "Show unresolved EZLynx fees and which extra source fields would let a steward map them."),
-    ("Run history", "#runs",
-     "Simulate late delivery for hawksoft_commissions or gl_operating_expense, then Run pipeline now. "
-     "The alert shows the previous delivery was reused. Deliver now clears the simulation."),
-    ("Chat", "#chat", 'Ask "Is any data late?" and "What changed since the last run?".'),
+    ("Chat", "#chat", 'Ask "Why did operating expenses grow faster than revenue in the last 12 months?"'),
+    ("Lineage", "#lineage", "Trace gold.fact_pnl_mapped_monthly.mapping_rule_id to the versioned codebooks."),
+    ("Data quality", "#quality", "Review 6455 IT Consulting. As Analyst, approve the suggestion and restore the baseline."),
+    ("Data dictionary", "#dictionary", "Preview the mapped P&L and query individual rule versions."),
+    ("Impact analysis", "#impact", "Preview dropping ytd_debit from bronze.trial_balance_ytd."),
+    ("Chat", "#chat", "Compare the 2024 as-reported and restated P&L."),
 ]
-
-
-BROKERAGE = {"name": "brokerage", "url": "postgresql://reader:reader@source-db:5432/erp",
-             "description": "Agency service read replica (demo Postgres)"}
-
-
-def seed(base: str) -> None:
-    """Save the demo Postgres connection for the onboarding walkthrough."""
-    if not any(c["name"] == BROKERAGE["name"] for c in call(base, "/connections")):
-        call(base, "/connections", BROKERAGE)
 
 
 def call(base: str, path: str, body: dict | None = None, method: str | None = None, timeout: float = 120,
@@ -70,101 +53,30 @@ def chat(base: str, question: str) -> str:
     return call(base, "/chat", {"messages": [{"role": "user", "content": question}]}, timeout=175)["reply"]
 
 
-def check_pii(base):
-    def president(role):
-        data = call(base, "/dictionary?dataset=gold.dim_agency", role=role)
-        return next(c for c in data["datasets"][0]["columns"] if c["column_name"] == "agency_president")
-
-    reader, analyst = president("reader"), president("analyst")
-    return (reader["pii"] == analyst["pii"] == "name"
-            and "***" in reader["sample_values"] and "***" not in analyst["sample_values"]
-            and bool(analyst["sample_values"]))
-
-
-def check_approval(base):
-    def quality():
-        return call(base, "/quality")
-
-    def hawk(report):
-        return next(row for row in report["mapping_coverage"] if row["source_system"] == "HawkSoft")
-
-    def change(action, state, role="analyst"):
-        return call(base, "/insurance/mappings", {"action": action, "expected_version": state["mapping_version"]}, role=role)
-
-    baseline = hawk(quality())
-    if baseline["alias_approved"]:
-        raise ValueError("Restore the baseline alias before running the approval smoke test.")
-    try:
-        change("approve", baseline, role="reader")
-    except urllib.error.HTTPError as exc:
-        assert exc.code == 403
-    else:
-        raise AssertionError("Reader was allowed to approve a mapping.")
-
-    start = time.perf_counter()
-    approved = change("approve", baseline)
-    try:
-        report = quality()
-        print(f"     Scoped approval through refreshed coverage: {time.perf_counter() - start:.2f}s")
-        active = hawk(report)
-        assert approved["scope"] == "carrier_mapping"
-        assert active["alias_approved"] and active["unresolved"] == 0 and baseline["unresolved"] == 207
-        assert all(row["passed"] for row in report["reconciliation"])
-        assert not any(row["source_code"] == "Grt Lakes Mutual" for row in report["mapping_exceptions"])
-        version = active["mapping_version"]
-        column = call(base, "/lineage/column?dataset=gold.fact_revenue_monthly&column=carrier_id")
-        assert version != baseline["mapping_version"] and version in json.dumps(column)
-        assert check_pii(base), "PII role behavior changed after scoped rerun"
-    finally:
-        change("reset", {"mapping_version": approved["mapping_versions"]["mapping_carrier"]})
-    assert hawk(quality()) == baseline
-    return True
-
-
-def check_late_sources(base):
-    sources = ("hawksoft_commissions", "gl_operating_expense")
-    try:
-        for source in sources:
-            call(base, f"/arrivals/{source}/late", {})
-        report = call(base, "/runs", {})
-        for source in sources:
-            assert any(alert["dataset"] == f"bronze.{source}" for alert in report["alerts"])
-        jobs = call(base, "/lineage")["jobs"]
-        assert all(any(j["job_name"] == f"bronze_{source}" and "reuse" in j["description"] for j in jobs)
-                   for source in sources)
-    finally:
-        for source in sources:
-            call(base, f"/arrivals/{source}/late", method="DELETE")
-    report = call(base, "/runs", {})
-    return not report["alerts"]
-
-
 def checks(base: str):
-    yield "Pipeline ran", lambda: call(base, "/runs?limit=5")["runs"][0]["status"] == "COMPLETE"
-    yield "Chat answers from insurance gold", lambda: "Southeast" in chat(
-        base, "Which region had the worst personal lines retention in 2024?")
-    yield "Revenue column lineage reaches raw AMS deliveries", lambda: "bronze.epic_commissions" in json.dumps(
-        call(base, "/lineage/column?dataset=gold.fact_revenue_monthly&column=revenue"))
-    yield "Dictionary has PII tags", lambda: any(
-        c.get("pii") for d in call(base, "/dictionary")["datasets"] for c in d["columns"])
-    yield "Data contracts evaluated", lambda: bool(call(base, "/contracts"))
-    yield "Agency president masked for Reader, visible to Analyst", lambda: check_pii(base)
-    yield "Rebuilt revenue and GL reconcile within tolerance", lambda: all(
-        row["passed"] for row in call(base, "/quality")["reconciliation"])
-    yield "AMS360 blank premium: 323 delivered, 322 distinct", lambda: any(
-        r["issue"] == "Missing written premium" and r["rows_affected"] == 323 and r["distinct_records"] == 322
-        for r in call(base, "/quality")["mapping_exceptions"])
-    yield "Unresolved mappings have candidate codes and an integration path", lambda: any(
-        r["mapping_status"] == "unresolved" and r["candidate_mappings"] == "CL-FEE, EB-FEE, PL-FEE"
-        and "line_detail" in r["integration_suggestion"] for r in call(base, "/quality")["mapping_exceptions"])
-    yield "Saved brokerage connection lists agency cases", lambda: "agency_service_cases" in json.dumps(
-        call(base, f"/connections/{BROKERAGE['name']}/schema"))
-    yield "Insurance Confluence docs searchable", lambda: bool(call(base, "/confluence/search?q=service%20cases"))
-    yield "Schedule API", lambda: "enabled" in call(base, "/schedule")
-    yield "Alerts API", lambda: "active" in call(base, "/alerts")
-    yield "Chat answers alert questions", lambda: "alert" in chat(base, "Is any data late?").lower()
-    yield "Analyst approval, scoped rerun, updated lineage and baseline restore", lambda: check_approval(base)
-    yield "AMS and GL late delivery uses prior bronze and clears on delivery", lambda: check_late_sources(base)
+    yield "Expense pipeline completed", lambda: call(base, "/runs?limit=1")["runs"][0]["status"] == "COMPLETE"
+    yield "Three rebuilt facts reconcile", lambda: len(call(base, "/quality")["expense_reconciliation"]) == 3 and all(
+        row["passed"] for row in call(base, "/quality")["expense_reconciliation"])
+    queries = [
+        ("Why did operating expenses grow faster than revenue in the last 12 months?", "16.04"),
+        ("Split the cost increase between acquired branches and same-store.", r"66\.5|64\.55|64,548,827"),
+        ("How has health cost per employee changed since 2024?", "15,600"),
+        ("Which branches have expenses we can't explain below the trial balance, and how much?", "BR223"),
+        ("Show open mapping exceptions and the suggested fix.", "6455"),
+        ("What would the 2024 P&L look like under today's mapping rules?", "136,840"),
+    ]
+    for question, expected in queries:
+        yield question, lambda question=question, expected=expected: bool(re.search(expected, chat(base, question)))
+    yield "Mapping column lineage reaches the versioned chart", lambda: "bronze.local_coa_mapping" in json.dumps(
+        call(base, "/lineage/column?dataset=gold.fact_pnl_mapped_monthly&column=mapping_rule_id"))
+    yield "Three local accounts in suspense", lambda: {
+        row["local_account"] for row in call(base, "/quality")["expense_exceptions"]
+        if row["issue"] == "Local account not in mapping" and row["status"] == "Open"
+    } == {"6455", "62100", "466"}
+    yield "Payroll identifier is tagged", lambda: any(
+        col["column_name"] == "employee_id" and col["pii"] == "employee_id"
+        for table in call(base, "/dictionary?dataset=silver.payroll_register")["datasets"] for col in table["columns"])
+    yield "No active baseline alerts", lambda: not call(base, "/alerts")["active"]
 
 
 def run_checks(base: str) -> bool:
@@ -181,14 +93,13 @@ def run_checks(base: str) -> bool:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--url", default="http://localhost:3000")
+    parser.add_argument("--url", default="http://localhost:3100")
     parser.add_argument("--check", action="store_true", help="smoke-test every feature the tour shows")
     parser.add_argument("--tour", action="store_true", help="print the tour and open the UI")
     parser.add_argument("--no-open", action="store_true", help="don't open a browser")
     args = parser.parse_args()
     base = args.url.rstrip("/")
     wait_ready(base)
-    seed(base)
     if args.check:
         print("Checking the demo:")
         if not run_checks(base):

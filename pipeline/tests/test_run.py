@@ -5,8 +5,7 @@ import pytest
 from moto import mock_aws
 
 from pipeline.config import Settings
-from pipeline.insurance import GRAINS
-from pipeline import insurance_approval, insurance_rebuild
+from pipeline import expense
 from pipeline.lake import Lake
 from pipeline.run import run
 
@@ -20,63 +19,42 @@ def lake():
         yield Lake(settings, client=boto3.client("s3", region_name="us-east-1"))
 
 
-def test_insurance_rebuild_reconciles_and_approval_preserves_other_facts():
+def test_expense_pipeline_reconciles_and_versions_raw_inputs():
     with mock_aws():
-        lake = Lake(Settings(insurance_dir=str(SOURCES.parent / "insurance")),
-                    client=boto3.client("s3", region_name="us-east-1"))
-        summary = run(lake.settings, lake)
-        assert set(summary["gold"]) == set(GRAINS)
-        assert set(summary["silver"]) == set(insurance_rebuild.DELIVERIES)
-        assert summary["contracts_failed"] == []
-        revenue = lake.read_parquet("gold", "fact_revenue_monthly")
-        assert len(revenue) == 415159
-        assert revenue["_data_origin"].eq("reconstructed_from_deliveries").all()
-        assert lake.read_parquet("gold", "dim_agency")["_data_origin"].eq("synthetic_snapshot").all()
-        reports = {row["table"]: row for row in summary["reconciliation"]}
-        assert reports["fact_revenue_monthly"]["absolute_delta_cents"] == 0
-        assert reports["fact_revenue_monthly"]["unresolved_cents"] == 1025538458
-        assert reports["fact_operating_expense_monthly"]["delta_cents"] == -1
-        assert reports["fact_operating_expense_monthly"]["absolute_delta_cents"] == 9
-        assert all(row["passed"] for row in reports.values())
-        exceptions = lake.read_parquet("lineage", "insurance_mapping_exceptions")
-        assert exceptions["mapping_status"].eq("unresolved").all()
-        fees = exceptions.query("issue == 'Ambiguous fee classification'")
-        assert len(fees) == 1935
-        assert fees["candidate_mappings"].eq("CL-FEE, EB-FEE, PL-FEE").all()
-        assert fees["source_record"].str.contains('"line_detail": null', regex=False).all()
-        alias = exceptions.query("issue == 'Unmapped carrier alias' and source_code == 'Grt Lakes Mutual'")
-        assert len(alias) == 208 and alias["source_record"].nunique() == 207
-        assert alias["candidate_mappings"].eq("C002").all()
-        premium = exceptions.query("issue == 'Missing written premium'")
-        assert len(premium) == 323 and premium["source_record"].nunique() == 322
-        assert premium["source_record"].str.contains('"written_prem": ""', regex=False).all()
-        dictionary = lake.read_parquet("lineage", "data_dictionary")
-        president = dictionary.query("dataset == 'gold.dim_agency' and column_name == 'agency_president'").iloc[0]
-        assert president["pii"] == "name"
-        assert president["pii_origin"] == "bronze.dim_agency_snapshot.agency_president"
+        settings = Settings(expense_dir=str(SOURCES.parent / "expense"))
+        lake = Lake(settings, client=boto3.client("s3", region_name="us-east-1"))
+        baseline = run(settings, lake)
+        assert baseline["contracts_failed"] == []
+        assert {r["table"]: r["actual_rows"] for r in baseline["reconciliation"] if r["passed"]} == {
+            expense.PNL: 352078, expense.EXC: 498, expense.RECON: 6883,
+        }
+        pnl = lake.read_parquet("gold", expense.PNL)
+        assert pnl.mapping_version.str.len().eq(64).all()
+        assert pnl.mapping_rule_id.str.startswith("VR-001").any()
         edges = lake.read_parquet("lineage", "lineage_columns")
-        edge = edges.query("target_dataset == 'gold.fact_revenue_monthly' and target_column == 'revenue'").iloc[0]
-        assert edge["source_dataset"] == "silver.epic_commissions"
-        assert "Aggregate" in edge["transformation"]
-
-        original = summary["mapping_versions"]["mapping_carrier"]
-        approved = insurance_approval.proposal(lake, "approve", original)
-        changed = run(lake.settings, lake, "mapping_approve", carrier_csv=approved)
-        insurance_approval.activate(lake, approved)
-        assert changed["scope"] == "carrier_mapping"
-        new_version = changed["mapping_versions"]["mapping_carrier"]
-        assert original != new_version
-        assert lake.read_parquet("gold", "fact_operating_expense_monthly")["_run_id"].eq(summary["run_id"]).all()
-        assert next(row for row in changed["coverage"] if row["source_system"] == "HawkSoft")["unresolved"] == 0
-        rules = lake.read_parquet("lineage", "insurance_rule_usage")
-        applied = rules.loc[rules["_run_id"].eq(changed["run_id"]) & rules.rule.str.contains("Grt Lakes Mutual")]
-        assert applied["source_records"].tolist() == [207]
-        assert applied["rule_id"].iloc[0].startswith(f"mapping_carrier@{new_version}#")
-        checked = lake.read_parquet("lineage", "lineage_columns")
-        assert checked.loc[checked.run_id.eq(changed["run_id"]), "transformation"].str.contains(new_version).any()
-        with pytest.raises(insurance_approval.ApprovalError, match="mapping changed"):
-            insurance_approval.proposal(lake, "reset", original)
-        assert insurance_approval.proposal(lake, "reset", new_version) == insurance_approval.base_csv(lake)
+        assert ((edges.target_column == "activity") & (edges.source_column == "balance")).any()
+        assert edges.transformation.str.contains(baseline["mapping_versions"]["local_coa_mapping"], regex=False).any()
+        payroll = lake.read_parquet("lineage", "data_dictionary").query(
+            "dataset == 'silver.payroll_register' and column_name == 'employee_id'")
+        assert payroll.pii.tolist() == ["employee_id"]
+        restatement = lake.read_parquet("gold", "fact_pnl_restatement_2024").set_index("account")
+        delta = (restatement.restated - restatement.as_reported).round(2)
+        assert delta["5000"] == 4693312.92 and delta["6110"] == 136840.26
+        assert round(delta.sum(), 2) == 0
+        v = baseline["mapping_versions"]["local_coa_mapping"]
+        changed = expense.change_mapping(lake, {"action": "approve", "local_account": "6455",
+                                               "account": "6110", "expected_version": v})
+        assert changed["scope"] == "local_mapping"
+        assert lake.read_parquet("silver", "trial_balance_ytd")._run_id.eq(baseline["run_id"]).all()
+        assert lake.read_parquet("gold", "dim_account")._run_id.eq(baseline["run_id"]).all()
+        exceptions = lake.read_parquet("gold", expense.EXC)
+        assert exceptions.local_account.eq("6455").sum() == 0
+        assert lake.read_parquet("gold", expense.PNL).mapping_rule_id.eq("CM-APPROVED-6455-T1-QB").sum() == 60
+        with pytest.raises(expense.ApprovalError, match="mapping changed"):
+            expense.change_mapping(lake, {"action": "reset", "expected_version": v})
+        reset = expense.change_mapping(lake, {"action": "reset",
+            "expected_version": changed["mapping_versions"]["local_coa_mapping"]})
+        assert all(row["passed"] for row in reset["reconciliation"])
 
 
 def test_full_pipeline_writes_all_layers_and_lineage(lake):

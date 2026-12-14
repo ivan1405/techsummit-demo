@@ -5,12 +5,12 @@ import { api } from "../api.js";
 import Chart from "./Chart.jsx";
 
 const SUGGESTIONS = [
-  "Are we ahead of budget this year? Which regions are behind?",
-  "Which region had the worst personal lines retention in 2024?",
-  "Why did contingent income in the Southeast fall in 2025?",
-  "Which acquisitions are below their Year 2 deal model?",
-  "How is gold.fact_revenue_monthly.revenue calculated?",
-  "Which mappings are unresolved?",
+  "Why did operating expenses grow faster than revenue in the last 12 months?",
+  "Split the cost increase between acquired branches and same-store.",
+  "How has health cost per employee changed since 2024?",
+  "Which branches have expenses we can't explain below the trial balance, and how much?",
+  "Show open mapping exceptions and the suggested fix.",
+  "What would the 2024 P&L look like under today's mapping rules?",
   "What data quality issues were found?",
   "What changed since the last run?",
   "Show me insights as charts",
@@ -149,7 +149,7 @@ export default function Chat({ question, hidden }) {
           aria-label="Message"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask about brokerage revenue, retention, carriers, lineage…"
+          placeholder="Ask about expenses, trial balances, mapping rules, lineage…"
         />
         <button type="submit" disabled={loading || !input.trim()}>
           Send

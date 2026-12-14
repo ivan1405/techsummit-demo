@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, insurance-demo]
+    branches: [main, expense-demo]
   pull_request:
 
 jobs:
@@ -56,17 +56,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose up --build -d --wait
-      - name: Smoke test through the UI proxy
-        run: |
-          curl -fsS localhost:3000/api/health
-          curl -fsS -X POST localhost:3000/api/chat -H 'Content-Type: application/json' \
-            -d '{"messages":[{"role":"user","content":"Which region had the worst personal lines retention in 2024?"}]}' | grep -q Southeast
-          curl -fsS "localhost:3000/api/lineage/column?dataset=gold.fact_revenue_monthly&column=revenue" | grep -q bronze.epic_commissions
-          curl -fsS localhost:3000/api/quality | grep -q 'CL-FEE, EB-FEE, PL-FEE'
       - name: make demo smoke checks
-        run: |
-          docker compose --profile sources up -d --wait source-db
-          make check
+        run: make check
       - if: failure()
         run: docker compose logs
       - if: always()

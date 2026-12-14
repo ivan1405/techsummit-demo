@@ -27,6 +27,9 @@ export const api = {
   columnLineage: (dataset, column) =>
     request(`/api/lineage/column?dataset=${encodeURIComponent(dataset)}&column=${encodeURIComponent(column)}`),
   quality: () => request("/api/quality"),
+  suggestExpenseMapping: (local_account) => post("/api/expense/suggestions", { local_account }),
+  changeExpenseMapping: (action, expected_version, local_account, account) =>
+    post("/api/expense/mappings", { action, expected_version, local_account, account }),
   changeMapping: (action, expected_version) => post("/api/insurance/mappings", { action, expected_version }),
   dictionary: () => request("/api/dictionary"),
   query: (sql, max_rows) => post("/api/query", { sql, max_rows }),
