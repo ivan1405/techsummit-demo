@@ -19,6 +19,38 @@ const SUGGESTIONS = [
 export const columnQuestion = (dataset, column) =>
   `How is ${dataset}.${column} calculated and where does it come from?`;
 
+function formatToolPayload(payload) {
+  if (typeof payload === "string") {
+    try {
+      payload = JSON.parse(payload);
+    } catch {
+      return /^[{\[]/.test(payload) && payload.endsWith("…") ? formatTruncatedJson(payload) : payload;
+    }
+  }
+  return JSON.stringify(payload, null, 2);
+}
+
+function formatTruncatedJson(preview) {
+  const tokens = preview.match(/"(?:[^"\\]|\\[\s\S])*(?:"|\\?$)|[{}\[\],:]|[^\s{}\[\],:"]+/g) ?? [];
+  let depth = 0;
+  let output = "";
+  const line = () => "\n" + "  ".repeat(depth);
+  tokens.forEach((token, index) => {
+    const previous = tokens[index - 1];
+    if (token === "}" || token === "]") {
+      depth = Math.max(0, depth - 1);
+      if (previous !== "{" && previous !== "[") output += line();
+    } else if (previous === "{" || previous === "[" || previous === ",") {
+      output += line();
+    } else if (previous === ":") {
+      output += " ";
+    }
+    output += token;
+    if (token === "{" || token === "[") depth++;
+  });
+  return output;
+}
+
 export default function Chat({ question, hidden }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
@@ -81,8 +113,8 @@ export default function Chat({ question, hidden }) {
                   {m.steps.map((s, j) => (
                     <div key={j} className="step">
                       <code className="tool">{s.tool}</code>
-                      <pre>{s.args.sql || JSON.stringify(s.args, null, 2)}</pre>
-                      <pre className="result">{s.result}</pre>
+                      <pre tabIndex={0} aria-label="Tool arguments">{formatToolPayload(s.args)}</pre>
+                      <pre className="result" tabIndex={0} aria-label="Tool result">{formatToolPayload(s.result)}</pre>
                     </div>
                   ))}
                 </details>
