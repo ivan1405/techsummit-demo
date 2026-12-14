@@ -1,4 +1,7 @@
-from pipeline import dictionary
+import csv
+from pathlib import Path
+
+from pipeline import dictionary, insurance
 
 
 def row(dataset, column, upstream="", transformation=""):
@@ -33,3 +36,15 @@ def test_join_key_names_do_not_look_like_aggregates():
          "transformation": "count_distinct(full_name)"},
     ])
     assert [r["pii"] for r in rows] == ["name", "name", ""]
+
+
+def test_insurance_gold_and_snapshot_columns_have_business_descriptions():
+    fixtures = Path(__file__).resolve().parents[2] / "data" / "insurance" / "gold"
+    missing = []
+    for name in insurance.GRAINS:
+        with (fixtures / f"{name}.csv").open(newline="") as source:
+            columns = next(csv.reader(source))
+        for dataset in (f"gold.{name}", f"bronze.{name}_snapshot"):
+            missing.extend(f"{dataset}.{col}" for col in columns if not dictionary.describe(dataset, col).strip())
+        assert dictionary.describe(f"gold.{name}", "_data_origin")
+    assert not missing
