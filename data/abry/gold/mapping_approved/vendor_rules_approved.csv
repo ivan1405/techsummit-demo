@@ -1,0 +1,13 @@
+rule_id,source,condition,standard_category,note,status
+VR-001,Tipalti,vendor = Adobe,Software,Adobe coded to Supplies at some agencies,Approved
+VR-002,Tipalti,vendor = Zoom,Telecom,Zoom coded to Other Software at some agencies,Approved
+VR-003,Tipalti,"vendor = Amazon Business and description in (Monitors, Docking stations, Keyboards)",IT hardware & support,Amazon Business coded at random between IT and Supplies,Approved
+VR-004,Tipalti,"vendor = Amazon Business and description in (Toner, Copy paper, Envelopes)",Supplies & postage,As above,Approved
+VR-005,Concur,expense_type = Software subscription,Software,Software subscriptions expensed through Concur and coded to T&E,Approved
+VR-006,Tipalti,all other known vendors,by vendor category,Vendor master category,Approved
+VR-N01,Tipalti,vendor = Canva,Marketing,"New vendor in Nov 2026: AI proposal, confidence 93%","Approved (auto, confidence >= 90%)"
+VR-N02,Tipalti,vendor = Calendly,Software,"New vendor in Nov 2026: AI proposal, confidence 95%","Approved (auto, confidence >= 90%)"
+VR-N03,Tipalti,vendor = Gong,Software,"New vendor in Nov 2026: AI proposal, confidence 90%","Approved (auto, confidence >= 90%)"
+VR-N04,Tipalti,vendor = ADP Screening,Other G&A,"New vendor in Nov 2026: AI proposal, confidence 74%",Pending review
+VR-N05,Tipalti,vendor = Uber for Business,Travel & meals,"New vendor in Nov 2026: AI proposal, confidence 88%",Pending review
+VR-N06,Tipalti,vendor = Local Chamber Gala,Marketing,"New vendor in Nov 2026: AI proposal, confidence 62%",Pending review

@@ -5,12 +5,13 @@ import { api } from "../api.js";
 import Chart from "./Chart.jsx";
 
 const SUGGESTIONS = [
-  "Why did operating expenses grow faster than revenue in the last 12 months?",
-  "Split the cost increase between acquired branches and same-store.",
-  "How has health cost per employee changed since 2024?",
-  "Which branches have expenses we can't explain below the trial balance, and how much?",
-  "Show open mapping exceptions and the suggested fix.",
-  "What would the 2024 P&L look like under today's mapping rules?",
+  "What was the operating expense mix in the last 12 months?",
+  "What did the November 2026 Other OpEx heat map flag?",
+  "What was the November mapping workflow match rate, and what needs review?",
+  "How many agencies were flagged in the November compensation workbook?",
+  "How does the employee ID crosswalk change the Q3 compensation bridge for Kendrick?",
+  "Why did Adobe move from Supplies to Other Software at Bellamy?",
+  "How would McAllister's SAL2 producer draws look under current rules?",
   "What data quality issues were found?",
   "What changed since the last run?",
   "Show me insights as charts",

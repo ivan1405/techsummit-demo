@@ -38,6 +38,9 @@ def run(settings: Settings | None = None, lake: Lake | None = None, trigger: str
         carrier_csv: bytes | None = None) -> dict:
     settings = settings or Settings()
     lake = lake or Lake(settings)
+    if settings.abry_dir:
+        from .abry import run_abry
+        return run_abry(lake, trigger)
     if settings.expense_dir:
         from .expense import run_expense
         return run_expense(lake, trigger)

@@ -1,0 +1,19 @@
+Account;Type;Amount
+Sales [200];Income;($173,666.46)
+Advertising [400];Expense;$2,774.94
+Bank Fees [404];Expense;$365.79
+Consulting & Accounting [412];Expense;$1,224.72
+General Expenses [429];Expense;$941.40
+Insurance [433];Expense;$1,914.60
+Light, Power, Heating [445];Expense;$377.87
+Printing & Stationery [461];Expense;$300.52
+IT Software [463];Expense;$1,574.17
+IT Support [464];Expense;$1,828.06
+Rent [469];Expense;$3,997.22
+Wages and Salaries [477];Expense;$41,757.83
+Commissions Paid [478];Expense;$32,706.46
+Payroll Tax [479];Expense;$5,647.39
+Employee Benefits [480];Expense;$8,308.58
+Subcontractors [485];Expense;$745.94
+Telephone & Internet [489];Expense;$452.79
+Travel [493];Expense;$1,293.50

@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 from . import connectors, insurance_approval, onboarded, ops
 from .config import Settings
-from . import expense
+from . import abry, expense
 from .lake import Lake
 from .run import run
 
@@ -67,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
     def _handle(self, fn) -> None:
         try:
             self._send(200, fn())
-        except (onboarded.OnboardError, connectors.ConnectorError, ops.OpsError, insurance_approval.ApprovalError, expense.ApprovalError,
+        except (onboarded.OnboardError, connectors.ConnectorError, ops.OpsError, insurance_approval.ApprovalError, expense.ApprovalError, abry.ReviewError,
                 json.JSONDecodeError) as exc:
             self._send(400, {"detail": str(exc)})
         except Exception as exc:  # noqa: BLE001
@@ -91,6 +91,14 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, {"detail": "Not found"})
 
     def do_POST(self):  # noqa: N802
+        if self.path == "/abry/suggestion-context":
+            return self._handle(self._abry_suggestion)
+        if self.path == "/abry/mapping":
+            return self._handle(lambda: self._abry_change(abry.change_mapping))
+        if self.path == "/abry/crosswalk":
+            return self._handle(lambda: self._abry_change(abry.change_crosswalk))
+        if self.path == "/abry/heatmap-review":
+            return self._handle(lambda: self._abry_change(abry.review_flag))
         if self.path == "/sources":
             return self._handle(self._onboard)
         if self.path == "/run":
@@ -131,6 +139,14 @@ class Handler(BaseHTTPRequestHandler):
             name = self.path.removeprefix("/connections/")
             return self._handle(lambda: onboarded.delete_connection(_lake(), name) or {"removed": name})
         self._send(404, {"detail": "Not found"})
+
+    def _abry_suggestion(self):
+        body = self._body()
+        return abry.mapping_context(_lake(), body.get("agency_id"), body.get("local_account"))
+
+    def _abry_change(self, apply):
+        with _run_lock:
+            return apply(_lake(), self._body())
 
     def _onboard(self) -> dict:
         body = self._body()

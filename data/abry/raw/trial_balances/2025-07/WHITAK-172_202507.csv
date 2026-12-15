@@ -1,0 +1,20 @@
+Account;Type;Amount
+Commissions [40100];Income;($117,249.90)
+Salaries [60100];Expense;$29,940.75
+Overtime [60110];Expense;$165.23
+Producer Compensation [60150];Expense;$21,872.80
+Employer Taxes [60200];Expense;$4,042.40
+Group Insurance [60210];Expense;$4,691.06
+401k Match [60220];Expense;$1,034.68
+Temporary Help [60300];Expense;$471.94
+Occupancy [61000];Expense;$2,546.76
+Technology [62000];Expense;$2,582.57
+Marketing [63000];Expense;$1,274.89
+Leads [63100];Expense;$473.39
+Travel & Entertainment [64000];Expense;$901.20
+Legal & Accounting [65000];Expense;$743.44
+E&O Premium [66000];Expense;$867.63
+Licensing [66100];Expense;$382.72
+Office & Postage [67000];Expense;$195.67
+Bank Fees [68000];Expense;$238.56
+Other Expense [69000];Expense;$696.32

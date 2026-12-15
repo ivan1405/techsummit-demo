@@ -1,0 +1,20 @@
+Account,Description,Debit,Credit
+200,Sales,0.0,470052.84
+400,Advertising,7156.31,0.0
+404,Bank Fees,961.98,0.0
+412,Consulting & Accounting,2712.79,0.0
+429,General Expenses,2907.15,0.0
+433,Insurance,5447.13,0.0
+445,"Light, Power, Heating",1771.08,0.0
+461,Printing & Stationery,1145.9,0.0
+463,IT Software,3745.58,0.0
+464,IT Support,5039.83,0.0
+466,Cloud Hosting,2497.05,0.0
+469,Rent,17965.71,0.0
+477,Wages and Salaries,223040.61,0.0
+478,Commissions Paid,89109.08,0.0
+479,Payroll Tax,24008.61,0.0
+480,Employee Benefits,42281.88,0.0
+485,Subcontractors,1887.41,0.0
+489,Telephone & Internet,1670.98,0.0
+493,Travel,3983.82,0.0

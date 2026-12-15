@@ -1,3 +1,0 @@
-rule_id,vendor_category,if_account,map_to_account,description
-VR-001,Software,6900,6100,Software vendor invoices coded to Other G&A are reclassified to Software & SaaS
-VR-002,Software,,6100,Legacy AMS Vendor invoices tagged as duplicate-licence cost (driver: AMS migration)

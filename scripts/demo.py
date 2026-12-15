@@ -17,12 +17,12 @@ import urllib.request
 import webbrowser
 
 TOUR = [
-    ("Chat", "#chat", 'Ask "Why did operating expenses grow faster than revenue in the last 12 months?"'),
-    ("Lineage", "#lineage", "Trace gold.fact_pnl_mapped_monthly.mapping_rule_id to the versioned codebooks."),
-    ("Data quality", "#quality", "Review 6455 IT Consulting. As Analyst, approve the suggestion and restore the baseline."),
-    ("Data dictionary", "#dictionary", "Preview the mapped P&L and query individual rule versions."),
-    ("Impact analysis", "#impact", "Preview dropping ytd_debit from bronze.trial_balance_ytd."),
-    ("Chat", "#chat", "Compare the 2024 as-reported and restated P&L."),
+    ("Chat", "#chat", 'Ask "What was the operating expense mix in the last 12 months?"'),
+    ("Lineage", "#lineage", "Trace gold.fact_expense_mapped_monthly.rule_id to the versioned codebooks."),
+    ("Data quality", "#quality", "Review AG055 RETRO. As Analyst, approve the suggestion and restore the baseline."),
+    ("Data quality", "#quality", "Upload the Kendrick crosswalk and compare hires and terminations; reset it afterward."),
+    ("Data dictionary", "#dictionary", "Preview mapped expenses and query individual rule versions."),
+    ("Chat", "#chat", "Compare the McAllister as-reported and restated draws."),
 ]
 
 
@@ -54,28 +54,28 @@ def chat(base: str, question: str) -> str:
 
 
 def checks(base: str):
-    yield "Expense pipeline completed", lambda: call(base, "/runs?limit=1")["runs"][0]["status"] == "COMPLETE"
-    yield "Three rebuilt facts reconcile", lambda: len(call(base, "/quality")["expense_reconciliation"]) == 3 and all(
-        row["passed"] for row in call(base, "/quality")["expense_reconciliation"])
+    yield "Abry pipeline completed", lambda: call(base, "/runs?limit=1")["runs"][0]["status"] == "COMPLETE"
+    yield "Six facts reconcile at their stated grains", lambda: len(call(base, "/quality")["abry_reconciliation"]) == 6 and all(
+        row["passed"] for row in call(base, "/quality")["abry_reconciliation"])
     queries = [
-        ("Why did operating expenses grow faster than revenue in the last 12 months?", "16.04"),
-        ("Split the cost increase between acquired branches and same-store.", r"66\.5|64\.55|64,548,827"),
-        ("How has health cost per employee changed since 2024?", "15,600"),
-        ("Which branches have expenses we can't explain below the trial balance, and how much?", "BR223"),
-        ("Show open mapping exceptions and the suggested fix.", "6455"),
-        ("What would the 2024 P&L look like under today's mapping rules?", "136,840"),
+        ("What was the operating expense mix in the last 12 months?", "611"),
+        ("What did the November 2026 Other OpEx heat map flag?", "93"),
+        ("What was the November mapping workflow match rate, and what needs review?", "98.6"),
+        ("How many agencies were flagged in the November compensation workbook?", "68"),
+        ("How does the employee ID crosswalk change the Q3 compensation bridge for Kendrick?", r"13[,.]8"),
+        ("Why did Adobe move from Supplies to Other Software at Bellamy?", "6600"),
+        ("How would McAllister's SAL2 producer draws look under current rules?", "5105"),
     ]
     for question, expected in queries:
         yield question, lambda question=question, expected=expected: bool(re.search(expected, chat(base, question)))
-    yield "Mapping column lineage reaches the versioned chart", lambda: "bronze.local_coa_mapping" in json.dumps(
-        call(base, "/lineage/column?dataset=gold.fact_pnl_mapped_monthly&column=mapping_rule_id"))
-    yield "Three local accounts in suspense", lambda: {
-        row["local_account"] for row in call(base, "/quality")["expense_exceptions"]
-        if row["issue"] == "Local account not in mapping" and row["status"] == "Open"
-    } == {"6455", "62100", "466"}
+    yield "Mapping column lineage reaches the versioned chart", lambda: "bronze.paycor_earnings_code_mapping_approved" in json.dumps(
+        call(base, "/lineage/column?dataset=gold.fact_expense_mapped_monthly&column=rule_id"))
+    yield "Baseline RETRO is open", lambda: any(
+        row["earnings_code"] == "RETRO" and row["agency_id"] == "AG055"
+        for row in call(base, "/quality")["abry_mapping_review"])
     yield "Payroll identifier is tagged", lambda: any(
         col["column_name"] == "employee_id" and col["pii"] == "employee_id"
-        for table in call(base, "/dictionary?dataset=silver.payroll_register")["datasets"] for col in table["columns"])
+        for table in call(base, "/dictionary?dataset=silver.paycor_earnings")["datasets"] for col in table["columns"])
     yield "No active baseline alerts", lambda: not call(base, "/alerts")["active"]
 
 
@@ -93,7 +93,7 @@ def run_checks(base: str) -> bool:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--url", default="http://localhost:3100")
+    parser.add_argument("--url", default="http://localhost:3200")
     parser.add_argument("--check", action="store_true", help="smoke-test every feature the tour shows")
     parser.add_argument("--tour", action="store_true", help="print the tour and open the UI")
     parser.add_argument("--no-open", action="store_true", help="don't open a browser")

@@ -1,0 +1,23 @@
+Fenwick Agency Inc.
+Trial Balance as of April 30, 2026
+
+Acct #,Account Name,Balance
+4000,Commission Income,-2042687.7
+6010,Payroll:Salaries,382862.68
+6012,Payroll:Overtime,2503.02
+6015,Payroll:Commissions,340805.87
+6016,Payroll:Draws,48848.98
+6030,Payroll:Taxes,66580.87
+6040,Payroll:Benefits,93088.92
+6050,Contract Labor,8374.73
+6100,Rent,41919.96
+6110,Utilities,3971.25
+6200,Office Expense,24061.53
+6300,Computer & IT,22631.18
+6400,Advertising,31510.01
+6500,Travel & Meals,16685.22
+6600,Professional Fees,12214.1
+6700,Insurance,15345.45
+6800,Licenses & Dues,8529.6
+6850,Bank Charges,3958.45
+6900,Miscellaneous,12514.5

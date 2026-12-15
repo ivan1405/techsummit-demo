@@ -5,7 +5,7 @@ import pytest
 from moto import mock_aws
 
 from pipeline.config import Settings
-from pipeline import expense
+from pipeline import abry
 from pipeline.lake import Lake
 from pipeline.run import run
 
@@ -19,64 +19,55 @@ def lake():
         yield Lake(settings, client=boto3.client("s3", region_name="us-east-1"))
 
 
-def test_expense_pipeline_reconciles_and_versions_raw_inputs():
+def test_abry_pipeline_parity_and_live_workflows():
+    root = SOURCES.parent / "abry"
     with mock_aws():
-        settings = Settings(expense_dir=str(SOURCES.parent / "expense"))
+        settings = Settings(abry_dir=str(root))
         lake = Lake(settings, client=boto3.client("s3", region_name="us-east-1"))
         baseline = run(settings, lake)
-        assert baseline["contracts_failed"] == []
-        assert {r["table"]: r["actual_rows"] for r in baseline["reconciliation"] if r["passed"]} == {
-            expense.PNL: 352078, expense.EXC: 498, expense.RECON: 6883,
-        }
-        pnl = lake.read_parquet("gold", expense.PNL)
-        assert pnl.mapping_version.str.len().eq(64).all()
-        assert pnl.mapping_rule_id.str.startswith("VR-001").any()
-        edges = lake.read_parquet("lineage", "lineage_columns")
-        assert ((edges.target_column == "activity") & (edges.source_column == "balance")).any()
-        assert edges.transformation.str.contains(baseline["mapping_versions"]["local_coa_mapping"], regex=False).any()
-        payroll = lake.read_parquet("lineage", "data_dictionary").query(
-            "dataset == 'silver.payroll_register' and column_name == 'employee_id'")
-        assert payroll.pii.tolist() == ["employee_id"]
-        restatement = lake.read_parquet("gold", "fact_pnl_restatement_2024").set_index("account")
-        delta = (restatement.restated - restatement.as_reported).round(2)
-        assert delta["5000"] == 4693312.92 and delta["6110"] == 136840.26
-        assert round(delta.sum(), 2) == 0
-        v = baseline["mapping_versions"]["local_coa_mapping"]
-        changed = expense.change_mapping(lake, {"action": "approve", "local_account": "6455",
-                                               "account": "6110", "expected_version": v})
-        assert changed["scope"] == "local_mapping"
-        assert lake.read_parquet("silver", "trial_balance_ytd")._run_id.eq(baseline["run_id"]).all()
-        assert lake.read_parquet("gold", "dim_account")._run_id.eq(baseline["run_id"]).all()
-        exceptions = lake.read_parquet("gold", expense.EXC)
-        assert exceptions.local_account.eq("6455").sum() == 0
-        assert lake.read_parquet("gold", expense.PNL).mapping_rule_id.eq("CM-APPROVED-6455-T1-QB").sum() == 60
-        with pytest.raises(expense.ApprovalError, match="mapping changed"):
-            expense.change_mapping(lake, {"action": "reset", "expected_version": v})
-        reset = expense.change_mapping(lake, {"action": "reset",
-            "expected_version": changed["mapping_versions"]["local_coa_mapping"]})
-        assert all(row["passed"] for row in reset["reconciliation"])
-        recon_before = lake.read_parquet("gold", expense.RECON)
-        review = {"period": "2026-09", "branch_code": "BR183", "action": "resolve", "reason": "Timing difference documented."}
-        with pytest.raises(expense.ApprovalError, match="resolution reason"):
-            expense.review_break(lake, {**review, "reason": " "})
-        expense.review_break(lake, review)
-        expense.review_break(lake, {**review, "action": "reset"})
-        audit = lake.read_parquet("lineage", "expense_reconciliation_reviews")
-        assert audit.action.tolist() == ["resolve", "reset"]
-        assert audit.reason.iloc[0] == review["reason"]
-        assert lake.read_parquet("gold", expense.RECON).equals(recon_before)
-        content = (SOURCES.parent / "expense/samples/br039_nov_2026_trial_balance.csv").read_text()
-        with pytest.raises(expense.ApprovalError, match="November 2026"):
-            expense.change_trial_balance(lake, {"action": "upload", "content": content.replace("2026-11", "2026-10")})
-        expense.change_trial_balance(lake, {"action": "upload", "content": content})
-        pnl = lake.read_parquet("gold", expense.PNL).query("branch_code == 'BR039' and period == '2026-11'")
-        assert not pnl.source.str.startswith("Estimate").any()
-        assert len(pnl.query("source == 'Trial balance'")) > 0
-        missing = "branch_code == 'BR039' and issue == 'Trial balance not received'"
-        assert lake.read_parquet("gold", expense.EXC).query(missing).empty
-        reset_tb = expense.change_trial_balance(lake, {"action": "reset"})
-        assert all(row["passed"] for row in reset_tb["reconciliation"])
-        assert len(lake.read_parquet("gold", expense.EXC).query(missing)) == 1
+        assert {r["table"] for r in baseline["reconciliation"] if r["passed"]} == {
+            abry.FACT, abry.RECON, abry.WORKFLOW, abry.HEATMAP, abry.COMP, abry.BRIDGE}
+        tb = lake.read_parquet("silver", abry.TB)
+        assert set(tb.layout) == {"F1", "F2", "F3", "F4"}
+        assert tb.filename.nunique() == 3360
+        fact = lake.read_parquet("gold", abry.FACT)
+        assert fact.mapping_version.str.len().eq(64).all()
+        assert fact.rule_id.eq("VR-001").any()
+        flags = lake.read_parquet("gold", abry.HEATMAP)
+        assert flags.classification.value_counts().to_dict() == {
+            "Needs review": 41, "Reclassification": 27, "Real change": 13, "Timing": 12}
+        review = {"agency_id": "AG206", "account": "6900", "action": "resolve", "reason": "Verified variance."}
+        with pytest.raises(abry.ReviewError, match="reason"):
+            abry.review_flag(lake, {**review, "reason": ""})
+        abry.review_flag(lake, review)
+        abry.review_flag(lake, {**review, "action": "reopen"})
+        audit = lake.read_parquet("lineage", "abry_heatmap_reviews")
+        assert audit.action.tolist() == ["resolve", "reopen"]
+        assert audit.reason.iloc[0] == "Verified variance."
+        assert lake.read_parquet("gold", abry.HEATMAP).equals(flags)
+        v = baseline["mapping_versions"][abry.PAY_RULES]
+        assert abry.mapping_context(lake, "AG055", "RETRO")["dataset_suggestion"] == "5100"
+        changed = abry.change_mapping(lake, {"action": "approve", "agency_id": "AG055",
+            "local_account": "RETRO", "account": "5100", "expected_version": v})
+        assert changed["mapping_versions"][abry.PAY_RULES] != v
+        assert lake.read_parquet("silver", abry.TB)._run_id.eq(baseline["run_id"]).all()
+        workflow = lake.read_parquet("gold", abry.WORKFLOW)
+        assert workflow.status.eq("Proposed - needs review").sum() == 93
+        reset = abry.change_mapping(lake, {"action": "reset", "expected_version": changed["mapping_versions"][abry.PAY_RULES]})
+        assert reset["mapping_versions"][abry.PAY_RULES] == v
+        assert lake.read_parquet("gold", abry.WORKFLOW).status.eq("Proposed - needs review").sum() == 94
+
+        def kendrick_hires():
+            return lake.read_parquet("gold", abry.BRIDGE_DETAIL).query(
+                "agency_id == 'AG170' and bucket == 'Hires' and version == 'Available employee ID crosswalk'").change.sum()
+
+        assert kendrick_hires() == pytest.approx(1583189.09)
+        content = (root / "samples/kendrick_employee_crosswalk.csv").read_text()
+        abry.change_crosswalk(lake, {"action": "upload", "content": content})
+        assert kendrick_hires() == pytest.approx(182761.86)
+        abry.change_crosswalk(lake, {"action": "reset"})
+        assert kendrick_hires() == pytest.approx(1583189.09)
+
 
 
 def test_full_pipeline_writes_all_layers_and_lineage(lake):

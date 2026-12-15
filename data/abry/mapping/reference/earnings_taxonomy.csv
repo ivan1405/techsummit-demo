@@ -1,0 +1,9 @@
+earnings_type,definition,gl_account
+Salary,Base salary and wages,5100
+Draw,Advance against producer commission,5105
+Commission,Commission earned above any draw,5110
+Bonus,"Discretionary, production and spot bonuses",5120
+Overtime,Overtime pay,5130
+Employer taxes,"Employer FICA, Medicare, unemployment",5200
+Health benefits,Employer share of medical/dental/vision,5210
+Retirement,Employer retirement match,5220

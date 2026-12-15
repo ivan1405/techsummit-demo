@@ -20,10 +20,21 @@ log = logging.getLogger(__name__)
 
 TABLE_DOCS = {
     "dim_branch": "Synthetic branch master: reporting system, ERP cutover, acquisition and payroll identifiers.",
-    "dim_account": "Consolidated chart of accounts, reporting lines, and adjusted EBITDA treatment.",
+    "dim_account": "Standard GL accounts, expense groups and categories.",
     "fact_pnl_mapped_monthly": "Rebuilt monthly P&L from ERP, YTD trial balances and payroll. Includes detail level, rule ID and mapping version.",
     "fact_mapping_exceptions": "Rebuilt unresolved mappings, reclassifications, late trial balances and payroll reconciliation breaks.",
-    "fact_reconciliation_monthly": "Rebuilt monthly comparison of ledger compensation to the payroll register by branch.",
+    "fact_reconciliation_monthly": "Mapped expense versus NetSuite as reported by agency and month.",
+    "fact_expense_mapped_monthly": "Rebuilt Abry expenses, with source detail, versioned rule, region and actual/pro forma basis.",
+    "fact_mapping_workflow_2026_11": "November Paycor, Tipalti, trial-balance and department review items with supplied proposal evidence.",
+    "fact_opex_heatmap_flags_2026_11": "November Other OpEx actual-versus-budget flags, with supplied classification evidence.",
+    "fact_comp_workbook_2026_11": "November MTD and 2026 YTD compensation and budget by agency.",
+    "fact_comp_bridge_q3_2026_summary": "Rebuilt Q3 compensation bridge with delivered ID links and with raw Paycor IDs.",
+    "fact_comp_bridge_q3_2026_by_employee": "Rebuilt employee-level bridge behind the compensation summary.",
+    "fact_comp_bridge_q3_2026_reference": "Supplied synthetic bridge, including externally resolved identity links absent from the delivered crosswalk.",
+    "fact_paycor_restatement": "Paycor earnings amounts on accounts that differ between the delivered and approved mappings.",
+    "fact_adobe_reclass": "Adobe bill amounts by posted and mapped accounts under the vendor rules.",
+    "abry_gold_reconciliation": "Run-level parity against supplied Abry Gold reference figures.",
+    "abry_heatmap_reviews": "Append-only record of Analyst heat-map resolutions and reopens.",
     "fact_pnl_restatement_2024": "2024 amounts by account under effective-dated rules and current mapping rules.",
     "fact_payroll_drivers_monthly": "Synthetic snapshot of aggregate monthly pay, headcount and benefits by branch and role.",
     "fact_ap_spend_by_vendor_monthly": "Synthetic snapshot of ERP accounts payable spend by branch, month, account and vendor.",
@@ -33,7 +44,7 @@ TABLE_DOCS = {
     "insurance_rule_usage": "Exact versioned mapping rules applied to each gold field, by run.",
     "insurance_reconciliation": "Financial reconciliation against supplied comparison snapshots, in integer cents.",
     "insurance_mapping_coverage": "Carrier mapping coverage by source system and mapping version.",
-    "dim_agency": "Synthetic snapshot. One row per agency, including HQ; geography, deal terms, acquisition and AMS migration dates.",
+    "dim_agency": "Synthetic legal-entity master linking agencies, Paycor companies, NetSuite subsidiaries and trial-balance submitters.",
     "dim_carrier": "Synthetic snapshot. Carrier name, type and preferred-partner status per carrier.",
     "dim_date": "Synthetic snapshot. Monthly reporting calendar; November 2026 is the last closed month.",
     "dim_line_of_business": "Synthetic snapshot. Business line, sub-line and typical commission rates.",
@@ -327,6 +338,27 @@ class Catalog:
             "SELECT job_name, dataset, rule, rows_affected FROM data_quality WHERE run_id = ? "
             "ORDER BY rows_affected DESC", [run_id])
         result = {"run_id": run_id, "rules": rules, "total_rows_dropped": sum(r["rows_affected"] for r in rules)}
+        if "abry_gold_reconciliation" in self.tables:
+            result["abry_reconciliation"] = self._rows(
+                'SELECT "table", actual_rows, expected_rows, comparison_grain, max_difference_usd, passed, '
+                'mapping_baseline, crosswalk_baseline, mapping_version FROM abry_gold_reconciliation WHERE _run_id=?',
+                [run_id])
+            result["abry_mapping_review"] = self._rows(
+                "SELECT agency_id, split_part(item,' ',1) AS earnings_code, amount, proposed_mapping "
+                "FROM fact_mapping_workflow_2026_11 WHERE item_type='Paycor earnings code' AND status='Proposed - needs review' "
+                "ORDER BY agency_id", [])
+            audit = ("LEFT JOIN (SELECT * FROM abry_heatmap_reviews QUALIFY row_number() OVER "
+                     "(PARTITION BY agency_id, gl_account ORDER BY reviewed_at DESC)=1) a USING (agency_id, gl_account)"
+                     if "abry_heatmap_reviews" in self.tables else "")
+            fields = ("a.action, a.reason, a.reviewed_at, a.reviewed_by" if audit else
+                      "NULL AS action, NULL AS reason, NULL AS reviewed_at, NULL AS reviewed_by")
+            result["abry_heatmap_review"] = self._rows(
+                f"SELECT agency_id, agency_name, gl_account, gl_name, variance, draft_commentary, {fields} "
+                f"FROM fact_opex_heatmap_flags_2026_11 {audit} WHERE classification='Needs review' "
+                "ORDER BY abs(variance) DESC, agency_id, gl_account", [])
+            result["abry_kendrick_bridge"] = self._rows(
+                "SELECT version, bucket, round(sum(change),2) AS change FROM fact_comp_bridge_q3_2026_by_employee "
+                "WHERE agency_id='AG170' AND bucket IN ('Hires','Terminations') GROUP BY version, bucket ORDER BY version, bucket", [])
         if "expense_gold_reconciliation" in self.tables:
             result["expense_reconciliation"] = self._rows(
                 'SELECT "table", actual_rows, expected_rows, passed, baseline, local_mapping_version'

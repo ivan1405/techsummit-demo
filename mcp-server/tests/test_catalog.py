@@ -93,6 +93,24 @@ def test_lineage_graph_filters_to_dataset(catalog):
     assert graph["run_id"] == RUN
 
 
+def test_abry_employee_bridge_masks_ids_and_names_for_reader():
+    table = pa.Table.from_pylist
+    dataset = "fact_comp_bridge_q3_2026_by_employee"
+    cat = Catalog.from_tables({
+        dataset: ("gold", table([{"employee_key": "KEN0001", "full_name": "Avery Alder", "change": 2.0}])),
+        "lineage_runs": ("lineage", table([{"run_id": RUN, "started_at": "2026-01-01"}])),
+        "data_dictionary": ("lineage", table([
+            {"run_id": RUN, "dataset": f"gold.{dataset}", "column_name": name, "pii": tag, "sample_values": ""}
+            for name, tag in (("employee_key", "employee_id"), ("full_name", "name"))
+        ])),
+    })
+    sql = f"SELECT employee_key, full_name, change FROM gold.{dataset}"
+    worker, name, change = cat.query(sql)["rows"][0]
+    assert worker.startswith("***-") and name.startswith("A***-") and change == 2.0
+    assert cat.query(sql, role="analyst")["rows"] == [["KEN0001", "Avery Alder", 2.0]]
+    assert "employee-level bridge" in next(t["description"] for t in cat.list_tables() if t["table"] == dataset)
+
+
 def test_column_lineage_traces_to_origins(catalog):
     res = catalog.column_lineage("gold.sales", "amount")
     assert res["origins"] == ["bronze.orders.quantity", "bronze.orders.unit_price"]

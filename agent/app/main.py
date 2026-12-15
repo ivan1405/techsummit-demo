@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from . import charts, confluence, linker, mcp_tools, plan
 from .config import CORS_ORIGINS, LLM_DEADLINE_S, LLM_MODEL, LLM_PROVIDER, MCP_ANALYST_TOKEN, PIPELINE_URL
 from .graph import build_graph, get_llm
-from .expense import query_expense_metric
+from .abry import query_abry_metric
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("agent")
@@ -44,7 +44,7 @@ async def get_graph():
     if _graph is None:
         tools = await mcp_tools.get_tools()
         _graph = build_graph([t for name, t in tools.items() if name not in mcp_tools.ONBOARDING_TOOLS]
-                             + [charts.render_chart, query_expense_metric])
+                             + [charts.render_chart, query_abry_metric])
     return _graph
 
 
@@ -402,13 +402,15 @@ async def change_insurance_mapping(req: MappingRequest):
     return await _pipeline("POST", "/insurance/mappings", json=req.model_dump())
 
 
-class ExpenseMappingRequest(MappingRequest):
+class AbryMappingRequest(MappingRequest):
+    agency_id: str = ""
     local_account: str = ""
     account: str = ""
 
 
-class SuggestExpenseRequest(BaseModel):
-    local_account: Literal["6455", "62100", "466"]
+class AbrySuggestionRequest(BaseModel):
+    agency_id: str
+    local_account: str
 
 
 class AccountSuggestion(BaseModel):
@@ -428,13 +430,13 @@ def parse_account_suggestion(reply: AIMessage, chart: dict[str, str]) -> Account
     return suggestion
 
 
-@app.post("/api/expense/suggestions")
-async def suggest_expense_mapping(req: SuggestExpenseRequest):
-    context = await _pipeline("POST", "/expense/suggestion-context", json=req.model_dump())
+@app.post("/api/abry/suggestions")
+async def suggest_abry_mapping(req: AbrySuggestionRequest):
+    context = await _pipeline("POST", "/abry/suggestion-context", json=req.model_dump())
     chart = {row["account"]: row["account_name"] for row in context["chart"]}
     dataset = context["dataset_suggestion"]
     fallback = AccountSuggestion(account=dataset, confidence=.86, rationale=(
-        f"The supplied exception crosswalk aligns {context['local_account_name']} with {chart[dataset]}. "
+        f"The supplied Paycor mapping proposes {chart[dataset]} for {context['local_account_name']}. "
         "Verify the source account's use before approving."))
     suggestion, source = fallback, "Dataset fallback"
     try:
@@ -455,37 +457,37 @@ async def suggest_expense_mapping(req: SuggestExpenseRequest):
             "dataset_suggestion": dataset}
 
 
-@app.post("/api/expense/mappings")
-async def change_expense_mapping(req: ExpenseMappingRequest):
+@app.post("/api/abry/mapping")
+async def change_abry_mapping(req: AbryMappingRequest):
     if mcp_tools.role.get() != "analyst" or not MCP_ANALYST_TOKEN:
         raise HTTPException(403, "Switch to Analyst to review and approve a mapping change.")
-    return await _pipeline("POST", "/expense/mappings", json=req.model_dump())
+    return await _pipeline("POST", "/abry/mapping", json=req.model_dump())
 
 
-class ReconciliationReview(BaseModel):
-    period: str
-    branch_code: str
-    action: Literal["resolve", "reset"]
+class HeatmapReview(BaseModel):
+    agency_id: str
+    account: str
+    action: Literal["resolve", "reopen"]
     reason: str = Field(default="", max_length=500)
 
 
-class TrialBalanceUpload(BaseModel):
+class CrosswalkUpload(BaseModel):
     action: Literal["upload", "reset"]
     content: str = Field(default="", max_length=50_000)
 
 
-@app.post("/api/expense/trial-balance")
-async def expense_trial_balance(req: TrialBalanceUpload):
+@app.post("/api/abry/crosswalk")
+async def upload_abry_crosswalk(req: CrosswalkUpload):
     if mcp_tools.role.get() != "analyst" or not MCP_ANALYST_TOKEN:
-        raise HTTPException(403, "Switch to Analyst to upload or reset a trial balance.")
-    return await _pipeline("POST", "/expense/trial-balance", json=req.model_dump())
+        raise HTTPException(403, "Switch to Analyst to upload or reset the employee ID crosswalk.")
+    return await _pipeline("POST", "/abry/crosswalk", json=req.model_dump())
 
 
-@app.post("/api/expense/reconciliation-review")
-async def review_expense_reconciliation(req: ReconciliationReview):
+@app.post("/api/abry/heatmap-review")
+async def review_abry_heatmap(req: HeatmapReview):
     if mcp_tools.role.get() != "analyst" or not MCP_ANALYST_TOKEN:
-        raise HTTPException(403, "Switch to Analyst to record a reconciliation review.")
-    return await _pipeline("POST", "/expense/reconciliation-review", json=req.model_dump())
+        raise HTTPException(403, "Switch to Analyst to review a heat-map flag.")
+    return await _pipeline("POST", "/abry/heatmap-review", json=req.model_dump())
 
 
 class ScheduleRequest(BaseModel):

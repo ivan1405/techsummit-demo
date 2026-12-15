@@ -1,16 +1,16 @@
-# Expense mapping demo
+# Abry expense mapping demo
 
-A standalone synthetic expense-mapping demo. See the [dataset brief](data/expense/README.md)
-and [presenter script](docs/expense-demo-script.md).
+A standalone synthetic expense-mapping demo. See the [dataset brief](data/abry/README.md)
+and [presenter script](docs/abry-demo-script.md).
 
 ```sh
 make up
 make check
 ```
 
-Open **http://localhost:3100**. The `techsummit-expense` Compose project uses its
-own lake and loopback host ports (agent 8180, MCP 8100, S3 8433, Confluence 8195).
-The separate `insurance-demo` branch and its running stack are not needed.
+Open **http://localhost:3200**. The `techsummit-abry` Compose project uses its
+own lake and loopback host ports (agent 8280, MCP 8200, S3 8533, Confluence 8295).
+The separate expense and insurance stacks are not needed.
 
 ## Browser regression tests
 
@@ -24,14 +24,16 @@ suite and browser scenarios, and use Devin's testing agent for an independent
 browser check when available. The hosted **e2e** job runs on every push to this
 demo branch regardless of whether a testing agent is available.
 
-Bronze retains delivered ERP, trial balance and payroll files along with versioned
-codebooks. Silver normalizes source keys, payroll roles and year-to-date balances.
-Gold rebuilds monthly P&L, exceptions and payroll reconciliation. Other supplied
-Gold datasets are labelled snapshots. The last close is November 2026; amounts are USD.
+Bronze retains NetSuite, Tipalti, Concur, Paycor, and the trial balances, plus
+versioned mappings. Silver normalizes source keys and trial-balance activity.
+Gold rebuilds the mapped expenses and supporting facts. The workflow and heat map
+use supplied evidence; the fully linked bridge is a labelled reference snapshot.
+The last close is November 2026; amounts are USD.
 
-In **Data quality**, review suspense suggestions and approve a versioned rule as
-Analyst. Suggestions do not apply automatically. Restore the baseline in the same
-panel. The Reader/Analyst selector is a local demo control, not authentication.
+In **Data quality**, review Paycor suggestions and approve a versioned rule as
+Analyst. Suggestions do not apply automatically. Review November heat-map flags,
+or upload the Kendrick employee ID crosswalk and reset it after the demo.
+The Reader/Analyst selector is a local demo control, not authentication.
 Use an ignored `.env` for model configuration; no key is required to run vetted
 live SQL or the deterministic suggestion fallback.
 

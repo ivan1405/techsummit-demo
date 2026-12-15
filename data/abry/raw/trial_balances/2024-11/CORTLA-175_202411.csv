@@ -1,0 +1,21 @@
+Account,Description,Debit,Credit
+4000,Commission Income,0.0,9927230.68
+6010,Payroll:Salaries,1907358.63,0.0
+6012,Payroll:Overtime,15829.36,0.0
+6015,Payroll:Commissions,1597602.17,0.0
+6016,Payroll:Draws,283874.61,0.0
+6030,Payroll:Taxes,288458.12,0.0
+6040,Payroll:Benefits,423501.42,0.0
+6050,Contract Labor,41060.51,0.0
+6100,Rent,227203.2,0.0
+6110,Utilities,21753.64,0.0
+6200,Office Expense,122931.22,0.0
+6300,Computer & IT,114594.02,0.0
+6400,Advertising,154420.71,0.0
+6500,Travel & Meals,79144.61,0.0
+6600,Professional Fees,61006.23,0.0
+6700,Insurance,73299.35,0.0
+6800,Licenses & Dues,40016.17,0.0
+6850,Bank Charges,20981.96,0.0
+6900,Miscellaneous,58017.78,0.0
+6950,Acquisition Expense,595633.84,0.0

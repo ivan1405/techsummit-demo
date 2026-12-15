@@ -1,0 +1,17 @@
+version,bucket,change,people
+With employee ID crosswalk,Acquisitions,7223752.66,231
+With employee ID crosswalk,Benefits and taxes,1406349.02,2850
+With employee ID crosswalk,Commissions and draws,3625557.11,773
+With employee ID crosswalk,Cost initiatives,-271746.52,16
+With employee ID crosswalk,Hires,13837065.51,618
+With employee ID crosswalk,Merit and salary,2193691.21,2850
+With employee ID crosswalk,Structure changes (moved branch or department),0.0,117
+With employee ID crosswalk,Terminations,-13133499.35,488
+Without crosswalk (raw Paycor IDs),Acquisitions,7223752.66,231
+Without crosswalk (raw Paycor IDs),Benefits and taxes,1484093.64,2454
+Without crosswalk (raw Paycor IDs),Commissions and draws,3991502.72,665
+Without crosswalk (raw Paycor IDs),Cost initiatives,-271746.52,16
+Without crosswalk (raw Paycor IDs),Hires,28001841.79,1014
+Without crosswalk (raw Paycor IDs),Merit and salary,2575382.7,2454
+Without crosswalk (raw Paycor IDs),Structure changes (moved branch or department),0.0,95
+Without crosswalk (raw Paycor IDs),Terminations,-28123657.35,954

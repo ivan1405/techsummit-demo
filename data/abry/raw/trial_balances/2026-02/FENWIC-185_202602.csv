@@ -1,0 +1,20 @@
+Account;Type;Amount
+Commission Income [4000];Income;($428,432.59)
+Payroll:Salaries [6010];Expense;$91,858.97
+Payroll:Overtime [6012];Expense;$607.88
+Payroll:Commissions [6015];Expense;$69,568.00
+Payroll:Draws [6016];Expense;$12,194.24
+Payroll:Taxes [6030];Expense;$13,647.86
+Payroll:Benefits [6040];Expense;$23,346.83
+Contract Labor [6050];Expense;$1,678.86
+Rent [6100];Expense;$10,479.99
+Utilities [6110];Expense;$1,142.84
+Office Expense [6200];Expense;$6,208.30
+Computer & IT [6300];Expense;$4,636.70
+Advertising [6400];Expense;$6,639.33
+Travel & Meals [6500];Expense;$3,732.16
+Professional Fees [6600];Expense;$2,636.12
+Insurance [6700];Expense;$3,380.30
+Licenses & Dues [6800];Expense;$1,736.52
+Bank Charges [6850];Expense;$968.68
+Miscellaneous [6900];Expense;$2,638.15

@@ -1,0 +1,15 @@
+source,issue,description
+NetSuite,Two tiers,"Integrated agencies post transaction detail (Tipalti, Concur, Paycor journals); others arrive as TB_IMPORT totals; acquisitions carry PRO_FORMA history"
+Tipalti,Inconsistent vendor coding,Adobe coded to Supplies at 30 agencies (8 recoded in Nov 2026); Zoom coded to Other Software at 35; Amazon Business coded at random between IT and Supplies
+Tipalti,New vendors in Nov 2026,26 bill lines from 6 vendors not in the vendor rules
+Concur,Software through T&E,Software subscriptions expensed via Concur and coded to Travel & Meals
+Paycor,Agency-specific earnings codes,Each of 250 companies has its own codes; draws coded as 'SAL2 Salary - Producer' and commissions as 'BONC Bonus - Commission' at some agencies
+Paycor,Fixes going forward only,Some agencies corrected those codes from Jul 2025; earlier months keep the old code
+Paycor,New codes,SPOT awards from Apr 2026 not in today's mapping; RETRO pay adjustments new in Nov 2026
+Paycor,Department reorg,SVC split into SVC-CL / SVC-PL from Jul 2025; 50 agencies still post SVC
+Paycor,Employee ID change at conversion,Legacy IDs replaced by HS IDs when an agency converts; crosswalk missing for ~15% of converted agencies
+Trial balances,Layouts change,"Four layouts (YTD debit/credit; header block + signed balance; monthly + YTD; semicolon, $ text, parentheses); ~18% of files differ from the agency's usual layout"
+Trial balances,Combined local accounts,"e.g. 'Office Expense' mixes software, supplies and telecom; today each entity maps it to a different single GL"
+Trial balances,Mapping changed in Nov 2026,Six entities' 'Office Expense' import mapping changed to Other Software
+Hierarchy,Region realignment,Mid-Atlantic & Carolinas split into Mid-Atlantic and Carolinas from Jan 2025
+Budget,Annual items,E&O premium billed annually in Nov at 12 agencies; budget spreads it monthly

@@ -14,19 +14,19 @@ const PLACEHOLDER = {
   dataset: "gold.expense_scorecard",
   column: "column name",
   new_name: "new column name",
-  sources: "gold.fact_pnl_mapped_monthly.amount, gold.dim_account.pl_line",
-  inputs: "gold.fact_pnl_mapped_monthly, gold.dim_account",
-  transformation: "SUM(amount) by reporting line",
+  sources: "gold.fact_expense_mapped_monthly.amount, gold.dim_account.standard_category",
+  inputs: "gold.fact_expense_mapped_monthly, gold.dim_account",
+  transformation: "SUM(amount) by standard category",
 };
 const LISTS = ["sources", "inputs"];
 const EXAMPLES = {
   "Expense scorecard": [
-    { type: "add_dataset", dataset: "gold.expense_scorecard", inputs: ["gold.fact_pnl_mapped_monthly", "gold.dim_account"] },
+    { type: "add_dataset", dataset: "gold.expense_scorecard", inputs: ["gold.fact_expense_mapped_monthly", "gold.dim_account"] },
     { type: "add_column", dataset: "gold.expense_scorecard", column: "expense",
-      sources: ["gold.fact_pnl_mapped_monthly.amount"], transformation: "SUM(amount) by reporting line" },
+      sources: ["gold.fact_expense_mapped_monthly.amount"], transformation: "SUM(amount) by standard category" },
   ],
-  "Drop TB debits": [{ type: "remove_column", dataset: "bronze.trial_balance_ytd", column: "ytd_debit" }],
-  "Rename payroll ID": [{ type: "rename_column", dataset: "bronze.payroll_register", column: "employee_id", new_name: "worker_id" }],
+  "Drop TB amount": [{ type: "remove_column", dataset: "bronze.trial_balances", column: "source_amount" }],
+  "Rename payroll ID": [{ type: "rename_column", dataset: "bronze.paycor_earnings", column: "employee_id", new_name: "worker_id" }],
 };
 const STATUS_ORDER = ["broken", "removed", "impacted", "renamed", "modified", "added"];
 

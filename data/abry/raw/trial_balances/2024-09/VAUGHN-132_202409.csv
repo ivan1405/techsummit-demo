@@ -1,0 +1,20 @@
+Account,Description,Debit,Credit
+40100,Commissions,0.0,1197976.29
+60100,Salaries,341790.34,0.0
+60110,Overtime,1927.38,0.0
+60150,Producer Compensation,226926.62,0.0
+60200,Employer Taxes,45837.25,0.0
+60210,Group Insurance,58422.06,0.0
+60220,401k Match,10702.01,0.0
+60300,Temporary Help,4839.1,0.0
+61000,Occupancy,38147.06,0.0
+62000,Technology,28020.8,0.0
+63000,Marketing,13187.04,0.0
+63100,Leads,4795.82,0.0
+64000,Travel & Entertainment,9152.2,0.0
+65000,Legal & Accounting,7256.2,0.0
+66000,E&O Premium,9049.57,0.0
+66100,Licensing,4826.1,0.0
+67000,Office & Postage,2494.1,0.0
+68000,Bank Fees,2468.5,0.0
+69000,Other Expense,7078.64,0.0

@@ -1,0 +1,147 @@
+issue,agency_id,agency_name,detail,resolution,status
+Employee ID crosswalk missing,AG008,Sheffield & Ingram Insurance,20 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG029,Kimball & Dunmore Insurance,39 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG065,Naples Insurance Center,10 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG031,Thorne Benefits Group,6 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG124,Baker Benefits Group,31 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG016,Thorne Risk Advisors,8 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG170,Kendrick Insurance Agency,50 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG049,Kalamazoo Insurance Associates,6 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG146,Eastman & Fletcher Insurance,6 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG133,Abbott Risk Advisors,19 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG063,Sutton & Pruitt Insurance,12 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG021,Dunmore Agency,11 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG167,Pemberton-Ingram Insurance Services,16 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG084,Kendrick Family Insurance,54 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG062,Fletcher Agency,5 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG109,Kimball Insurance Agency,6 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG121,Tolliver Benefits Group,18 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG048,Vaughn Agency,29 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG100,Delaney Family Insurance,43 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG103,Jacksonville Insurance Center,17 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG158,Delaney-Jansen Insurance Services,20 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG052,Siebold Risk Advisors,10 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Employee ID crosswalk missing,AG013,Dunmore Benefits Group,45 branch IDs with no legacy match,"AI match on name-free attributes (role, hire month, pay pattern); payroll approves",Resolved in history mapping
+Retired department code SVC still used,AG085,Eastman Family Insurance,1 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG231,Brennan Insurance Agency,2 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG242,Abbott Insurance Agency,2 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG009,Lancaster Insurance Associates,5 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG011,Jansen-Ainsworth Insurance Services,19 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG120,Blackwood Insurance Agency,3 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG239,Ainsworth Insurance Group,3 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG205,Fairbanks & Winslow Insurance,2 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG029,Kimball & Dunmore Insurance,23 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG222,Greenville Insurance Associates,14 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG004,Fairbanks Benefits Group,10 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG031,Thorne Benefits Group,3 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG190,Annapolis Insurance Associates,4 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG166,Saratoga Springs Insurance Center,48 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG138,Anderson Family Insurance,5 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG049,Kalamazoo Insurance Associates,2 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG018,Underwood Benefits Group,2 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG015,Fenwick Benefits Group,9 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG187,Langley Benefits Group,13 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG038,Dunmore Insurance Agency,4 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG153,Everly Benefits Group,13 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG135,Grand Rapids Insurance Associates,17 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG217,Underwood Insurance Group,25 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG168,Fenwick-Cortland Insurance Services,11 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG179,Osborne & Marchetti Insurance,3 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG007,Delaney Benefits Group,7 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG182,Pruitt-Lindgren Insurance Services,24 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG144,Emerson Risk Advisors,33 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG196,Sheffield Insurance Group,8 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG226,Des Moines Insurance Associates,11 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG071,Carroll-Brennan Insurance Services,6 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG244,Kessler Risk Advisors,2 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG178,Scottsdale Insurance Associates,23 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG069,Rutledge Risk Advisors,5 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG047,Blackwood-Langley Insurance Services,17 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG074,Zeller Insurance Group,3 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG053,Carroll Risk Advisors,4 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG048,Vaughn Agency,17 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG227,Chattanooga Insurance Associates,3 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG172,Whitaker-Vance Insurance Services,6 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG188,Kessler Insurance Agency,14 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG241,Tolliver & Norcross Insurance,4 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG054,Galloway Benefits Group,16 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG140,Fletcher Benefits Group,12 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG094,Norcross-Lockhart Insurance Services,20 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG183,Fort Worth Insurance Associates,15 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG155,Fenwick Risk Advisors,11 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG159,Bellamy Family Insurance,5 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG130,Crandall Family Insurance,52 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Retired department code SVC still used,AG040,Toledo Insurance Associates,16 employees,Split to SVC-CL / SVC-PL by title and book,Rule applied; titles without a line go to review
+Earnings code fixed going forward only,AG004,Fairbanks Benefits Group,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG005,McAllister Benefits Group,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG007,Delaney Benefits Group,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG008,Sheffield & Ingram Insurance,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG011,Jansen-Ainsworth Insurance Services,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG012,Lindgren & Siebold Insurance,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG020,Everly Insurance Group,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG023,Calloway Insurance Group,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG024,Siebold Insurance Agency,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG025,Harrisburg Insurance Associates,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG032,Marchetti Risk Advisors,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG032,Marchetti Risk Advisors,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG036,Langley-Vaughn Insurance Services,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG040,Toledo Insurance Associates,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG047,Blackwood-Langley Insurance Services,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG047,Blackwood-Langley Insurance Services,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG048,Vaughn Agency,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG053,Carroll Risk Advisors,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG059,Baker & Pruitt Insurance,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG061,Athens Insurance Center,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG064,Ramsey Risk Advisors,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG065,Naples Insurance Center,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG075,Radcliffe Agency,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG091,Blackwood Benefits Group,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG099,Stanton Insurance Group,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG101,Abbott-Galloway Insurance Services,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG101,Abbott-Galloway Insurance Services,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG102,Hartwell Insurance Agency,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG103,Jacksonville Insurance Center,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG103,Jacksonville Insurance Center,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG108,McAllister Risk Advisors,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG114,Emerson Insurance Group,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG119,Mercer & Olsen Insurance,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG121,Tolliver Benefits Group,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG126,Garrison Benefits Group,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG127,Brennan Family Insurance,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG129,Dunmore & McAllister Insurance,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG134,Vance Benefits Group,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG146,Eastman & Fletcher Insurance,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG150,Jansen Risk Advisors,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG154,Jansen Insurance Group,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG161,Roanoke Insurance Associates,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG170,Kendrick Insurance Agency,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG171,Rutledge Benefits Group,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG175,Cortland Insurance Agency,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG176,Osborne & Fletcher Insurance,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG178,Scottsdale Insurance Associates,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG183,Fort Worth Insurance Associates,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG189,Sutton Agency,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG190,Annapolis Insurance Associates,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG195,Toledo Insurance Center,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG198,Norcross Insurance Agency,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG203,Wilmington Insurance Associates,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG204,Toms River Insurance Center,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG206,Garrison Family Insurance,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG210,Carmel Insurance Associates,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG213,Stanton & Driscoll Insurance,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG213,Stanton & Driscoll Insurance,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG215,Galloway-Radcliffe Insurance Services,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG217,Underwood Insurance Group,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG224,Radcliffe Benefits Group,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG236,Ramsey Insurance Group,"Commission coded BONC until 2025-06, COMM after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG239,Ainsworth Insurance Group,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+Earnings code fixed going forward only,AG246,Sutton & Radcliffe Insurance,"Draw coded SAL2 until 2025-06, DRAW after",Both codes mapped to the same earnings type; history restated,Resolved in history mapping
+New local account not in entity mapping,AG211,Hartford Insurance Center,466 Cloud Hosting since 2025-09,Mapped to Software,AI proposal approved
+New local account not in entity mapping,AG153,Everly Benefits Group,466 Cloud Hosting since 2025-09,Mapped to Software,AI proposal approved
+New local account not in entity mapping,AG027,Annapolis Insurance Center,466 Cloud Hosting since 2025-09,Mapped to Software,AI proposal approved
+New local account not in entity mapping,AG182,Pruitt-Lindgren Insurance Services,6455 IT Consulting since 2025-09,Mapped to IT hardware & support,AI proposal approved
+New local account not in entity mapping,AG202,Olsen Family Insurance,62100 Cyber Insurance since 2025-09,Mapped to E&O insurance,AI proposal approved
+New local account not in entity mapping,AG001,Mercer Risk Advisors,62100 Cyber Insurance since 2025-09,Mapped to E&O insurance,AI proposal approved
+New local account not in entity mapping,AG207,Rutledge Insurance Group,6455 IT Consulting since 2025-09,Mapped to IT hardware & support,AI proposal approved
+New local account not in entity mapping,AG108,McAllister Risk Advisors,466 Cloud Hosting since 2025-09,Mapped to Software,AI proposal approved
+New local account not in entity mapping,AG139,Lindgren Benefits Group,466 Cloud Hosting since 2025-09,Mapped to Software,AI proposal approved

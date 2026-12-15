@@ -1,0 +1,8 @@
+department_code,department_name,effective_from,effective_to
+SALES,Sales / Producers,2018-01-01,
+SVC,Service (all lines),2018-01-01,2025-06-30
+SVC-CL,Service - Commercial Lines,2025-07-01,
+SVC-PL,Service - Personal Lines,2025-07-01,
+BEN,Employee Benefits,2018-01-01,
+ADMIN,Office Administration,2018-01-01,
+MGMT,Branch Management,2018-01-01,

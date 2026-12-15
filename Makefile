@@ -1,10 +1,10 @@
-COMPOSE := docker compose -p techsummit-expense
-UI_URL ?= http://localhost:3100
+COMPOSE := docker compose -p techsummit-abry
+UI_URL ?= http://localhost:3200
 PYTEST ?= pytest
 
-.PHONY: demo up down reset expense-demo-reset check test
+.PHONY: demo up down reset check test
 
-## Reset the expense lake, start the stack, run checks, and open the guided tour
+## Reset the Abry lake, start the stack, run checks, and open the guided tour
 demo: reset up check
 	@python3 scripts/demo.py --tour --url $(UI_URL)
 
@@ -19,9 +19,6 @@ down:
 ## Stop the stack and wipe the lake, saved sources, connections, schedule and alerts
 reset:
 	$(COMPOSE) down -v --remove-orphans
-
-## Clear only the expense demo lake, including approvals, schedule and saved sources
-expense-demo-reset: reset
 
 ## Smoke-test every demo feature through the UI's /api proxy
 check:

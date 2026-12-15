@@ -1,0 +1,25 @@
+standard_category,expense_group
+Salary,Compensation
+Draw,Compensation
+Commission,Compensation
+Bonus,Compensation
+Overtime,Compensation
+Employer taxes,Compensation
+Health benefits,Compensation
+Retirement,Compensation
+Temporary labor,Compensation
+Rent & occupancy,Other OpEx
+Utilities,Other OpEx
+Software,Other OpEx
+IT hardware & support,Other OpEx
+Telecom,Other OpEx
+Marketing,Other OpEx
+Lead generation,Other OpEx
+Travel & meals,Other OpEx
+Professional fees,Other OpEx
+E&O insurance,Other OpEx
+Licensing & dues,Other OpEx
+Supplies & postage,Other OpEx
+Bank fees,Other OpEx
+Other G&A,Other OpEx
+Integration & deal costs,Non-recurring

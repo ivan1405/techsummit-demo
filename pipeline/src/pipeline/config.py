@@ -14,6 +14,7 @@ class Settings:
     sources_dir: str = _env("SOURCES_DIR", "data/sources")
     insurance_dir: str = _env("INSURANCE_DIR")
     expense_dir: str = _env("EXPENSE_DIR")
+    abry_dir: str = _env("ABRY_DIR")
     bronze_bucket: str = _env("BRONZE_BUCKET", "bronze")
     silver_bucket: str = _env("SILVER_BUCKET", "silver")
     gold_bucket: str = _env("GOLD_BUCKET", "gold")

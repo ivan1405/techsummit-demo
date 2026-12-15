@@ -316,7 +316,7 @@ COLUMNS = ["run_id", "dataset", "layer", "column_name", "position", "data_type",
            "distinct_count", "sample_values", "upstream", "transformation", "pii", "pii_origin"]
 
 PII_PATTERNS = {
-    "employee_id": re.compile(r"^employee_id$"),
+    "employee_id": re.compile(r"^(?:(?:legacy_|branch_|linked_)?employee_id|employee_key|employee_ref)$"),
     "email": re.compile(r"(^|_)e_?mail(_|$)"),
     "name": re.compile(r"^(full_?name|first_?name|last_?name|surname|customer_name|contact_name|agency_president|name)$"),
     "phone": re.compile(r"(^|_)(phone|mobile|tel)(_|$)"),
@@ -379,9 +379,50 @@ EXPENSE_DATASETS = {
     "fact_ap_spend_by_vendor_monthly", "erp_journal_lines", "trial_balance_ytd", "payroll_register",
 }
 
+ABRY_COLUMNS = {
+    "agency_id": "Stable identifier for an agency in the legal entity master.",
+    "branch_id": "Operating office identifier when known; blank for agency-level reporting.",
+    "paycor_company": "Employer identifier used by Paycor for the agency.",
+    "gl_account": "Standard general ledger account code.",
+    "gl_name": "Name of the standard general ledger account.",
+    "expense_group": "Top-level expense group: compensation, other operating expense or non-recurring.",
+    "standard_category": "Standard expense or earnings category for the ledger account.",
+    "basis": "Actual or pro forma expense; exclude pro forma from actual totals.",
+    "rule_id": "Identifier of the mapping or routing rule applied to the row.",
+    "mapping_version": "SHA-256 of the exact governed mapping retained in Bronze.",
+    "amount": "Signed expense in USD.",
+    "source_amount": "Signed amount from the original trial balance before YTD differencing.",
+    "is_ytd": "Whether the delivered balance is cumulative year-to-date.",
+    "layout": "Detected trial-balance format (F1, F2, F3 or F4).",
+    "activity": "Signed activity for the month, differenced within the fiscal year for YTD layouts.",
+    "employee_key": "Sensitive worker identifier used to group Q3 earnings.",
+    "legacy_employee_id": "Sensitive Paycor identifier before branch conversion.",
+    "branch_employee_id": "Sensitive Paycor identifier after branch conversion.",
+    "classification": "Supplied interpretation of the budget variance: reclassification, actual change, timing or review.",
+    "variance": "Signed actual minus budget amount in USD.",
+    "headcount_nov": "Distinct employee IDs with November Paycor earnings.",
+    "change": "Signed change in compensation from Q3 2025 to Q3 2026, in USD.",
+    "bucket": "Driver to which a Q3 compensation change was allocated.",
+    "from_gl": "General ledger account in the as-reported view.",
+    "to_gl": "General ledger account after standard mapping.",
+    "_data_origin": "Whether the table was reconstructed, evidence-backed or loaded as a reference snapshot.",
+    "netsuite_as_reported": "Expense posted by NetSuite before detail replacement and mapping.",
+    "mapped": "Reconstructed expense after applying governing rules.",
+    "flag": "Whether the agency exceeded a monthly or YTD compensation budget threshold.",
+}
+ABRY_DATASETS = {
+    "netsuite_gl", "tipalti_bills", "concur_expenses", "paycor_earnings", "paycor_employees",
+    "trial_balances", "employee_id_crosswalk", "chart_of_accounts", "dim_account",
+    "fact_reconciliation_monthly", "fact_expense_mapped_monthly", "fact_mapping_workflow_2026_11",
+    "fact_opex_heatmap_flags_2026_11", "fact_comp_workbook_2026_11", "fact_comp_bridge_q3_2026_summary",
+    "fact_comp_bridge_q3_2026_by_employee", "fact_comp_bridge_q3_2026_reference", "fact_paycor_restatement",
+    "fact_adobe_reclass",
+}
 
 def describe(dataset: str, column: str) -> str:
     name = dataset.split(".", 1)[-1]
+    if name in ABRY_DATASETS and column in ABRY_COLUMNS:
+        return ABRY_COLUMNS[column]
     if name in EXPENSE_DATASETS and column in EXPENSE_COLUMNS:
         return EXPENSE_COLUMNS[column]
     return DESCRIPTIONS.get(dataset, {}).get(column) or METADATA.get(column, "")

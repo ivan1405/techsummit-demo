@@ -7,20 +7,14 @@ import json
 import re
 
 from .charts import render_chart
-from .expense import INTENTS, QUERIES
+from .abry import INTENTS, QUERIES, QUESTIONS
 from .mcp_tools import call, calls
 
 COLUMN_REF = re.compile(r"\b((?:bronze|silver|gold)\.[a-z0-9_]+)\.([a-z0-9_]+)\b", re.I)
 
-HELP = """I'm running in **demo mode** (no LLM configured), so I understand a fixed set of questions:
-
-- *Why did operating expenses grow faster than revenue in the last 12 months?*
-- *Split the cost increase between acquired branches and same-store.*
-- *How has health cost per employee changed since 2024?*
-- *Which branches have expenses we can't explain below the trial balance, and how much?*
-- *Show open mapping exceptions and the suggested fix.*
-- *What would the 2024 P&L look like under today's mapping rules?*
-- *How is gold.fact_pnl_mapped_monthly.mapping_rule_id calculated?*
+HELP = "I'm running in **demo mode** (no LLM configured), so I understand a fixed set of questions:\n\n" + "\n".join(
+    f"- *{question}*" for question in QUESTIONS.values()) + """
+- *How is gold.fact_expense_mapped_monthly.rule_id calculated?*
 - *Show the pipeline lineage*
 - *What data quality issues were found?*
 - *Which mappings are unresolved?*
@@ -115,12 +109,12 @@ async def answer(question: str) -> str:
         return await answer_query(intent)
 
     if intent == "column_lineage":
-        res = await call("get_column_lineage", dataset="gold.fact_pnl_mapped_monthly", column="amount")
+        res = await call("get_column_lineage", dataset="gold.fact_expense_mapped_monthly", column="amount")
         if "error" in res:
             return f"Error: {res['error']}"
         rows = [[f'{s["target_dataset"]}.{s["target_column"]}', f'{s["source_dataset"]}.{s["source_column"]}',
                  s["transformation"]] for s in res["steps"]]
-        return ("**Lineage of `gold.fact_pnl_mapped_monthly.amount`**\n\n" + md_table(["column", "derived from", "transformation"], rows)
+        return ("**Lineage of `gold.fact_expense_mapped_monthly.amount`**\n\n" + md_table(["column", "derived from", "transformation"], rows)
                 + "\n\nOriginal source columns: " + ", ".join(f"`{o}`" for o in res["origins"])
                 + f"\n\nSources: `lineage_columns` (run `{res['run_id'][:8]}`)")
 
@@ -137,8 +131,8 @@ async def answer(question: str) -> str:
         rows = [[r["job_name"], r["rule"], r["rows_affected"]] for r in res["rules"]]
         out = (f"**Data quality, run `{res['run_id'][:8]}`: {res['total_rows_dropped']} rows dropped**\n\n"
                + md_table(["job", "rule", "rows dropped"], rows) + "\n\nSources: `data_quality`")
-        if res.get("expense_exceptions"):
-            return await answer_query("exceptions")
+        if res.get("abry_reconciliation"):
+            return await answer_query("workflow")
         return out
 
     if intent == "alerts":
@@ -182,7 +176,7 @@ async def answer(question: str) -> str:
             "`data_dictionary`, `data_quality`, `contract_checks`"
 
     if intent == "insights":
-        return await answer_query("health")
+        return await answer_query("mix")
 
     if intent == "tables":
         res = await call("list_tables")

@@ -28,12 +28,12 @@ export const api = {
   columnLineage: (dataset, column) =>
     request(`/api/lineage/column?dataset=${encodeURIComponent(dataset)}&column=${encodeURIComponent(column)}`),
   quality: () => request("/api/quality"),
-  suggestExpenseMapping: (local_account) => post("/api/expense/suggestions", { local_account }),
-  changeExpenseMapping: (action, expected_version, local_account, account) =>
-    post("/api/expense/mappings", { action, expected_version, local_account, account }),
-  reviewExpenseReconciliation: (action, period, branch_code, reason) =>
-    post("/api/expense/reconciliation-review", { action, period, branch_code, reason }),
-  expenseTrialBalance: (action, content) => post("/api/expense/trial-balance", { action, content }),
+  suggestAbryMapping: (agency_id, local_account) => post("/api/abry/suggestions", { agency_id, local_account }),
+  changeAbryMapping: (action, expected_version, agency_id, local_account, account) =>
+    post("/api/abry/mapping", { action, expected_version, agency_id, local_account, account }),
+  reviewAbryHeatmap: (action, agency_id, account, reason) =>
+    post("/api/abry/heatmap-review", { action, agency_id, account, reason }),
+  abryCrosswalk: (action, content) => post("/api/abry/crosswalk", { action, content }),
   dictionary: () => request("/api/dictionary"),
   query: (sql, max_rows) => post("/api/query", { sql, max_rows }),
   contracts: () => request("/api/contracts"),

@@ -1,0 +1,26 @@
+gl_account,gl_name,expense_group,standard_category
+5100,Salaries & Wages,Compensation,Salary
+5105,Producer Draws,Compensation,Draw
+5110,Commissions,Compensation,Commission
+5120,Bonuses & Incentives,Compensation,Bonus
+5130,Overtime,Compensation,Overtime
+5200,Payroll Taxes,Compensation,Employer taxes
+5210,Health Benefits,Compensation,Health benefits
+5220,Retirement Match,Compensation,Retirement
+5300,Temporary Labor,Compensation,Temporary labor
+6000,Rent & Occupancy,Other OpEx,Rent & occupancy
+6010,Utilities,Other OpEx,Utilities
+6100,Other Software,Other OpEx,Software
+6110,IT Hardware & Support,Other OpEx,IT hardware & support
+6120,Telecom,Other OpEx,Telecom
+6200,Marketing & Advertising,Other OpEx,Marketing
+6210,Lead Generation,Other OpEx,Lead generation
+6300,Travel & Meals,Other OpEx,Travel & meals
+6400,Professional Fees,Other OpEx,Professional fees
+6500,E&O Insurance,Other OpEx,E&O insurance
+6510,Licenses & Dues,Other OpEx,Licensing & dues
+6600,Supplies & Postage,Other OpEx,Supplies & postage
+6800,Bank Fees,Other OpEx,Bank fees
+6900,Other G&A,Other OpEx,Other G&A
+7900,Integration & Deal Costs,Non-recurring,Integration & deal costs
+9999,Suspense - Unmapped,Suspense,Unmapped

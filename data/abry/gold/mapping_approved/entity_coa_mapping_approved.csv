@@ -1,0 +1,76 @@
+rule_id,local_chart,local_account,local_account_name,standard_category,gl_account,split_share,rule_type,method,approver,approved_date
+COA-0001,QB,6010,Payroll:Salaries,Salary,5100,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0002,QB,6012,Payroll:Overtime,Overtime,5130,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0003,QB,6015,Payroll:Commissions,Commission,5110,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0004,QB,6016,Payroll:Draws,Draw,5105,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0005,QB,6020,Payroll:Bonus,Bonus,5120,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0006,QB,6030,Payroll:Taxes,Employer taxes,5200,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0007,QB,6040,Payroll:Benefits,Health benefits,5210,0.8855,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0008,QB,6040,Payroll:Benefits,Retirement,5220,0.1145,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0009,QB,6050,Contract Labor,Temporary labor,5300,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0010,QB,6100,Rent,Rent & occupancy,6000,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0011,QB,6110,Utilities,Utilities,6010,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0012,QB,6200,Office Expense,Software,6100,0.6726,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0013,QB,6200,Office Expense,Supplies & postage,6600,0.1335,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0014,QB,6200,Office Expense,Telecom,6120,0.1938,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0015,QB,6300,Computer & IT,IT hardware & support,6110,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0016,QB,6400,Advertising,Marketing,6200,0.7332,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0017,QB,6400,Advertising,Lead generation,6210,0.2668,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0018,QB,6500,Travel & Meals,Travel & meals,6300,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0019,QB,6600,Professional Fees,Professional fees,6400,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0020,QB,6700,Insurance,E&O insurance,6500,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0021,QB,6800,Licenses & Dues,Licensing & dues,6510,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0022,QB,6850,Bank Charges,Bank fees,6800,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0023,QB,6900,Miscellaneous,Other G&A,6900,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0024,QB,6950,Acquisition Expense,Integration & deal costs,7900,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0025,QB,6455,IT Consulting,IT hardware & support,6110,1.0,Direct,New account: AI proposal approved,FP&A Lead,2026-12-01
+COA-0026,SAGE,60100,Salaries,Salary,5100,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0027,SAGE,60110,Overtime,Overtime,5130,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0028,SAGE,60150,Producer Compensation,Commission,5110,0.846,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0029,SAGE,60150,Producer Compensation,Draw,5105,0.154,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0030,SAGE,60160,Bonuses,Bonus,5120,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0031,SAGE,60200,Employer Taxes,Employer taxes,5200,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0032,SAGE,60210,Group Insurance,Health benefits,5210,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0033,SAGE,60220,401k Match,Retirement,5220,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0034,SAGE,60300,Temporary Help,Temporary labor,5300,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0035,SAGE,61000,Occupancy,Rent & occupancy,6000,0.9113,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0036,SAGE,61000,Occupancy,Utilities,6010,0.0887,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0037,SAGE,62000,Technology,Software,6100,0.397,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0038,SAGE,62000,Technology,IT hardware & support,6110,0.4886,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0039,SAGE,62000,Technology,Telecom,6120,0.1144,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0040,SAGE,63000,Marketing,Marketing,6200,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0041,SAGE,63100,Leads,Lead generation,6210,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0042,SAGE,64000,Travel & Entertainment,Travel & meals,6300,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0043,SAGE,65000,Legal & Accounting,Professional fees,6400,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0044,SAGE,66000,E&O Premium,E&O insurance,6500,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0045,SAGE,66100,Licensing,Licensing & dues,6510,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0046,SAGE,67000,Office & Postage,Supplies & postage,6600,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0047,SAGE,68000,Bank Fees,Bank fees,6800,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0048,SAGE,69000,Other Expense,Other G&A,6900,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0049,SAGE,69500,Transaction Costs,Integration & deal costs,7900,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0050,SAGE,62100,Cyber Insurance,E&O insurance,6500,1.0,Direct,New account: AI proposal approved,FP&A Lead,2026-12-01
+COA-0051,XERO,477,Wages and Salaries,Salary,5100,0.9288,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0052,XERO,477,Wages and Salaries,Overtime,5130,0.0063,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0053,XERO,477,Wages and Salaries,Bonus,5120,0.0649,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0054,XERO,478,Commissions Paid,Draw,5105,0.154,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0055,XERO,478,Commissions Paid,Commission,5110,0.846,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0056,XERO,479,Payroll Tax,Employer taxes,5200,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0057,XERO,480,Employee Benefits,Health benefits,5210,0.8855,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0058,XERO,480,Employee Benefits,Retirement,5220,0.1145,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0059,XERO,485,Subcontractors,Temporary labor,5300,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0060,XERO,469,Rent,Rent & occupancy,6000,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0061,XERO,445,"Light, Power, Heating",Utilities,6010,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0062,XERO,463,IT Software,Software,6100,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0063,XERO,464,IT Support,IT hardware & support,6110,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0064,XERO,489,Telephone & Internet,Telecom,6120,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0065,XERO,400,Advertising,Marketing,6200,0.7332,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0066,XERO,400,Advertising,Lead generation,6210,0.2668,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0067,XERO,493,Travel,Travel & meals,6300,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0068,XERO,412,Consulting & Accounting,Professional fees,6400,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0069,XERO,433,Insurance,E&O insurance,6500,0.6514,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0070,XERO,433,Insurance,Licensing & dues,6510,0.3486,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0071,XERO,461,Printing & Stationery,Supplies & postage,6600,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0072,XERO,404,Bank Fees,Bank fees,6800,1.0,Direct,Standard rule,FP&A Lead,2026-12-01
+COA-0073,XERO,429,General Expenses,Other G&A,6900,0.4799,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0074,XERO,429,General Expenses,Integration & deal costs,7900,0.5201,Split,Standard rule,FP&A Lead,2026-12-01
+COA-0075,XERO,466,Cloud Hosting,Software,6100,1.0,Direct,New account: AI proposal approved,FP&A Lead,2026-12-01

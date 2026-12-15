@@ -1,0 +1,22 @@
+Fenwick-Cortland Insurance Services Inc.
+Trial Balance as of November 30, 2025
+
+Acct #,Account Name,Balance
+4000,Commission Income,-2280192.25
+6010,Payroll:Salaries,549277.47
+6015,Payroll:Commissions,379055.41
+6016,Payroll:Draws,53893.25
+6030,Payroll:Taxes,78962.62
+6040,Payroll:Benefits,118473.94
+6050,Contract Labor,9350.61
+6100,Rent,55961.18
+6110,Utilities,5483.69
+6200,Office Expense,32149.63
+6300,Computer & IT,25080.59
+6400,Advertising,34321.08
+6500,Travel & Meals,17544.35
+6600,Professional Fees,13484.39
+6700,Insurance,17013.96
+6800,Licenses & Dues,9177.6
+6850,Bank Charges,4638.82
+6900,Miscellaneous,14340.35

@@ -116,7 +116,7 @@ export default function Lineage({ onAsk }) {
                 <text x="12" y="18" className="layer">{n.layer}</text>
                 <foreignObject x="12" y="22" width={NODE_W - 22} height="18">
                   <div className="lineage-node-name">
-                    {n.layer === "source" ? n.name.replace(/^expense\/(?:gold|mapping|raw)\//, "") : n.name}
+                    {n.layer === "source" ? n.name.replace(/^abry\//, "") : n.name}
                   </div>
                 </foreignObject>
                 {n.rows != null && <text x={NODE_W - 10} y="18" textAnchor="end" className="rows">{n.rows} rows</text>}

@@ -73,7 +73,7 @@ def test_insights_draw_charts(monkeypatch):
     from app import mcp_tools
 
     async def fake_call(name, sql, **kwargs):
-        return {"columns": ["year", "annualized_health_per_enrolled"], "rows": [["2024", 12960.0]]}
+        return {"columns": ["expense_group", "amount_usd"], "rows": [["Compensation", 12960.0]]}
 
     monkeypatch.setattr(demo, "call", fake_call)
     recorded = []
@@ -83,21 +83,14 @@ def test_insights_draw_charts(monkeypatch):
     finally:
         mcp_tools.calls.reset(token)
     charts = [r for r in recorded if r[0] == "render_chart"]
-    assert [c[2]["chart"]["kind"] for c in charts] == ["line"]
-    assert charts[0][2]["chart"]["labels"] == ["2024"] and "12,960.00" in out
+    assert [c[2]["chart"]["kind"] for c in charts] == ["bar"]
+    assert charts[0][2]["chart"]["labels"] == ["Compensation"] and "12,960.00" in out
 
 
-def test_scripted_expense_questions_dispatch_to_live_sql(monkeypatch):
-    from app.expense import QUERIES
+def test_scripted_abry_questions_dispatch_to_live_sql(monkeypatch):
+    from app.abry import QUERIES, QUESTIONS
 
-    questions = {
-        "growth": "Why did operating expenses grow faster than revenue in the last 12 months?",
-        "bridge": "Split the cost increase between acquired branches and same-store.",
-        "health": "How has health cost per employee changed since 2024?",
-        "coverage": "Which branches have expenses we can't explain below the trial balance, and how much?",
-        "exceptions": "Show open mapping exceptions and the suggested fix.",
-        "restatement": "What would the 2024 P&L look like under today's mapping rules?",
-    }
+    questions = QUESTIONS
     for key, question in questions.items():
         async def fake_call(name, *, sql):
             assert (name, sql) == ("query", QUERIES[key].sql.strip())
@@ -109,7 +102,7 @@ def test_scripted_expense_questions_dispatch_to_live_sql(monkeypatch):
 
 def test_model_metric_tool_uses_the_same_live_queries_as_demo(monkeypatch):
     from app import mcp_tools
-    from app.expense import QUERIES, query_expense_metric
+    from app.abry import QUERIES, query_abry_metric
 
     for metric, answer in QUERIES.items():
         async def fake_call(name, *, sql):
@@ -117,7 +110,7 @@ def test_model_metric_tool_uses_the_same_live_queries_as_demo(monkeypatch):
             return {"columns": ["figure"], "rows": [[42.50]]}
 
         monkeypatch.setattr(mcp_tools, "call", fake_call)
-        result = asyncio.run(query_expense_metric.ainvoke({"metric": metric}))
+        result = asyncio.run(query_abry_metric.ainvoke({"metric": metric}))
         assert result["rows"] == [[42.50]]
         assert result["returned_row_count"] == 1
         assert result["note"] == answer.note
@@ -125,14 +118,14 @@ def test_model_metric_tool_uses_the_same_live_queries_as_demo(monkeypatch):
         assert result["sql"] == answer.sql.strip()
 
 
-def test_quality_fallback_uses_expense_exceptions(monkeypatch):
-    from app.expense import QUERIES
+def test_quality_fallback_uses_abry_reconciliation(monkeypatch):
+    from app.abry import QUERIES
 
     async def fake_call(name, **kwargs):
         if name == "get_data_quality":
             return {"run_id": "abcde1234", "total_rows_dropped": 0, "rules": [],
-                    "expense_exceptions": [{"local_account": "6455"}]}
-        assert name == "query" and kwargs["sql"] == QUERIES["exceptions"].sql.strip()
+                    "abry_reconciliation": [{"local_account": "6455"}]}
+        assert name == "query" and kwargs["sql"] == QUERIES["workflow"].sql.strip()
         return {"columns": ["local_account"], "rows": [["6455"]]}
 
     monkeypatch.setattr(demo, "call", fake_call)

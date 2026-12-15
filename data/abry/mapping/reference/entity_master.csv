@@ -1,0 +1,251 @@
+agency_id,agency_name,legal_entity,ein_ref,netsuite_subsidiary,paycor_company,tb_submitter,state,city,acquisition_month,netsuite_integrated,conversion_month,local_chart
+AG001,Mercer Risk Advisors,Mercer Risk Advisors LLC,EIN-REF-0001,SUB-101,PCY1001,MERCER-001,TN,Knoxville,2018-10,False,,SAGE
+AG002,Fenton Insurance Center,Fenton Insurance Center LLC,EIN-REF-0002,SUB-102,PCY1002,FENTON-002,MO,Fenton,2018-10,True,2020-02,QB
+AG003,Zeller Family Insurance,Zeller Family Insurance Inc.,EIN-REF-0003,SUB-103,PCY1003,ZELLER-003,CO,Denver,2018-12,False,,SAGE
+AG004,Fairbanks Benefits Group,Fairbanks Benefits Group LLC,EIN-REF-0004,SUB-104,PCY1004,FAIRBA-004,TN,Nashville,2019-02,True,2020-12,XERO
+AG005,McAllister Benefits Group,McAllister Benefits Group LLC,EIN-REF-0005,SUB-105,PCY1005,MCALLI-005,TX,Austin,2019-06,True,2021-10,XERO
+AG006,Winslow Agency,Winslow Agency Inc.,EIN-REF-0006,SUB-106,PCY1006,WINSLO-006,MD,Annapolis,2019-07,True,2022-11,QB
+AG007,Delaney Benefits Group,Delaney Benefits Group LLC,EIN-REF-0007,SUB-107,PCY1007,DELANE-007,FL,Naples,2019-10,True,2021-07,SAGE
+AG008,Sheffield & Ingram Insurance,Sheffield & Ingram Insurance LLC,EIN-REF-0008,SUB-108,PCY1008,SHEFFI-008,NY,Saratoga Springs,2019-10,True,2023-03,SAGE
+AG009,Lancaster Insurance Associates,Lancaster Insurance Associates Inc.,EIN-REF-0009,SUB-109,PCY1009,LANCAS-009,PA,Lancaster,2019-12,True,2021-08,QB
+AG010,Hartwell Benefits Group,Hartwell Benefits Group Inc.,EIN-REF-0010,SUB-110,PCY1010,HARTWE-010,MD,Frederick,2020-01,True,2021-12,QB
+AG011,Jansen-Ainsworth Insurance Services,Jansen-Ainsworth Insurance Services LLC,EIN-REF-0011,SUB-111,PCY1011,JANSEN-011,SC,Charleston,2020-01,True,2023-06,SAGE
+AG012,Lindgren & Siebold Insurance,Lindgren & Siebold Insurance LLC,EIN-REF-0012,SUB-112,PCY1012,LINDGR-012,NC,Asheville,2020-02,True,2023-01,QB
+AG013,Dunmore Benefits Group,Dunmore Benefits Group Inc.,EIN-REF-0013,SUB-113,PCY1013,DUNMOR-013,IA,Des Moines,2020-02,True,2022-11,QB
+AG014,Gallagher Insurance Agency,Gallagher Insurance Agency LLC,EIN-REF-0014,SUB-114,PCY1014,GALLAG-014,SC,Charleston,2020-02,True,2021-12,XERO
+AG015,Fenwick Benefits Group,Fenwick Benefits Group LLC,EIN-REF-0015,SUB-115,PCY1015,FENWIC-015,VA,Roanoke,2020-03,True,2021-01,QB
+AG016,Thorne Risk Advisors,Thorne Risk Advisors Inc.,EIN-REF-0016,SUB-116,PCY1016,THORNE-016,WI,Green Bay,2020-04,True,2021-07,QB
+AG017,Sutton-Wakefield Insurance Services,Sutton-Wakefield Insurance Services Inc.,EIN-REF-0017,SUB-117,PCY1017,SUTTON-017,IL,Naperville,2020-05,True,2022-01,QB
+AG018,Underwood Benefits Group,Underwood Benefits Group LLC,EIN-REF-0018,SUB-118,PCY1018,UNDERW-018,IA,Des Moines,2020-05,True,2022-10,QB
+AG019,Ellison-Hadley Insurance Services,Ellison-Hadley Insurance Services Inc.,EIN-REF-0019,SUB-119,PCY1019,ELLISO-019,TN,Nashville,2020-07,True,2023-10,XERO
+AG020,Everly Insurance Group,Everly Insurance Group LLC,EIN-REF-0020,SUB-120,PCY1020,EVERLY-020,MD,Frederick,2020-08,True,2021-08,XERO
+AG021,Dunmore Agency,Dunmore Agency Inc.,EIN-REF-0021,SUB-121,PCY1021,DUNMOR-021,NJ,Toms River,2020-09,True,2021-08,XERO
+AG022,Langley Insurance Group,Langley Insurance Group LLC,EIN-REF-0022,SUB-122,PCY1022,LANGLE-022,MD,Annapolis,2021-01,False,,XERO
+AG023,Calloway Insurance Group,Calloway Insurance Group LLC,EIN-REF-0023,SUB-123,PCY1023,CALLOW-023,NJ,Toms River,2021-01,True,2023-09,SAGE
+AG024,Siebold Insurance Agency,Siebold Insurance Agency LLC,EIN-REF-0024,SUB-124,PCY1024,SIEBOL-024,TN,Chattanooga,2021-01,True,2022-07,QB
+AG025,Harrisburg Insurance Associates,Harrisburg Insurance Associates LLC,EIN-REF-0025,SUB-125,PCY1025,HARRIS-025,PA,Harrisburg,2021-02,True,2024-03,QB
+AG026,Prescott Benefits Group,Prescott Benefits Group LLC,EIN-REF-0026,SUB-126,PCY1026,PRESCO-026,MI,Grand Rapids,2021-02,True,2023-07,SAGE
+AG027,Annapolis Insurance Center,Annapolis Insurance Center LLC,EIN-REF-0027,SUB-127,PCY1027,ANNAPO-027,MD,Annapolis,2021-02,False,,XERO
+AG028,Kimball Benefits Group,Kimball Benefits Group Inc.,EIN-REF-0028,SUB-128,PCY1028,KIMBAL-028,SC,Columbia,2021-02,True,2024-07,SAGE
+AG029,Kimball & Dunmore Insurance,Kimball & Dunmore Insurance Inc.,EIN-REF-0029,SUB-129,PCY1029,KIMBAL-029,MI,Kalamazoo,2021-03,True,2023-04,QB
+AG030,Radcliffe Insurance Agency,Radcliffe Insurance Agency LLC,EIN-REF-0030,SUB-130,PCY1030,RADCLI-030,WA,Spokane,2021-04,True,2023-05,SAGE
+AG031,Thorne Benefits Group,Thorne Benefits Group LLC,EIN-REF-0031,SUB-131,PCY1031,THORNE-031,CT,Hartford,2021-04,True,2024-04,SAGE
+AG032,Marchetti Risk Advisors,Marchetti Risk Advisors LLC,EIN-REF-0032,SUB-132,PCY1032,MARCHE-032,MD,Frederick,2021-04,True,2022-05,XERO
+AG033,Sheffield Risk Advisors,Sheffield Risk Advisors LLC,EIN-REF-0033,SUB-133,PCY1033,SHEFFI-033,MO,Kansas City,2021-05,True,2022-10,QB
+AG034,Kessler Insurance Group,Kessler Insurance Group Inc.,EIN-REF-0034,SUB-134,PCY1034,KESSLE-034,OR,Eugene,2021-06,True,2024-10,QB
+AG035,Carroll Insurance Agency,Carroll Insurance Agency LLC,EIN-REF-0035,SUB-135,PCY1035,CARROL-035,FL,Naples,2021-06,True,2022-08,QB
+AG036,Langley-Vaughn Insurance Services,Langley-Vaughn Insurance Services LLC,EIN-REF-0036,SUB-136,PCY1036,LANGLE-036,NC,Asheville,2021-06,True,2024-09,SAGE
+AG037,Delaney & Dunmore Insurance,Delaney & Dunmore Insurance Inc.,EIN-REF-0037,SUB-137,PCY1037,DELANE-037,OR,Oregon City,2021-07,True,2024-04,SAGE
+AG038,Dunmore Insurance Agency,Dunmore Insurance Agency LLC,EIN-REF-0038,SUB-138,PCY1038,DUNMOR-038,CT,Hartford,2021-07,True,2025-01,QB
+AG039,Winslow Benefits Group,Winslow Benefits Group Inc.,EIN-REF-0039,SUB-139,PCY1039,WINSLO-039,VA,Richmond,2021-08,True,2023-03,XERO
+AG040,Toledo Insurance Associates,Toledo Insurance Associates LLC,EIN-REF-0040,SUB-140,PCY1040,TOLEDO-040,OH,Toledo,2021-08,True,2024-02,SAGE
+AG041,Hartwell Family Insurance,Hartwell Family Insurance LLC,EIN-REF-0041,SUB-141,PCY1041,HARTWE-041,IN,Carmel,2021-09,True,2022-08,QB
+AG042,Pruitt Risk Advisors,Pruitt Risk Advisors LLC,EIN-REF-0042,SUB-142,PCY1042,PRUITT-042,MI,Troy,2021-10,True,2024-06,SAGE
+AG043,Garrison Risk Advisors,Garrison Risk Advisors LLC,EIN-REF-0043,SUB-143,PCY1043,GARRIS-043,IA,Des Moines,2021-10,True,2022-09,XERO
+AG044,Galloway Insurance Agency,Galloway Insurance Agency LLC,EIN-REF-0044,SUB-144,PCY1044,GALLOW-044,CO,Denver,2021-10,True,2023-08,QB
+AG045,Mercer Agency,Mercer Agency Inc.,EIN-REF-0045,SUB-145,PCY1045,MERCER-045,WI,Madison,2021-10,True,2023-07,SAGE
+AG046,Norcross & Hadley Insurance,Norcross & Hadley Insurance Inc.,EIN-REF-0046,SUB-146,PCY1046,NORCRO-046,AZ,Scottsdale,2021-10,True,2023-02,XERO
+AG047,Blackwood-Langley Insurance Services,Blackwood-Langley Insurance Services LLC,EIN-REF-0047,SUB-147,PCY1047,BLACKW-047,MD,Annapolis,2021-10,True,2024-02,SAGE
+AG048,Vaughn Agency,Vaughn Agency LLC,EIN-REF-0048,SUB-148,PCY1048,VAUGHN-048,MO,Springfield,2021-11,True,2023-06,XERO
+AG049,Kalamazoo Insurance Associates,Kalamazoo Insurance Associates LLC,EIN-REF-0049,SUB-149,PCY1049,KALAMA-049,MI,Kalamazoo,2021-11,True,2022-12,QB
+AG050,Grand Rapids Insurance Center,Grand Rapids Insurance Center Inc.,EIN-REF-0050,SUB-150,PCY1050,GRAND-050,MI,Grand Rapids,2021-11,True,2024-09,SAGE
+AG051,Osborne Family Insurance,Osborne Family Insurance LLC,EIN-REF-0051,SUB-151,PCY1051,OSBORN-051,FL,Sarasota,2021-12,True,2023-04,QB
+AG052,Siebold Risk Advisors,Siebold Risk Advisors Inc.,EIN-REF-0052,SUB-152,PCY1052,SIEBOL-052,OH,Columbus,2021-12,True,2023-09,QB
+AG053,Carroll Risk Advisors,Carroll Risk Advisors LLC,EIN-REF-0053,SUB-153,PCY1053,CARROL-053,SC,Columbia,2021-12,True,2023-08,QB
+AG054,Galloway Benefits Group,Galloway Benefits Group LLC,EIN-REF-0054,SUB-154,PCY1054,GALLOW-054,NY,Saratoga Springs,2021-12,True,2024-09,SAGE
+AG055,Holloway Benefits Group,Holloway Benefits Group Inc.,EIN-REF-0055,SUB-155,PCY1055,HOLLOW-055,MD,Frederick,2021-12,True,2024-10,QB
+AG056,Dalton & Sheffield Insurance,Dalton & Sheffield Insurance LLC,EIN-REF-0056,SUB-156,PCY1056,DALTON-056,NC,Wilmington,2021-12,True,2024-03,SAGE
+AG057,Savannah Insurance Center,Savannah Insurance Center LLC,EIN-REF-0057,SUB-157,PCY1057,SAVANN-057,GA,Savannah,2021-12,True,2022-12,SAGE
+AG058,Gallagher Agency,Gallagher Agency LLC,EIN-REF-0058,SUB-158,PCY1058,GALLAG-058,MD,Frederick,2021-12,True,2024-01,SAGE
+AG059,Baker & Pruitt Insurance,Baker & Pruitt Insurance LLC,EIN-REF-0059,SUB-159,PCY1059,BAKER-059,PA,Harrisburg,2021-12,True,2024-09,QB
+AG060,Calloway & Anderson Insurance,Calloway & Anderson Insurance LLC,EIN-REF-0060,SUB-160,PCY1060,CALLOW-060,NC,Asheville,2021-12,True,2025-06,SAGE
+AG061,Athens Insurance Center,Athens Insurance Center LLC,EIN-REF-0061,SUB-161,PCY1061,ATHENS-061,GA,Athens,2021-12,True,2025-06,SAGE
+AG062,Fletcher Agency,Fletcher Agency Inc.,EIN-REF-0062,SUB-162,PCY1062,FLETCH-062,FL,Orlando,2021-12,True,2023-03,QB
+AG063,Sutton & Pruitt Insurance,Sutton & Pruitt Insurance LLC,EIN-REF-0063,SUB-163,PCY1063,SUTTON-063,NJ,Toms River,2021-12,True,2023-06,QB
+AG064,Ramsey Risk Advisors,Ramsey Risk Advisors LLC,EIN-REF-0064,SUB-164,PCY1064,RAMSEY-064,GA,Winder,2021-12,True,2024-02,QB
+AG065,Naples Insurance Center,Naples Insurance Center Inc.,EIN-REF-0065,SUB-165,PCY1065,NAPLES-065,FL,Naples,2021-12,True,2023-06,SAGE
+AG066,Underwood Family Insurance,Underwood Family Insurance LLC,EIN-REF-0066,SUB-166,PCY1066,UNDERW-066,MD,Frederick,2021-12,True,2023-03,SAGE
+AG067,Ainsworth Family Insurance,Ainsworth Family Insurance LLC,EIN-REF-0067,SUB-167,PCY1067,AINSWO-067,TN,Nashville,2021-12,False,,QB
+AG068,Frederick Insurance Associates,Frederick Insurance Associates LLC,EIN-REF-0068,SUB-168,PCY1068,FREDER-068,MD,Frederick,2021-12,True,2023-05,QB
+AG069,Rutledge Risk Advisors,Rutledge Risk Advisors Inc.,EIN-REF-0069,SUB-169,PCY1069,RUTLED-069,VA,Roanoke,2021-12,True,2025-05,QB
+AG070,Cortland Insurance Group,Cortland Insurance Group LLC,EIN-REF-0070,SUB-170,PCY1070,CORTLA-070,MD,Annapolis,2021-12,True,2024-10,QB
+AG071,Carroll-Brennan Insurance Services,Carroll-Brennan Insurance Services Inc.,EIN-REF-0071,SUB-171,PCY1071,CARROL-071,FL,Tampa,2021-12,True,2024-02,QB
+AG072,Dunmore Risk Advisors,Dunmore Risk Advisors LLC,EIN-REF-0072,SUB-172,PCY1072,DUNMOR-072,NY,Albany,2021-12,True,2024-04,XERO
+AG073,Ingram Agency,Ingram Agency LLC,EIN-REF-0073,SUB-173,PCY1073,INGRAM-073,TN,Chattanooga,2021-12,True,2023-09,SAGE
+AG074,Zeller Insurance Group,Zeller Insurance Group LLC,EIN-REF-0074,SUB-174,PCY1074,ZELLER-074,NC,Wilmington,2021-12,True,2024-04,QB
+AG075,Radcliffe Agency,Radcliffe Agency LLC,EIN-REF-0075,SUB-175,PCY1075,RADCLI-075,VA,Richmond,2021-12,True,2023-03,QB
+AG076,Sutton-Kimball Insurance Services,Sutton-Kimball Insurance Services Inc.,EIN-REF-0076,SUB-176,PCY1076,SUTTON-076,VA,Richmond,2021-12,True,2022-12,XERO
+AG077,Charleston Insurance Associates,Charleston Insurance Associates LLC,EIN-REF-0077,SUB-177,PCY1077,CHARLE-077,SC,Charleston,2021-12,True,2024-06,QB
+AG078,Frederick Insurance Center,Frederick Insurance Center Inc.,EIN-REF-0078,SUB-178,PCY1078,FREDER-078,MD,Frederick,2021-12,True,2024-04,XERO
+AG079,Ellison Benefits Group,Ellison Benefits Group LLC,EIN-REF-0079,SUB-179,PCY1079,ELLISO-079,GA,Athens,2021-12,True,2023-11,SAGE
+AG080,Eastman Agency,Eastman Agency LLC,EIN-REF-0080,SUB-180,PCY1080,EASTMA-080,PA,Erie,2022-01,True,2024-02,QB
+AG081,Ellison Risk Advisors,Ellison Risk Advisors LLC,EIN-REF-0081,SUB-181,PCY1081,ELLISO-081,MO,Fenton,2022-01,True,2023-03,QB
+AG082,Newcomb-Olsen Insurance Services,Newcomb-Olsen Insurance Services Inc.,EIN-REF-0082,SUB-182,PCY1082,NEWCOM-082,MI,Kalamazoo,2022-02,False,,QB
+AG083,Erie Insurance Associates,Erie Insurance Associates Inc.,EIN-REF-0083,SUB-183,PCY1083,ERIE-083,PA,Erie,2022-02,True,2025-04,XERO
+AG084,Kendrick Family Insurance,Kendrick Family Insurance LLC,EIN-REF-0084,SUB-184,PCY1084,KENDRI-084,IA,Cedar Rapids,2022-03,True,2023-02,QB
+AG085,Eastman Family Insurance,Eastman Family Insurance LLC,EIN-REF-0085,SUB-185,PCY1085,EASTMA-085,SC,Charleston,2022-03,True,2024-05,QB
+AG086,Hadley Benefits Group,Hadley Benefits Group LLC,EIN-REF-0086,SUB-186,PCY1086,HADLEY-086,TN,Chattanooga,2022-04,True,2024-03,SAGE
+AG087,Whitaker Insurance Agency,Whitaker Insurance Agency Inc.,EIN-REF-0087,SUB-187,PCY1087,WHITAK-087,WI,Green Bay,2022-04,True,2025-04,XERO
+AG088,Kessler & Pemberton Insurance,Kessler & Pemberton Insurance LLC,EIN-REF-0088,SUB-188,PCY1088,KESSLE-088,MD,Frederick,2022-04,True,2024-09,QB
+AG089,Lancaster Insurance Center,Lancaster Insurance Center LLC,EIN-REF-0089,SUB-189,PCY1089,LANCAS-089,PA,Lancaster,2022-05,True,2023-09,QB
+AG090,Irwin Family Insurance,Irwin Family Insurance LLC,EIN-REF-0090,SUB-190,PCY1090,IRWIN-090,NC,Wilmington,2022-05,True,2024-08,QB
+AG091,Blackwood Benefits Group,Blackwood Benefits Group LLC,EIN-REF-0091,SUB-191,PCY1091,BLACKW-091,VA,Richmond,2022-05,True,2024-11,QB
+AG092,Underwood Agency,Underwood Agency Inc.,EIN-REF-0092,SUB-192,PCY1092,UNDERW-092,NY,Saratoga Springs,2022-05,True,2025-09,XERO
+AG093,Ellison Agency,Ellison Agency Inc.,EIN-REF-0093,SUB-193,PCY1093,ELLISO-093,MO,Fenton,2022-05,True,2024-08,QB
+AG094,Norcross-Lockhart Insurance Services,Norcross-Lockhart Insurance Services LLC,EIN-REF-0094,SUB-194,PCY1094,NORCRO-094,IL,Peoria,2022-06,False,,SAGE
+AG095,Norcross-Pemberton Insurance Services,Norcross-Pemberton Insurance Services Inc.,EIN-REF-0095,SUB-195,PCY1095,NORCRO-095,VA,Richmond,2022-06,True,2025-10,SAGE
+AG096,Fletcher Insurance Group,Fletcher Insurance Group Inc.,EIN-REF-0096,SUB-196,PCY1096,FLETCH-096,NJ,Toms River,2022-07,True,2024-04,SAGE
+AG097,Kendrick Benefits Group,Kendrick Benefits Group Inc.,EIN-REF-0097,SUB-197,PCY1097,KENDRI-097,CO,Colorado Springs,2022-07,True,2025-12,XERO
+AG098,Abbott Benefits Group,Abbott Benefits Group Inc.,EIN-REF-0098,SUB-198,PCY1098,ABBOTT-098,MD,Annapolis,2022-07,True,2026-01,SAGE
+AG099,Stanton Insurance Group,Stanton Insurance Group LLC,EIN-REF-0099,SUB-199,PCY1099,STANTO-099,MD,Frederick,2022-07,True,2025-08,SAGE
+AG100,Delaney Family Insurance,Delaney Family Insurance Inc.,EIN-REF-0100,SUB-200,PCY1100,DELANE-100,TX,San Antonio,2022-07,True,2025-09,SAGE
+AG101,Abbott-Galloway Insurance Services,Abbott-Galloway Insurance Services LLC,EIN-REF-0101,SUB-201,PCY1101,ABBOTT-101,IA,Cedar Rapids,2022-07,True,2024-09,QB
+AG102,Hartwell Insurance Agency,Hartwell Insurance Agency LLC,EIN-REF-0102,SUB-202,PCY1102,HARTWE-102,AZ,Tucson,2022-08,True,2026-01,SAGE
+AG103,Jacksonville Insurance Center,Jacksonville Insurance Center Inc.,EIN-REF-0103,SUB-203,PCY1103,JACKSO-103,FL,Jacksonville,2022-08,True,2024-11,QB
+AG104,Hartford Insurance Associates,Hartford Insurance Associates Inc.,EIN-REF-0104,SUB-204,PCY1104,HARTFO-104,CT,Hartford,2022-08,True,2025-02,QB
+AG105,Yardley Insurance Agency,Yardley Insurance Agency Inc.,EIN-REF-0105,SUB-205,PCY1105,YARDLE-105,MI,Lansing,2022-09,True,2024-08,XERO
+AG106,Pruitt Agency,Pruitt Agency LLC,EIN-REF-0106,SUB-206,PCY1106,PRUITT-106,PA,Lancaster,2022-09,True,2025-02,QB
+AG107,Kansas City Insurance Associates,Kansas City Insurance Associates LLC,EIN-REF-0107,SUB-207,PCY1107,KANSAS-107,MO,Kansas City,2022-09,False,,SAGE
+AG108,McAllister Risk Advisors,McAllister Risk Advisors LLC,EIN-REF-0108,SUB-208,PCY1108,MCALLI-108,AZ,Scottsdale,2022-09,False,,XERO
+AG109,Kimball Insurance Agency,Kimball Insurance Agency Inc.,EIN-REF-0109,SUB-209,PCY1109,KIMBAL-109,MI,Grand Rapids,2022-09,True,2024-08,SAGE
+AG110,Marchetti Insurance Agency,Marchetti Insurance Agency LLC,EIN-REF-0110,SUB-210,PCY1110,MARCHE-110,VA,Roanoke,2022-10,True,2025-03,QB
+AG111,Pemberton Risk Advisors,Pemberton Risk Advisors LLC,EIN-REF-0111,SUB-211,PCY1111,PEMBER-111,NJ,Morristown,2022-10,True,2023-09,QB
+AG112,Underwood Risk Advisors,Underwood Risk Advisors LLC,EIN-REF-0112,SUB-212,PCY1112,UNDERW-112,VA,Roanoke,2022-10,True,2023-10,SAGE
+AG113,Yardley & Driscoll Insurance,Yardley & Driscoll Insurance LLC,EIN-REF-0113,SUB-213,PCY1113,YARDLE-113,SC,Greenville,2022-11,True,2025-12,SAGE
+AG114,Emerson Insurance Group,Emerson Insurance Group Inc.,EIN-REF-0114,SUB-214,PCY1114,EMERSO-114,NJ,Morristown,2022-11,True,2026-02,SAGE
+AG115,Lockhart Insurance Group,Lockhart Insurance Group Inc.,EIN-REF-0115,SUB-215,PCY1115,LOCKHA-115,IA,Cedar Rapids,2022-11,True,2024-05,QB
+AG116,Prescott Insurance Agency,Prescott Insurance Agency LLC,EIN-REF-0116,SUB-216,PCY1116,PRESCO-116,VA,Richmond,2022-11,True,2023-09,SAGE
+AG117,Denver Insurance Center,Denver Insurance Center LLC,EIN-REF-0117,SUB-217,PCY1117,DENVER-117,CO,Denver,2022-11,True,2023-09,QB
+AG118,Truitt Benefits Group,Truitt Benefits Group LLC,EIN-REF-0118,SUB-218,PCY1118,TRUITT-118,IA,Des Moines,2022-11,True,2025-11,QB
+AG119,Mercer & Olsen Insurance,Mercer & Olsen Insurance Inc.,EIN-REF-0119,SUB-219,PCY1119,MERCER-119,MI,Lansing,2022-12,True,2025-01,QB
+AG120,Blackwood Insurance Agency,Blackwood Insurance Agency LLC,EIN-REF-0120,SUB-220,PCY1120,BLACKW-120,WI,Madison,2022-12,False,,SAGE
+AG121,Tolliver Benefits Group,Tolliver Benefits Group LLC,EIN-REF-0121,SUB-221,PCY1121,TOLLIV-121,TN,Nashville,2022-12,True,2024-07,QB
+AG122,Driscoll Family Insurance,Driscoll Family Insurance LLC,EIN-REF-0122,SUB-222,PCY1122,DRISCO-122,NC,Wilmington,2022-12,True,2025-10,QB
+AG123,Carroll & Pruitt Insurance,Carroll & Pruitt Insurance LLC,EIN-REF-0123,SUB-223,PCY1123,CARROL-123,MD,Frederick,2022-12,True,2025-03,XERO
+AG124,Baker Benefits Group,Baker Benefits Group Inc.,EIN-REF-0124,SUB-224,PCY1124,BAKER-124,PA,Erie,2023-01,True,2025-01,SAGE
+AG125,Stanton Agency,Stanton Agency LLC,EIN-REF-0125,SUB-225,PCY1125,STANTO-125,PA,Lancaster,2023-01,True,2024-02,QB
+AG126,Garrison Benefits Group,Garrison Benefits Group Inc.,EIN-REF-0126,SUB-226,PCY1126,GARRIS-126,AZ,Scottsdale,2023-01,True,2024-11,SAGE
+AG127,Brennan Family Insurance,Brennan Family Insurance LLC,EIN-REF-0127,SUB-227,PCY1127,BRENNA-127,CO,Colorado Springs,2023-02,True,2026-02,QB
+AG128,Stanton & Vance Insurance,Stanton & Vance Insurance LLC,EIN-REF-0128,SUB-228,PCY1128,STANTO-128,FL,Tampa,2023-02,True,2025-10,SAGE
+AG129,Dunmore & McAllister Insurance,Dunmore & McAllister Insurance LLC,EIN-REF-0129,SUB-229,PCY1129,DUNMOR-129,MD,Frederick,2023-02,True,2025-04,QB
+AG130,Crandall Family Insurance,Crandall Family Insurance LLC,EIN-REF-0130,SUB-230,PCY1130,CRANDA-130,NJ,Toms River,2023-02,True,2024-05,XERO
+AG131,Hadley Insurance Group,Hadley Insurance Group Inc.,EIN-REF-0131,SUB-231,PCY1131,HADLEY-131,NY,Buffalo,2023-03,True,2025-10,QB
+AG132,Vaughn Insurance Agency,Vaughn Insurance Agency LLC,EIN-REF-0132,SUB-232,PCY1132,VAUGHN-132,IL,Peoria,2023-03,False,,SAGE
+AG133,Abbott Risk Advisors,Abbott Risk Advisors LLC,EIN-REF-0133,SUB-233,PCY1133,ABBOTT-133,NJ,Toms River,2023-03,True,2024-01,QB
+AG134,Vance Benefits Group,Vance Benefits Group LLC,EIN-REF-0134,SUB-234,PCY1134,VANCE-134,MO,Fenton,2023-03,True,2026-06,QB
+AG135,Grand Rapids Insurance Associates,Grand Rapids Insurance Associates Inc.,EIN-REF-0135,SUB-235,PCY1135,GRAND-135,MI,Grand Rapids,2023-04,True,2025-10,QB
+AG136,Abbott & Langley Insurance,Abbott & Langley Insurance Inc.,EIN-REF-0136,SUB-236,PCY1136,ABBOTT-136,WI,Madison,2023-04,True,2026-02,SAGE
+AG137,Vance Agency,Vance Agency Inc.,EIN-REF-0137,SUB-237,PCY1137,VANCE-137,OH,Toledo,2023-05,True,2025-09,XERO
+AG138,Anderson Family Insurance,Anderson Family Insurance LLC,EIN-REF-0138,SUB-238,PCY1138,ANDERS-138,VA,Richmond,2023-05,True,2025-02,XERO
+AG139,Lindgren Benefits Group,Lindgren Benefits Group Inc.,EIN-REF-0139,SUB-239,PCY1139,LINDGR-139,TX,Austin,2023-05,False,,XERO
+AG140,Fletcher Benefits Group,Fletcher Benefits Group Inc.,EIN-REF-0140,SUB-240,PCY1140,FLETCH-140,VA,Roanoke,2023-05,True,2026-06,QB
+AG141,Eastman-Thorne Insurance Services,Eastman-Thorne Insurance Services LLC,EIN-REF-0141,SUB-241,PCY1141,EASTMA-141,AZ,Tucson,2023-05,True,2024-03,XERO
+AG142,Carmel Insurance Center,Carmel Insurance Center LLC,EIN-REF-0142,SUB-242,PCY1142,CARMEL-142,IN,Carmel,2023-05,True,2025-05,QB
+AG143,Cortland & Pruitt Insurance,Cortland & Pruitt Insurance LLC,EIN-REF-0143,SUB-243,PCY1143,CORTLA-143,FL,Orlando,2023-05,False,,QB
+AG144,Emerson Risk Advisors,Emerson Risk Advisors Inc.,EIN-REF-0144,SUB-244,PCY1144,EMERSO-144,GA,Winder,2023-06,True,2026-04,XERO
+AG145,Whitaker Benefits Group,Whitaker Benefits Group Inc.,EIN-REF-0145,SUB-245,PCY1145,WHITAK-145,WA,Spokane,2023-06,True,2026-06,QB
+AG146,Eastman & Fletcher Insurance,Eastman & Fletcher Insurance Inc.,EIN-REF-0146,SUB-246,PCY1146,EASTMA-146,IN,Fort Wayne,2023-06,True,2024-12,SAGE
+AG147,Hartwell & Yardley Insurance,Hartwell & Yardley Insurance Inc.,EIN-REF-0147,SUB-247,PCY1147,HARTWE-147,SC,Charleston,2023-07,True,2024-05,QB
+AG148,Fairbanks Insurance Group,Fairbanks Insurance Group LLC,EIN-REF-0148,SUB-248,PCY1148,FAIRBA-148,CO,Colorado Springs,2023-07,False,,QB
+AG149,Spokane Insurance Center,Spokane Insurance Center Inc.,EIN-REF-0149,SUB-249,PCY1149,SPOKAN-149,WA,Spokane,2023-08,False,,QB
+AG150,Jansen Risk Advisors,Jansen Risk Advisors LLC,EIN-REF-0150,SUB-250,PCY1150,JANSEN-150,AZ,Tucson,2023-08,False,,XERO
+AG151,Anderson Benefits Group,Anderson Benefits Group LLC,EIN-REF-0151,SUB-251,PCY1151,ANDERS-151,AZ,Tucson,2023-09,False,,QB
+AG152,Oregon City Insurance Center,Oregon City Insurance Center LLC,EIN-REF-0152,SUB-252,PCY1152,OREGON-152,OR,Oregon City,2023-09,True,2026-06,XERO
+AG153,Everly Benefits Group,Everly Benefits Group LLC,EIN-REF-0153,SUB-253,PCY1153,EVERLY-153,NC,Raleigh,2023-09,False,,XERO
+AG154,Jansen Insurance Group,Jansen Insurance Group LLC,EIN-REF-0154,SUB-254,PCY1154,JANSEN-154,PA,Harrisburg,2023-10,True,2024-08,QB
+AG155,Fenwick Risk Advisors,Fenwick Risk Advisors Inc.,EIN-REF-0155,SUB-255,PCY1155,FENWIC-155,FL,Orlando,2023-10,True,2026-06,SAGE
+AG156,Lockhart Agency,Lockhart Agency Inc.,EIN-REF-0156,SUB-256,PCY1156,LOCKHA-156,SC,Greenville,2023-11,True,2026-05,XERO
+AG157,Crandall-Bellamy Insurance Services,Crandall-Bellamy Insurance Services LLC,EIN-REF-0157,SUB-257,PCY1157,CRANDA-157,OH,Toledo,2023-12,True,2024-10,QB
+AG158,Delaney-Jansen Insurance Services,Delaney-Jansen Insurance Services Inc.,EIN-REF-0158,SUB-258,PCY1158,DELANE-158,WI,Green Bay,2023-12,True,2025-05,XERO
+AG159,Bellamy Family Insurance,Bellamy Family Insurance LLC,EIN-REF-0159,SUB-259,PCY1159,BELLAM-159,OH,Dayton,2024-01,True,2025-05,SAGE
+AG160,Fenwick Insurance Agency,Fenwick Insurance Agency Inc.,EIN-REF-0160,SUB-260,PCY1160,FENWIC-160,IL,Peoria,2024-01,True,2025-01,XERO
+AG161,Roanoke Insurance Associates,Roanoke Insurance Associates LLC,EIN-REF-0161,SUB-261,PCY1161,ROANOK-161,VA,Roanoke,2024-01,True,2026-06,QB
+AG162,Marchetti & Emerson Insurance,Marchetti & Emerson Insurance Inc.,EIN-REF-0162,SUB-262,PCY1162,MARCHE-162,GA,Athens,2024-01,True,2025-03,XERO
+AG163,Everly-Newcomb Insurance Services,Everly-Newcomb Insurance Services LLC,EIN-REF-0163,SUB-263,PCY1163,EVERLY-163,AZ,Tucson,2024-02,True,2025-11,XERO
+AG164,Fairbanks Risk Advisors,Fairbanks Risk Advisors LLC,EIN-REF-0164,SUB-264,PCY1164,FAIRBA-164,IL,Peoria,2024-02,True,2025-12,SAGE
+AG165,Yardley Insurance Group,Yardley Insurance Group Inc.,EIN-REF-0165,SUB-265,PCY1165,YARDLE-165,NY,Albany,2024-02,True,2025-01,QB
+AG166,Saratoga Springs Insurance Center,Saratoga Springs Insurance Center LLC,EIN-REF-0166,SUB-266,PCY1166,SARATO-166,NY,Saratoga Springs,2024-03,True,2025-12,XERO
+AG167,Pemberton-Ingram Insurance Services,Pemberton-Ingram Insurance Services LLC,EIN-REF-0167,SUB-267,PCY1167,PEMBER-167,TX,San Antonio,2024-03,True,2026-06,SAGE
+AG168,Fenwick-Cortland Insurance Services,Fenwick-Cortland Insurance Services Inc.,EIN-REF-0168,SUB-268,PCY1168,FENWIC-168,IN,Carmel,2024-04,True,2026-06,QB
+AG169,Saratoga Springs Insurance Associates,Saratoga Springs Insurance Associates LLC,EIN-REF-0169,SUB-269,PCY1169,SARATO-169,NY,Saratoga Springs,2024-05,True,2026-06,SAGE
+AG170,Kendrick Insurance Agency,Kendrick Insurance Agency LLC,EIN-REF-0170,SUB-270,PCY1170,KENDRI-170,OH,Columbus,2024-05,True,2026-06,QB
+AG171,Rutledge Benefits Group,Rutledge Benefits Group LLC,EIN-REF-0171,SUB-271,PCY1171,RUTLED-171,NC,Raleigh,2024-05,True,2025-09,QB
+AG172,Whitaker-Vance Insurance Services,Whitaker-Vance Insurance Services LLC,EIN-REF-0172,SUB-272,PCY1172,WHITAK-172,NC,Wilmington,2024-05,True,2026-03,SAGE
+AG173,Nolan Insurance Group,Nolan Insurance Group LLC,EIN-REF-0173,SUB-273,PCY1173,NOLAN-173,CT,Hartford,2024-05,True,2026-06,SAGE
+AG174,Sheffield Insurance Agency,Sheffield Insurance Agency Inc.,EIN-REF-0174,SUB-274,PCY1174,SHEFFI-174,MO,Springfield,2024-06,False,,SAGE
+AG175,Cortland Insurance Agency,Cortland Insurance Agency Inc.,EIN-REF-0175,SUB-275,PCY1175,CORTLA-175,IL,Naperville,2024-06,False,,QB
+AG176,Osborne & Fletcher Insurance,Osborne & Fletcher Insurance Inc.,EIN-REF-0176,SUB-276,PCY1176,OSBORN-176,WA,Spokane,2024-06,False,,QB
+AG177,Ainsworth Benefits Group,Ainsworth Benefits Group Inc.,EIN-REF-0177,SUB-277,PCY1177,AINSWO-177,WA,Spokane,2024-06,False,,QB
+AG178,Scottsdale Insurance Associates,Scottsdale Insurance Associates Inc.,EIN-REF-0178,SUB-278,PCY1178,SCOTTS-178,AZ,Scottsdale,2024-06,False,,XERO
+AG179,Osborne & Marchetti Insurance,Osborne & Marchetti Insurance LLC,EIN-REF-0179,SUB-279,PCY1179,OSBORN-179,MO,Kansas City,2024-06,False,,SAGE
+AG180,Driscoll Benefits Group,Driscoll Benefits Group Inc.,EIN-REF-0180,SUB-280,PCY1180,DRISCO-180,FL,Naples,2024-06,False,,SAGE
+AG181,Langley Family Insurance,Langley Family Insurance LLC,EIN-REF-0181,SUB-281,PCY1181,LANGLE-181,MI,Troy,2024-07,False,,QB
+AG182,Pruitt-Lindgren Insurance Services,Pruitt-Lindgren Insurance Services Inc.,EIN-REF-0182,SUB-282,PCY1182,PRUITT-182,PA,Erie,2024-07,False,,QB
+AG183,Fort Worth Insurance Associates,Fort Worth Insurance Associates LLC,EIN-REF-0183,SUB-283,PCY1183,FORT-183,TX,Fort Worth,2024-07,False,,XERO
+AG184,Richmond Insurance Associates,Richmond Insurance Associates LLC,EIN-REF-0184,SUB-284,PCY1184,RICHMO-184,VA,Richmond,2024-08,False,,XERO
+AG185,Fenwick Agency,Fenwick Agency Inc.,EIN-REF-0185,SUB-285,PCY1185,FENWIC-185,WI,Madison,2024-08,False,,QB
+AG186,Ashford-Prescott Insurance Services,Ashford-Prescott Insurance Services Inc.,EIN-REF-0186,SUB-286,PCY1186,ASHFOR-186,GA,Athens,2024-09,False,,SAGE
+AG187,Langley Benefits Group,Langley Benefits Group Inc.,EIN-REF-0187,SUB-287,PCY1187,LANGLE-187,SC,Charleston,2024-09,False,,SAGE
+AG188,Kessler Insurance Agency,Kessler Insurance Agency LLC,EIN-REF-0188,SUB-288,PCY1188,KESSLE-188,WI,Madison,2024-10,False,,SAGE
+AG189,Sutton Agency,Sutton Agency Inc.,EIN-REF-0189,SUB-289,PCY1189,SUTTON-189,WA,Spokane,2024-10,False,,QB
+AG190,Annapolis Insurance Associates,Annapolis Insurance Associates LLC,EIN-REF-0190,SUB-290,PCY1190,ANNAPO-190,MD,Annapolis,2024-10,False,,XERO
+AG191,Holloway-Blackwood Insurance Services,Holloway-Blackwood Insurance Services LLC,EIN-REF-0191,SUB-291,PCY1191,HOLLOW-191,SC,Columbia,2024-11,False,,QB
+AG192,Irwin Insurance Group,Irwin Insurance Group LLC,EIN-REF-0192,SUB-292,PCY1192,IRWIN-192,MI,Grand Rapids,2024-11,False,,XERO
+AG193,Pemberton & Hartwell Insurance,Pemberton & Hartwell Insurance LLC,EIN-REF-0193,SUB-293,PCY1193,PEMBER-193,IN,Carmel,2024-11,False,,QB
+AG194,Eastman-Rutledge Insurance Services,Eastman-Rutledge Insurance Services Inc.,EIN-REF-0194,SUB-294,PCY1194,EASTMA-194,PA,Erie,2024-12,False,,XERO
+AG195,Toledo Insurance Center,Toledo Insurance Center Inc.,EIN-REF-0195,SUB-295,PCY1195,TOLEDO-195,OH,Toledo,2024-12,False,,QB
+AG196,Sheffield Insurance Group,Sheffield Insurance Group Inc.,EIN-REF-0196,SUB-296,PCY1196,SHEFFI-196,WI,Green Bay,2024-12,False,,XERO
+AG197,Osborne & Rutledge Insurance,Osborne & Rutledge Insurance LLC,EIN-REF-0197,SUB-297,PCY1197,OSBORN-197,TX,San Antonio,2024-12,False,,QB
+AG198,Norcross Insurance Agency,Norcross Insurance Agency Inc.,EIN-REF-0198,SUB-298,PCY1198,NORCRO-198,PA,Lancaster,2024-12,False,,QB
+AG199,Vaughn Insurance Group,Vaughn Insurance Group LLC,EIN-REF-0199,SUB-299,PCY1199,VAUGHN-199,VA,Roanoke,2025-01,False,,SAGE
+AG200,Gallagher Risk Advisors,Gallagher Risk Advisors Inc.,EIN-REF-0200,SUB-300,PCY1200,GALLAG-200,MD,Frederick,2025-02,False,,QB
+AG201,Eastman Benefits Group,Eastman Benefits Group LLC,EIN-REF-0201,SUB-301,PCY1201,EASTMA-201,NY,Saratoga Springs,2025-02,False,,XERO
+AG202,Olsen Family Insurance,Olsen Family Insurance LLC,EIN-REF-0202,SUB-302,PCY1202,OLSEN-202,GA,Winder,2025-02,False,,SAGE
+AG203,Wilmington Insurance Associates,Wilmington Insurance Associates Inc.,EIN-REF-0203,SUB-303,PCY1203,WILMIN-203,NC,Wilmington,2025-02,False,,QB
+AG204,Toms River Insurance Center,Toms River Insurance Center LLC,EIN-REF-0204,SUB-304,PCY1204,TOMS-204,NJ,Toms River,2025-03,False,,XERO
+AG205,Fairbanks & Winslow Insurance,Fairbanks & Winslow Insurance LLC,EIN-REF-0205,SUB-305,PCY1205,FAIRBA-205,IL,Naperville,2025-03,False,,SAGE
+AG206,Garrison Family Insurance,Garrison Family Insurance Inc.,EIN-REF-0206,SUB-306,PCY1206,GARRIS-206,TN,Knoxville,2025-03,False,,XERO
+AG207,Rutledge Insurance Group,Rutledge Insurance Group LLC,EIN-REF-0207,SUB-307,PCY1207,RUTLED-207,SC,Charleston,2025-03,False,,QB
+AG208,Troy Insurance Associates,Troy Insurance Associates Inc.,EIN-REF-0208,SUB-308,PCY1208,TROY-208,MI,Troy,2025-03,False,,QB
+AG209,Langley & Hartwell Insurance,Langley & Hartwell Insurance LLC,EIN-REF-0209,SUB-309,PCY1209,LANGLE-209,OR,Eugene,2025-03,False,,SAGE
+AG210,Carmel Insurance Associates,Carmel Insurance Associates LLC,EIN-REF-0210,SUB-310,PCY1210,CARMEL-210,IN,Carmel,2025-03,False,,QB
+AG211,Hartford Insurance Center,Hartford Insurance Center LLC,EIN-REF-0211,SUB-311,PCY1211,HARTFO-211,CT,Hartford,2025-03,False,,XERO
+AG212,Bellamy Benefits Group,Bellamy Benefits Group LLC,EIN-REF-0212,SUB-312,PCY1212,BELLAM-212,MO,Fenton,2025-04,False,,XERO
+AG213,Stanton & Driscoll Insurance,Stanton & Driscoll Insurance LLC,EIN-REF-0213,SUB-313,PCY1213,STANTO-213,IN,Fort Wayne,2025-04,False,,QB
+AG214,Delaney & Ashford Insurance,Delaney & Ashford Insurance Inc.,EIN-REF-0214,SUB-314,PCY1214,DELANE-214,IN,Fort Wayne,2025-04,False,,SAGE
+AG215,Galloway-Radcliffe Insurance Services,Galloway-Radcliffe Insurance Services LLC,EIN-REF-0215,SUB-315,PCY1215,GALLOW-215,GA,Athens,2025-05,False,,XERO
+AG216,Crandall Risk Advisors,Crandall Risk Advisors LLC,EIN-REF-0216,SUB-316,PCY1216,CRANDA-216,IA,Cedar Rapids,2025-05,False,,QB
+AG217,Underwood Insurance Group,Underwood Insurance Group LLC,EIN-REF-0217,SUB-317,PCY1217,UNDERW-217,IN,Carmel,2025-05,False,,XERO
+AG218,Wakefield Insurance Agency,Wakefield Insurance Agency LLC,EIN-REF-0218,SUB-318,PCY1218,WAKEFI-218,WA,Spokane,2025-06,False,,QB
+AG219,Whitaker Agency,Whitaker Agency Inc.,EIN-REF-0219,SUB-319,PCY1219,WHITAK-219,FL,Sarasota,2025-07,False,,QB
+AG220,Dalton Family Insurance,Dalton Family Insurance LLC,EIN-REF-0220,SUB-320,PCY1220,DALTON-220,SC,Charleston,2025-07,False,,QB
+AG221,Yardley Family Insurance,Yardley Family Insurance Inc.,EIN-REF-0221,SUB-321,PCY1221,YARDLE-221,IL,Peoria,2025-08,False,,SAGE
+AG222,Greenville Insurance Associates,Greenville Insurance Associates LLC,EIN-REF-0222,SUB-322,PCY1222,GREENV-222,SC,Greenville,2025-08,False,,QB
+AG223,Calloway & Fletcher Insurance,Calloway & Fletcher Insurance LLC,EIN-REF-0223,SUB-323,PCY1223,CALLOW-223,CO,Colorado Springs,2025-09,False,,SAGE
+AG224,Radcliffe Benefits Group,Radcliffe Benefits Group LLC,EIN-REF-0224,SUB-324,PCY1224,RADCLI-224,WA,Tacoma,2025-09,False,,SAGE
+AG225,Ramsey Agency,Ramsey Agency LLC,EIN-REF-0225,SUB-325,PCY1225,RAMSEY-225,PA,Lancaster,2025-09,False,,XERO
+AG226,Des Moines Insurance Associates,Des Moines Insurance Associates Inc.,EIN-REF-0226,SUB-326,PCY1226,DES-226,IA,Des Moines,2025-09,False,,SAGE
+AG227,Chattanooga Insurance Associates,Chattanooga Insurance Associates LLC,EIN-REF-0227,SUB-327,PCY1227,CHATTA-227,TN,Chattanooga,2025-11,False,,SAGE
+AG228,Dalton Benefits Group,Dalton Benefits Group LLC,EIN-REF-0228,SUB-328,PCY1228,DALTON-228,SC,Greenville,2025-11,False,,SAGE
+AG229,Dalton Insurance Group,Dalton Insurance Group LLC,EIN-REF-0229,SUB-329,PCY1229,DALTON-229,VA,Roanoke,2025-12,False,,QB
+AG230,Yardley Benefits Group,Yardley Benefits Group Inc.,EIN-REF-0230,SUB-330,PCY1230,YARDLE-230,IL,Peoria,2025-12,False,,QB
+AG231,Brennan Insurance Agency,Brennan Insurance Agency Inc.,EIN-REF-0231,SUB-331,PCY1231,BRENNA-231,CO,Denver,2026-01,False,,QB
+AG232,Pruitt-Hadley Insurance Services,Pruitt-Hadley Insurance Services LLC,EIN-REF-0232,SUB-332,PCY1232,PRUITT-232,VA,Roanoke,2026-02,False,,SAGE
+AG233,Everly Insurance Agency,Everly Insurance Agency LLC,EIN-REF-0233,SUB-333,PCY1233,EVERLY-233,IL,Naperville,2026-02,False,,XERO
+AG234,Brennan Insurance Group,Brennan Insurance Group Inc.,EIN-REF-0234,SUB-334,PCY1234,BRENNA-234,OH,Columbus,2026-02,False,,QB
+AG235,Thorne-Langley Insurance Services,Thorne-Langley Insurance Services Inc.,EIN-REF-0235,SUB-335,PCY1235,THORNE-235,MO,Fenton,2026-03,False,,QB
+AG236,Ramsey Insurance Group,Ramsey Insurance Group LLC,EIN-REF-0236,SUB-336,PCY1236,RAMSEY-236,TX,Austin,2026-04,False,,QB
+AG237,Calloway Benefits Group,Calloway Benefits Group LLC,EIN-REF-0237,SUB-337,PCY1237,CALLOW-237,NJ,Toms River,2026-04,False,,SAGE
+AG238,Galloway Family Insurance,Galloway Family Insurance LLC,EIN-REF-0238,SUB-338,PCY1238,GALLOW-238,NJ,Toms River,2026-05,False,,SAGE
+AG239,Ainsworth Insurance Group,Ainsworth Insurance Group LLC,EIN-REF-0239,SUB-339,PCY1239,AINSWO-239,TX,San Antonio,2026-05,False,,SAGE
+AG240,Abbott Family Insurance,Abbott Family Insurance LLC,EIN-REF-0240,SUB-340,PCY1240,ABBOTT-240,NC,Wilmington,2026-06,False,,SAGE
+AG241,Tolliver & Norcross Insurance,Tolliver & Norcross Insurance LLC,EIN-REF-0241,SUB-341,PCY1241,TOLLIV-241,PA,Harrisburg,2026-06,False,,XERO
+AG242,Abbott Insurance Agency,Abbott Insurance Agency LLC,EIN-REF-0242,SUB-342,PCY1242,ABBOTT-242,IL,Peoria,2026-07,False,,XERO
+AG243,Wakefield & Ainsworth Insurance,Wakefield & Ainsworth Insurance LLC,EIN-REF-0243,SUB-343,PCY1243,WAKEFI-243,IL,Naperville,2026-08,False,,SAGE
+AG244,Kessler Risk Advisors,Kessler Risk Advisors Inc.,EIN-REF-0244,SUB-344,PCY1244,KESSLE-244,IL,Peoria,2026-09,False,,SAGE
+AG245,Rutledge & Hartwell Insurance,Rutledge & Hartwell Insurance Inc.,EIN-REF-0245,SUB-345,PCY1245,RUTLED-245,CO,Colorado Springs,2026-09,False,,QB
+AG246,Sutton & Radcliffe Insurance,Sutton & Radcliffe Insurance LLC,EIN-REF-0246,SUB-346,PCY1246,SUTTON-246,FL,Jacksonville,2026-10,False,,XERO
+AG247,Newcomb Insurance Agency,Newcomb Insurance Agency LLC,EIN-REF-0247,SUB-347,PCY1247,NEWCOM-247,IA,Des Moines,2026-11,False,,QB
+AG248,Sarasota Insurance Associates,Sarasota Insurance Associates LLC,EIN-REF-0248,SUB-348,PCY1248,SARASO-248,FL,Sarasota,2026-11,False,,XERO
+AG249,Green Bay Insurance Associates,Green Bay Insurance Associates Inc.,EIN-REF-0249,SUB-349,PCY1249,GREEN-249,WI,Green Bay,2026-11,False,,QB
+AG250,Radcliffe-Olsen Insurance Services,Radcliffe-Olsen Insurance Services Inc.,EIN-REF-0250,SUB-350,PCY1250,RADCLI-250,NY,Rochester,2026-11,False,,QB

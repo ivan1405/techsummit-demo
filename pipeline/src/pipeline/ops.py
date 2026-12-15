@@ -84,6 +84,9 @@ def mark_scheduled(lake: Lake, at: datetime) -> None:
 # ---- source deliveries ----------------------------------------------------------------------
 
 def _source_slas(lake: Lake) -> dict[str, int]:
+    if lake.settings.abry_dir:
+        from .abry import RAW, TB
+        return dict.fromkeys((*RAW, TB), 35 * 24 * 60)
     if lake.settings.expense_dir:
         return {"erp_journal_lines": 35 * 24 * 60, "trial_balance_ytd": 35 * 24 * 60,
                 "payroll_register": 35 * 24 * 60}
