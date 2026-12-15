@@ -13,7 +13,8 @@ revenue. The last close is November 2026; amounts are USD.
 2. **What did the November 2026 Other OpEx heat map flag?** 93 flags:
    27 reclassification, 13 real change, 12 timing, 41 needs review.
 3. **What was the November mapping workflow match rate, and what needs review?**
-   98.6% of 6,569 items matched; 94 remain for review.
+   6,569 items: 98.6% matched an approved rule or a ≥90%-confidence proposal;
+   94 need review.
 4. **How many agencies were flagged in the November compensation workbook?**
    68 of 250 agencies, with 3,649 paid employee IDs across the group.
 5. **How does the employee ID crosswalk change the Q3 compensation bridge for

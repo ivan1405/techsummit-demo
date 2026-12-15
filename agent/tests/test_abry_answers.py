@@ -5,8 +5,8 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from app import demo
-from app.abry import QUERIES
+from app import demo, mcp_tools
+from app.abry import QUERIES, QUESTIONS, query_abry_metric
 
 
 @pytest.fixture(scope="module")
@@ -31,6 +31,21 @@ def reference_db():
 ])
 def test_reference_figures(reference_db, metric, expected):
     assert any(row[:len(expected)] == expected for row in reference_db.execute(QUERIES[metric].sql).fetchall())
+
+
+def test_workflow_summary_distinguishes_total_items_from_matches(reference_db, monkeypatch):
+    async def query(name, *, sql):
+        assert name == "query"
+        cursor = reference_db.execute(sql)
+        return {"columns": [column[0] for column in cursor.description], "rows": cursor.fetchall()}
+
+    monkeypatch.setattr(demo, "call", query)
+    monkeypatch.setattr(mcp_tools, "call", query)
+    expected = "6,569 items: 98.6% matched an approved rule or a ≥90%-confidence proposal; 94 need review"
+    assert asyncio.run(query_abry_metric.ainvoke({"metric": "workflow"}))["summary"] == expected
+    reply = asyncio.run(demo.answer(QUESTIONS["workflow"]))
+    assert expected in reply
+    assert "6,569 items were mapped" not in reply
 
 
 def test_restatement_routes_to_account_level_metric(monkeypatch):

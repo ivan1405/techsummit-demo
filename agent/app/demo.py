@@ -7,7 +7,7 @@ import json
 import re
 
 from .charts import render_chart
-from .abry import INTENTS, QUERIES, QUESTIONS
+from .abry import INTENTS, QUERIES, QUESTIONS, workflow_summary
 from .mcp_tools import call, calls
 
 COLUMN_REF = re.compile(r"\b((?:bronze|silver|gold)\.[a-z0-9_]+)\.([a-z0-9_]+)\b", re.I)
@@ -71,7 +71,9 @@ async def answer_query(intent: str) -> str:
             column_chart(res, kind, answer.title, label_col, value_col)
     tables = ", ".join(f"`gold.{name}`" for name in answer.sources)
     result = md_table(res["columns"], res["rows"]) if res["rows"] else "No matching records."
-    return f"**{answer.title}**\n\n{result}\n\n{answer.note}\n\nSources: {tables}\n\n```sql\n{sql}\n```"
+    summary = workflow_summary(res) if intent == "workflow" else ""
+    intro = f"{summary}.\n\n" if summary else ""
+    return f"**{answer.title}**\n\n{intro}{result}\n\n{answer.note}\n\nSources: {tables}\n\n```sql\n{sql}\n```"
 
 
 async def explain(dataset: str, column: str) -> str:

@@ -80,6 +80,14 @@ INTENTS = [
     (("mcallister", "sal2", "restat"), "restatement"), (("operating expense mix", "opex mix"), "mix"),
 ]
 
+def workflow_summary(result: dict) -> str:
+    for values in result.get("rows", []):
+        row = dict(zip(result["columns"], values))
+        if row.get("item_type") == "Total":
+            return (f"{row['items']:,} items: {row['match_rate_pct']:.1f}% matched an approved rule "
+                    f"or a ≥90%-confidence proposal; {row['needs_review']:,} need review")
+    return ""
+
 
 @tool
 async def query_abry_metric(metric: Literal["mix", "heatmap", "workflow", "comp", "bridge", "adobe", "restatement"]) -> dict:
@@ -90,5 +98,7 @@ async def query_abry_metric(metric: Literal["mix", "heatmap", "workflow", "comp"
     answer = QUERIES[metric]
     sql = answer.sql.strip()
     result = await mcp_tools.call("query", sql=sql)
+    if metric == "workflow" and (summary := workflow_summary(result)):
+        result = {**result, "summary": summary}
     return {"title": answer.title, "note": answer.note, "sources": [f"gold.{t}" for t in answer.sources],
             "returned_row_count": len(result.get("rows", [])), **result, "sql": sql}
