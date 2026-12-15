@@ -12,6 +12,18 @@ Open **http://localhost:3100**. The `techsummit-expense` Compose project uses it
 own lake and loopback host ports (agent 8180, MCP 8100, S3 8433, Confluence 8195).
 The separate `insurance-demo` branch and its running stack are not needed.
 
+## Browser regression tests
+
+Run `npm ci --prefix e2e`, `npx --prefix e2e playwright install chromium`, then
+`make e2e`. The target builds an isolated Compose project with its own lake
+and a free loopback port, runs Playwright with the LLM disabled, and removes
+only the test project. It does not use the running demos or their credentials.
+
+For future workflow changes, add a regression test, run the affected Python
+suite and browser scenarios, and use Devin's testing agent for an independent
+browser check when available. The hosted **e2e** job runs on every push to this
+demo branch regardless of whether a testing agent is available.
+
 Bronze retains delivered ERP, trial balance and payroll files along with versioned
 codebooks. Silver normalizes source keys, payroll roles and year-to-date balances.
 Gold rebuilds monthly P&L, exceptions and payroll reconciliation. Other supplied

@@ -1,0 +1,12 @@
+services:
+  seaweedfs:
+    ports: !reset []
+  mcp-server:
+    ports: !reset []
+  agent:
+    ports: !reset []
+  confluence-mock:
+    ports: !reset []
+  ui:
+    ports: !override
+      - "127.0.0.1::80"
