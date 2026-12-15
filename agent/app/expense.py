@@ -75,10 +75,11 @@ QUERIES = {
     GROUP BY issue, local_account, suggested_account ORDER BY records DESC
     """, "Suspense suggestions are not applied automatically. Reconciliation and late-delivery items are separate from unsolved account mappings."),
     "restatement": Answer("2024 P&L under current mapping rules", ("fact_pnl_restatement_2024", ACCOUNT), """
-    SELECT a.pl_line, ROUND(SUM(r.as_reported),2) AS as_reported_usd, ROUND(SUM(r.restated),2) AS current_rules_usd,
-      ROUND(SUM(r.restated-r.as_reported),2) AS change_usd FROM gold.fact_pnl_restatement_2024 r
-    JOIN gold.dim_account a USING(account) GROUP BY 1 ORDER BY ABS(SUM(r.restated-r.as_reported)) DESC, 1
-    """, "Compares effective-dated 2024 rules with current rules. This is reclassification, not new spending; delivered Gold already restates payroll but uses historical TB rules."),
+    SELECT r.account AS account_code, a.account_name, a.pl_line, ROUND(r.as_reported,2) AS as_reported_usd,
+      ROUND(r.restated,2) AS current_rules_usd, ROUND(r.restated-r.as_reported,2) AS change_usd
+    FROM gold.fact_pnl_restatement_2024 r JOIN gold.dim_account a USING(account)
+    ORDER BY ABS(change_usd) DESC, account_code
+    """, "Compares effective-dated 2024 rules with current rules by account. Negative changes are amounts reclassified out of an account and positive changes are amounts reclassified in. This is not new spending; delivered Gold already restates payroll but uses historical TB rules."),
     "drivers": Answer("Expense drivers and denominator checks", (PNL, ACCOUNT, BRANCH), WINDOW + """
     SELECT reporting_window,
       ROUND(100*SUM(amount) FILTER(WHERE account='5000')/SUM(amount) FILTER(WHERE pl_group='Revenue'),2) producer_pct_all_revenue,
@@ -114,7 +115,7 @@ async def query_expense_metric(metric: Literal["growth","bridge","health","cover
                                                "restatement","drivers","technology"]) -> dict:
     """Run a vetted expense metric from live Gold data. Choose growth (opex vs revenue and margin), bridge
     (same-store vs acquired), health (cost per enrolled and per employee), coverage (summary detail by reporting
-    type), branches (largest TB detail gaps), exceptions (open issues and suggested fixes), restatement (2024),
+    type), branches (largest TB detail gaps), exceptions (open issues and suggested fixes), restatement (2024 by account code),
     drivers (producer pay, occupancy and accounting fees), or technology (legacy vendor spend near ERP cutover).
     """
     answer = QUERIES[metric]

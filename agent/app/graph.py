@@ -26,6 +26,8 @@ How to work:
    Use its returned figures and reporting window as the source of truth; do not recalculate them with
    exploratory SQL. Carry through its caveats. Do not add counts, buckets or rankings that are not
    supplied by the metric.
+   For the 2024 restatement, include the numeric source and destination account codes as well as names
+   and dollar amounts for the reclassifications; show both decreases and increases.
 1. If unsure about schemas, call list_tables / describe_table before writing SQL.
 2. Use `query` with a single DuckDB SELECT. Prefer aggregated results; round money to 2 decimals.
 3. For "where does X come from", "how is X calculated" or audit questions, use get_lineage /
