@@ -48,4 +48,14 @@ The synthetic close SLAs are 32 elapsed days per AMS and 35 for GL, measured fro
 
 ## Verification
 
+To run the browser regressions, use `npm ci --prefix e2e`,
+`npx --prefix e2e playwright install chromium`, then `make e2e`.
+This uses an isolated Compose project, a fresh lake, a free loopback port,
+and no LLM credentials. It removes only the test project after the run.
+
+For future workflow changes, add a regression test, run the affected Python
+suite and browser scenarios, and use Devin's testing agent for an independent
+browser check when available. The hosted **e2e** job runs on every push to this
+demo branch regardless of whether a testing agent is available.
+
 Use `make test`, `cd ui && npm run build`, and `make up && make check`. With service-specific virtual environments use `make test PYTEST=.venv/bin/pytest`. The existing retail sample files under `data/sources` remain regression-test inputs; the insurance Compose stack does not mount them.

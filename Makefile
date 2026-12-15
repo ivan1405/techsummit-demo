@@ -32,3 +32,7 @@ test:
 	cd pipeline && $(PYTEST) -q
 	cd mcp-server && $(PYTEST) -q
 	cd agent && $(PYTEST) -q
+
+.PHONY: e2e
+e2e:
+	bash e2e/run.sh

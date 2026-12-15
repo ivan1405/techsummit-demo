@@ -76,7 +76,17 @@ def test_insurance_rebuild_reconciles_and_approval_preserves_other_facts():
         assert checked.loc[checked.run_id.eq(changed["run_id"]), "transformation"].str.contains(new_version).any()
         with pytest.raises(insurance_approval.ApprovalError, match="mapping changed"):
             insurance_approval.proposal(lake, "reset", original)
-        assert insurance_approval.proposal(lake, "reset", new_version) == insurance_approval.base_csv(lake)
+        restored = insurance_approval.proposal(lake, "reset", new_version)
+        assert restored == insurance_approval.base_csv(lake)
+        reset = run(lake.settings, lake, "mapping_reset", carrier_csv=restored)
+        insurance_approval.activate(lake, restored)
+        assert reset["mapping_versions"]["mapping_carrier"] == original
+        assert next(row for row in reset["coverage"] if row["source_system"] == "HawkSoft")["unresolved"] == 207
+        rebuilt = lake.read_parquet("gold", "fact_revenue_monthly")
+        run_columns = ["_run_id", "_processed_at"]
+        assert rebuilt.drop(columns=run_columns).equals(revenue.drop(columns=run_columns))
+        assert rebuilt.carrier_id.eq("UNRESOLVED_CARRIER").any()
+        assert rebuilt.sub_line_code.eq("UNRESOLVED_LOB").any()
 
 
 def test_full_pipeline_writes_all_layers_and_lineage(lake):
