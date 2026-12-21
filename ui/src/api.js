@@ -9,6 +9,9 @@ async function request(path, options = {}) {
   const res = await fetch(path, { ...options, headers: { ...options.headers, "X-Data-Role": dataRole } });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.detail || `HTTP ${res.status}`);
+  if (path !== "/api/health" && body.llm_status) {
+    window.dispatchEvent(new CustomEvent("llm-status", { detail: body.llm_status }));
+  }
   return body;
 }
 

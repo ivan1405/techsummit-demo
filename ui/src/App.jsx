@@ -55,10 +55,20 @@ export default function App() {
 
   useEffect(() => {
     api.health().then((h) => {
-      setHealth(h);
+      setHealth(current => ({ ...h, llm_status: current?.llm_status || h.llm_status }));
       if (!h.roles?.includes(getRole())) setRole("reader");
     }).catch(() => setHealth({ status: "down" }));
+    const updateModel = ({ detail }) => setHealth(current => ({ ...current, llm_status: detail }));
+    window.addEventListener("llm-status", updateModel);
+    return () => window.removeEventListener("llm-status", updateModel);
   }, []);
+
+  const modelLabel = health?.status !== "ok" ? "Agent offline" : {
+    disabled: "Demo mode (no LLM)",
+    unchecked: "LLM: not yet checked",
+    available: `LLM: ${health.model}`,
+    unavailable: "LLM: unavailable — demo mode",
+  }[health.llm_status];
 
   return (
     <div className="app">
@@ -85,8 +95,8 @@ export default function App() {
               {alerts.length} alert{alerts.length > 1 ? "s" : ""}
             </button>
           )}
-          <span className={`badge ${health?.status === "ok" ? "ok" : "down"}`}>
-            {health?.status === "ok" ? (health.model ? `LLM: ${health.model}` : "Demo mode (no LLM)") : "Agent offline"}
+          <span className={`badge ${health?.status === "ok" && health.llm_status !== "unavailable" ? "ok" : "down"}`}>
+            {modelLabel}
           </span>
           <label className="role-select" title="Data role for chat and dictionary: readers see personal data masked">
             <select aria-label="Data role" className={role === "analyst" ? "pii-on" : ""} value={role}

@@ -18,6 +18,7 @@ def test_fallback_suggestion_is_deterministic_and_does_not_write(monkeypatch, lo
 
     monkeypatch.setattr(main, "_pipeline", pipeline)
     monkeypatch.setattr(main, "get_llm", lambda: None)
+    monkeypatch.setattr(main, "LLM_PROVIDER", "none")
     client = TestClient(main.app)
     payload = {"agency_id": "AG055", "local_account": local}
     first = client.post("/api/abry/suggestions", json=payload)
@@ -27,6 +28,7 @@ def test_fallback_suggestion_is_deterministic_and_does_not_write(monkeypatch, lo
     assert first.json() == {
         "account": target, "confidence": .86, "account_name": "Consolidated expense",
         "source": "Dataset fallback", "dataset_suggestion": target,
+        "llm_status": "disabled",
         "rationale": f"The supplied Paycor mapping proposes Consolidated expense for {name}. "
                      "Verify the source account's use before approving.",
     }
@@ -63,6 +65,8 @@ def test_model_suggestion_parses_claude_text_and_falls_back_on_invalid_output(mo
 
     monkeypatch.setattr(main, "_pipeline", pipeline)
     monkeypatch.setattr(main, "get_llm", ClaudeResponse)
+    monkeypatch.setattr(main, "LLM_PROVIDER", "anthropic")
+    monkeypatch.setattr(main, "_last_model_available", None)
     monkeypatch.setattr(main, "LLM_MODEL", "claude-sonnet-5-5")
     payload = {"agency_id": "AG055", "local_account": "6455"}
     response = TestClient(main.app).post("/api/abry/suggestions", json=payload)
@@ -70,6 +74,7 @@ def test_model_suggestion_parses_claude_text_and_falls_back_on_invalid_output(mo
     suggestion = response.json()
     assert suggestion["account"] == account
     assert suggestion["source"] == source
+    assert suggestion["llm_status"] == "available"
     assert suggestion["dataset_suggestion"] == "6100"
     assert suggestion["confidence"] == (.81 if account == "6110" else .86)
     assert calls == [("POST", "/abry/suggestion-context", payload)]

@@ -37,6 +37,25 @@ test("dictionary previews a Gold table, shows an inline SQL error, and drafts ch
   await dictionaryTest(page, "gold.dim_agency");
 });
 
+test("LLM badge reflects fallback and recovery without calling Claude", async ({ page }) => {
+  const question = "What was the operating expense mix in the last 12 months?";
+  let llmStatus = "unavailable";
+  await page.route("**/api/health", route => route.fulfill({ json: {
+    status: "ok", model: "claude-sonnet-5-5", llm_status: "unchecked", roles: ["reader", "analyst"],
+  } }));
+  await page.route("**/api/chat", route => route.fulfill({ json: {
+    reply: "Demo fixture", steps: [], llm_status: llmStatus,
+  } }));
+  await page.goto("/#chat");
+  await expect(page.getByText("LLM: not yet checked", { exact: true })).toBeVisible();
+  await button(page, question).click();
+  await expect(page.getByText("LLM: unavailable — demo mode", { exact: true })).toBeVisible();
+  llmStatus = "available";
+  await page.getByLabel("Message").fill(question);
+  await button(page, "Send").click();
+  await expect(page.getByText("LLM: claude-sonnet-5-5", { exact: true })).toBeVisible();
+});
+
 test("suggesting a mapping does not change it; Analyst can approve and restore", async ({ page }) => {
   await page.goto("/#quality");
   const baseline = (await json(page, "/api/quality")).abry_reconciliation[0].mapping_version;
@@ -60,8 +79,9 @@ test("suggesting a mapping does not change it; Analyst can approve and restore",
 test("monthly close, commentary approval and history download", async ({ page }) => {
   await page.goto("/#quality");
   await expect(page.getByText("98.6% automatic")).toBeVisible();
-  await expect(page.getByText("59% detail")).toBeVisible();
-  await expect(page.getByText("93% detail")).toBeVisible();
+  await expect(page.getByText("58.99% detail", { exact: true })).toBeVisible();
+  await expect(page.getByText(/41\.01% trial-balance-only/)).toBeVisible();
+  await expect(page.getByText("92.92% detail", { exact: true })).toBeVisible();
   await expect(page.getByText(/total expense unchanged/)).toBeVisible();
   await expect(page.getByRole("cell", { name: "Pro forma", exact: true })).toBeVisible();
   await expect(button(page, "Download mapping history ZIP")).toBeDisabled();

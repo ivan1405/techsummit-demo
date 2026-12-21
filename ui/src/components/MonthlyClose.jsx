@@ -38,8 +38,8 @@ export function MonthlyClose({ data, role }) {
   return <>
     <h3>November 2026 monthly close</h3>
     <p>Expense detail coverage by spend · December 2025–November 2026 actuals</p>
-    <ul>{data.hs_detail.map(row => <li key={row.stage}>{row.stage}: <strong>{Math.round(row.detail_pct)}% detail</strong>
-      {" · "}{Math.round(row.account_total_pct)}% {row.stage.startsWith("NetSuite") ? "trial-balance-only" : "account totals only"}</li>)}</ul>
+    <ul>{data.hs_detail.map(row => <li key={row.stage}>{row.stage}: <strong>{row.detail_pct.toFixed(2)}% detail</strong>
+      {" · "}{row.account_total_pct.toFixed(2)}% {row.stage.startsWith("NetSuite") ? "trial-balance-only" : "account totals only"}</li>)}</ul>
     <p><strong>{((rules + proposals) * 100 / total).toFixed(1)}% automatic</strong> against a 90% target · {number(total)} total items.
       High-confidence proposals are not approvals.</p>
     <ul><li>{number(rules)} approved-rule matches</li><li>{number(proposals)} high-confidence proposals</li>
