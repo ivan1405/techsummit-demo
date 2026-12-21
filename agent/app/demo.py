@@ -71,7 +71,7 @@ async def answer_query(intent: str) -> str:
             column_chart(res, kind, answer.title, label_col, value_col)
     tables = ", ".join(f"`gold.{name}`" for name in answer.sources)
     result = md_table(res["columns"], res["rows"]) if res["rows"] else "No matching records."
-    summary = workflow_summary(res) if intent == "workflow" else ""
+    summary = workflow_summary(res) if intent in ("workflow", "automation") else ""
     intro = f"{summary}.\n\n" if summary else ""
     return f"**{answer.title}**\n\n{intro}{result}\n\n{answer.note}\n\nSources: {tables}\n\n```sql\n{sql}\n```"
 

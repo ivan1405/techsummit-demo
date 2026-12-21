@@ -46,12 +46,52 @@ test("suggesting a mapping does not change it; Analyst can approve and restore",
   await expect(button(row, "Approve RETRO → 5100 and rerun")).toBeDisabled();
   expect((await json(page, "/api/quality")).abry_reconciliation[0].mapping_version).toBe(baseline);
   await role(page, "analyst");
+  await page.getByLabel("Approver name").fill("Demo Mapping Reviewer");
   await button(row, "Approve RETRO → 5100 and rerun").click();
   await expect(page.getByText(/5 Paycor earnings-code items await review/)).toBeVisible({ timeout: 90000 });
   expect((await json(page, "/api/quality")).abry_reconciliation[0].mapping_version).not.toBe(baseline);
+  await page.getByText("Mapping approval audit", { exact: true }).click();
+  await expect(page.getByText(/Demo Mapping Reviewer · Analyst/)).toBeVisible();
   await button(page, "Restore baseline mapping").click();
   await expect(page.getByText(/6 Paycor earnings-code items await review/)).toBeVisible({ timeout: 90000 });
   expect((await json(page, "/api/quality")).abry_reconciliation[0].mapping_version).toBe(baseline);
+});
+
+test("monthly close, commentary approval and history download", async ({ page }) => {
+  await page.goto("/#quality");
+  await expect(page.getByText("98.6% automatic")).toBeVisible();
+  await expect(page.getByText("59% detail")).toBeVisible();
+  await expect(page.getByText("93% detail")).toBeVisible();
+  await expect(page.getByText(/total expense unchanged/)).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Pro forma", exact: true })).toBeVisible();
+  await expect(button(page, "Download mapping history ZIP")).toBeDisabled();
+  await role(page, "analyst");
+  await page.getByLabel("Approver name").fill("Demo Close Reviewer");
+  await button(page, "Draft commentary with AI").click();
+  await expect(page.getByText("First draft · Ledger fallback")).toBeVisible();
+  await page.getByLabel("Commentary draft").fill("Checked the signed expense and budget.");
+  await button(page, "Approve commentary").click();
+  await expect(page.getByText("Approved:", { exact: true })).toBeVisible();
+  await page.getByText("Commentary audit", { exact: true }).click();
+  await expect(page.getByText(/Demo Close Reviewer · Analyst/)).toBeVisible();
+  await button(page, "Reset commentary").click();
+  await expect(page.getByText("Approved:", { exact: true })).toHaveCount(0);
+  const download = page.waitForEvent("download");
+  await button(page, "Download mapping history ZIP").click();
+  expect((await download).suggestedFilename()).toBe("highstreet-mapping-history.zip");
+});
+
+test("retired department proposals can be approved and restored", async ({ page }) => {
+  await page.goto("/#quality");
+  await role(page, "analyst");
+  const proposal = page.getByLabel("Department proposal");
+  const selected = await proposal.inputValue();
+  await button(page, "Approve department routing and rerun").click();
+  await expect(button(page, "Restore baseline departments")).toBeVisible({ timeout: 90000 });
+  await expect(proposal).not.toHaveValue(selected);
+  await button(page, "Restore baseline departments").click();
+  await expect(button(page, "Restore baseline departments")).toHaveCount(0, { timeout: 90000 });
+  await expect(proposal).toHaveValue(selected);
 });
 
 test("heat-map resolve and reopen retain the variance", async ({ page }) => {

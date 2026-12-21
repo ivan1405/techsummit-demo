@@ -1,0 +1,3 @@
+rule_id,source_department,match_title,department,effective_from,effective_to
+DEP-001,SVC,Personal|\bPL\b,SVC-PL,2025-07-01,
+DEP-002,SVC,,SVC-CL,2025-07-01,

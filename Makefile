@@ -1,10 +1,10 @@
-COMPOSE := docker compose -p techsummit-abry
-UI_URL ?= http://localhost:3200
+COMPOSE := docker compose -p techsummit-hs
+UI_URL ?= http://localhost:3300
 PYTEST ?= pytest
 
 .PHONY: demo up down reset check test
 
-## Reset the Abry lake, start the stack, run checks, and open the guided tour
+## Reset the Highstreet lake, start the stack, run checks, and open the guided tour
 demo: reset up check
 	@python3 scripts/demo.py --tour --url $(UI_URL)
 

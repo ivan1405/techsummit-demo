@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import Contracts from "./Contract.jsx";
+import { Commentary, DepartmentReview, MappingAudit, MonthlyClose } from "./MonthlyClose.jsx";
 
-function AbryMappingReview({ data, role, refresh }) {
+function AbryMappingReview({ data, role, refresh, approver }) {
   const [suggestions, setSuggestions] = useState({});
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
@@ -17,7 +18,7 @@ function AbryMappingReview({ data, role, refresh }) {
   }
   function change(action, row, account) {
     return act(action, async () => {
-      const run = await api.changeAbryMapping(action, reference.mapping_version, row?.agency_id, row?.earnings_code, account);
+      const run = await api.changeAbryMapping(action, reference.mapping_version, row?.agency_id, row?.earnings_code, account, approver);
       setSuggestions({});
       await refresh();
       setMessage(`Scoped rerun complete · ${run.run_id.slice(0, 8)}. See rule_id and mapping_version in Lineage.`);
@@ -44,7 +45,7 @@ function AbryMappingReview({ data, role, refresh }) {
             const result = await api.suggestAbryMapping(row.agency_id, code);
             setSuggestions(current => ({ ...current, [key]: result }));
           })}>{busy === key ? "Getting suggestion…" : "Suggest mapping with AI"}</button>}</td>
-          <td><button disabled={!analyst || !!busy || !suggestion}
+          <td><button disabled={!analyst || !!busy || !suggestion || !approver.trim()}
             onClick={() => change("approve", row, suggestion.account)}>Approve {code}{suggestion ? ` → ${suggestion.account}` : ""} and rerun</button></td>
         </tr>;
       })}</tbody>
@@ -54,7 +55,7 @@ function AbryMappingReview({ data, role, refresh }) {
   </>;
 }
 
-function HeatmapReview({ breaks, role, refresh }) {
+function HeatmapReview({ breaks, role, refresh, approver, commentary }) {
   const [selected, setSelected] = useState("");
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
@@ -90,6 +91,7 @@ function HeatmapReview({ breaks, role, refresh }) {
       {resolved ? "Reopen flag" : "Mark resolved"}</button>
     {role !== "analyst" && <p className="muted">Switch to Analyst to record a review.</p>}
     {message && <p role="status">{message}</p>}
+    <Commentary key={id(branch)} flag={branch} events={commentary} role={role} approver={approver} refresh={refresh} />
   </form>;
 }
 
@@ -126,9 +128,13 @@ export default function Quality({ role }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [contracts, setContracts] = useState(null);
+  const [approver, setApprover] = useState("Demo Reviewer");
+  const refresh = async () => setData(await api.quality());
 
   useEffect(() => {
     api.quality().then(setData).catch((e) => setError(e.message));
+  }, [role]);
+  useEffect(() => {
     api.contracts().then(setContracts).catch(() => setContracts(null));
   }, []);
 
@@ -138,6 +144,7 @@ export default function Quality({ role }) {
   return (
     <section className="panel">
       <h2>Data quality</h2>
+      <MonthlyClose data={data} role={role} />
       <p className="muted">
         Run <code>{data.run_id}</code>: <strong>{data.total_rows_dropped}</strong> rows dropped by pipeline rules.
       </p>
@@ -145,13 +152,23 @@ export default function Quality({ role }) {
         <h3>Rebuild vs. supplied Gold</h3>
         <ul>{data.abry_reconciliation.map(item => <li key={item.table}><code>{item.table}</code>: {item.passed ? `Matches at ${item.comparison_grain} grain` : "Differs from reference"}
           {" · "}{item.actual_rows.toLocaleString()} rebuilt / {item.expected_rows.toLocaleString()} reference rows</li>)}</ul>
-        <AbryMappingReview data={data} role={role} refresh={async () => { setData(await api.quality()); setContracts(await api.contracts()); }} />
+        {role === "analyst" && <label>Approver name <input value={approver} maxLength={80}
+          onChange={e => setApprover(e.target.value)} /></label>}
+        <AbryMappingReview data={data} role={role} approver={approver}
+          refresh={async () => { await refresh(); setContracts(await api.contracts()); }} />
+        <DepartmentReview rows={data.hs_departments || []} role={role} approver={approver} refresh={refresh} />
+        <MappingAudit rows={data.hs_mapping_audit} role={role} />
       </>}
       {data.abry_heatmap_review?.length > 0 &&
-        <HeatmapReview breaks={data.abry_heatmap_review} role={role} refresh={async () => setData(await api.quality())} />}
+        <HeatmapReview breaks={data.abry_heatmap_review} role={role} approver={approver}
+          commentary={data.hs_commentary || []} refresh={refresh} />}
       {data.abry_reconciliation?.length > 0 &&
         <CrosswalkUpload uploaded={!data.abry_reconciliation[0].crosswalk_baseline} bridge={data.abry_kendrick_bridge}
           role={role} refresh={async () => setData(await api.quality())} />}
+      {!!data.hs_structure?.length && <><h3>Live Q3 structure changes</h3>
+        <p>Observed department transfers do not move portfolio compensation. Branch-only transfers are not identified in the delivered payroll.</p>
+        <ul>{data.hs_structure.map(row => <li key={row.version}>{row.version}: {row.people} detected, {row.reference_people}
+          {" "}in the supplied reference · {row.people - row.reference_people} count gap · ${row.change} expense change</li>)}</ul></>}
       <table>
         <thead>
           <tr>

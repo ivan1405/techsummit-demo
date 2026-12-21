@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api.js";
+import { MappingAudit } from "./MonthlyClose.jsx";
 import { columnQuestion } from "./Chat.jsx";
 
 export const NODE_W = 165;
@@ -34,15 +35,21 @@ export function layout(nodes, edges) {
   return { positions, width, height: height + 20 };
 }
 
-export default function Lineage({ onAsk }) {
+export default function Lineage({ onAsk, role }) {
   const [graph, setGraph] = useState(null);
   const [error, setError] = useState(null);
   const [selected, setSelected] = useState(null);
   const [trace, setTrace] = useState(null);
+  const [approvals, setApprovals] = useState([]);
 
   useEffect(() => {
     api.lineage().then(setGraph).catch((e) => setError(e.message));
   }, []);
+  useEffect(() => {
+    let active = true;
+    api.quality().then(data => { if (active) setApprovals(data.hs_mapping_audit || []); }).catch(() => {});
+    return () => { active = false; };
+  }, [role]);
 
   const view = useMemo(() => (graph ? layout(graph.nodes, graph.edges) : null), [graph]);
   const highlighted = useMemo(() => {
@@ -126,6 +133,7 @@ export default function Lineage({ onAsk }) {
         </svg>
       </div>
       <aside className="details">
+        <MappingAudit rows={approvals} role={role} />
         {!node && <p className="muted">Select a dataset to see the jobs, row counts and column lineage.</p>}
         {node && (
           <>

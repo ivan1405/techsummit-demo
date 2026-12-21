@@ -1,16 +1,16 @@
-# Abry expense mapping demo
+# Highstreet monthly-close demo
 
 A standalone synthetic expense-mapping demo. See the [dataset brief](data/abry/README.md)
-and [presenter script](docs/abry-demo-script.md).
+and [presenter script](docs/hs-demo-script.md).
 
 ```sh
 make up
 make check
 ```
 
-Open **http://localhost:3200**. The `techsummit-abry` Compose project uses its
-own lake and loopback host ports (agent 8280, MCP 8200, S3 8533, Confluence 8295).
-The separate expense and insurance stacks are not needed.
+Open **http://localhost:3300**. The `techsummit-hs` Compose project uses its
+own lake and loopback host ports (agent 8380, MCP 8300, S3 8633, Confluence 8395).
+The separate Abry, expense and insurance stacks are not needed.
 
 ## Browser regression tests
 

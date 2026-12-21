@@ -104,7 +104,7 @@ export default function App() {
       </header>
       <main>
         <Chat question={question} hidden={tab !== "chat"} />
-        {tab === "lineage" && <Lineage onAsk={ask} />}
+        {tab === "lineage" && <Lineage onAsk={ask} role={role} />}
         {tab === "dictionary" && <Dictionary onAsk={ask} onDraft={(text) => ask(text, true)} role={role} />}
         {tab === "impact" && <Impact />}
         {tab === "quality" && <Quality role={role} />}

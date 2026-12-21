@@ -318,7 +318,7 @@ COLUMNS = ["run_id", "dataset", "layer", "column_name", "position", "data_type",
 PII_PATTERNS = {
     "employee_id": re.compile(r"^(?:(?:legacy_|branch_|linked_)?employee_id|employee_key|employee_ref)$"),
     "email": re.compile(r"(^|_)e_?mail(_|$)"),
-    "name": re.compile(r"^(full_?name|first_?name|last_?name|surname|customer_name|contact_name|agency_president|name)$"),
+    "name": re.compile(r"^(full_?name|first_?name|last_?name|surname|customer_name|contact_name|agency_president|name|approver)$"),
     "phone": re.compile(r"(^|_)(phone|mobile|tel)(_|$)"),
     "address": re.compile(r"(^|_)(address|street|postcode|zip_?code)(_|$)"),
     "birth_date": re.compile(r"(^|_)(birth_?date|date_of_birth|dob)(_|$)"),
@@ -380,6 +380,16 @@ EXPENSE_DATASETS = {
 }
 
 ABRY_COLUMNS = {
+    "approver": "Entered demo reviewer name; this is not an authenticated identity.",
+    "detail_pct": "Share of actual operating expense with transaction detail, by spend.",
+    "account_total_pct": "Share of actual operating expense with account totals only, by spend.",
+    "prior_basis": "Prior-year actual when owned, pro forma before acquisition, or unavailable.",
+    "acquisition_month": "Agency ownership begins in this month.",
+    "department_rule": "Effective department routing or approved agency-specific rule identifier.",
+    "department_mapping_version": "Version of department routing or approval used for the posting.",
+    "department_version": "Active version of the Analyst department approvals table.",
+    "approver_role": "Demo role under which the named approval was recorded.",
+    "approved_at": "UTC timestamp of the Analyst decision.",
     "agency_id": "Stable identifier for an agency in the legal entity master.",
     "branch_id": "Operating office identifier when known; blank for agency-level reporting.",
     "paycor_company": "Employer identifier used by Paycor for the agency.",
@@ -416,7 +426,8 @@ ABRY_DATASETS = {
     "fact_reconciliation_monthly", "fact_expense_mapped_monthly", "fact_mapping_workflow_2026_11",
     "fact_opex_heatmap_flags_2026_11", "fact_comp_workbook_2026_11", "fact_comp_bridge_q3_2026_summary",
     "fact_comp_bridge_q3_2026_by_employee", "fact_comp_bridge_q3_2026_reference", "fact_paycor_restatement",
-    "fact_adobe_reclass",
+    "fact_adobe_reclass", "fact_close_detail_coverage", "fact_owned_prior_year", "fact_department_review",
+    "department_codes", "department_routing", "department_approvals", "hs_mapping_approvals", "hs_variance_commentary",
 }
 
 def describe(dataset: str, column: str) -> str:

@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, abry-demo]
+    branches: [hs-demo]
   pull_request:
 
 jobs:

@@ -109,9 +109,9 @@ def explain_column(dataset: str, column: str, ctx: Context) -> str:
 
 
 @mcp.tool()
-def get_data_quality(run_id: str = "") -> str:
-    """Rows dropped per rule and unresolved insurance source records for the latest or given run."""
-    return _safe(catalog.data_quality, run_id or None)
+def get_data_quality(ctx: Context, run_id: str = "") -> str:
+    """Data quality, review queues and monthly-close metrics for the latest or given run."""
+    return _safe(catalog.data_quality, run_id or None, _role(ctx))
 
 
 @mcp.tool()

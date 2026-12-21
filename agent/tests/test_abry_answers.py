@@ -27,6 +27,7 @@ def reference_db():
     ("heatmap", ("Total", 93)),
     ("heatmap", ("Needs review", 41)),
     ("workflow", ("Total", 6569, 94, 98.6)),
+    ("automation", ("Total", 6569, 94, 98.6, 6136, 339, 0)),
     ("comp", ("Total", 250, 68, 3649)),
 ])
 def test_reference_figures(reference_db, metric, expected):
@@ -45,6 +46,7 @@ def test_workflow_summary_distinguishes_total_items_from_matches(reference_db, m
     assert asyncio.run(query_abry_metric.ainvoke({"metric": "workflow"}))["summary"] == expected
     reply = asyncio.run(demo.answer(QUESTIONS["workflow"]))
     assert expected in reply
+    assert expected in asyncio.run(demo.answer(QUESTIONS["automation"]))
     assert "6,569 items were mapped" not in reply
 
 

@@ -54,7 +54,7 @@ def chat(base: str, question: str) -> str:
 
 
 def checks(base: str):
-    yield "Abry pipeline completed", lambda: call(base, "/runs?limit=1")["runs"][0]["status"] == "COMPLETE"
+    yield "Highstreet pipeline completed", lambda: call(base, "/runs?limit=1")["runs"][0]["status"] == "COMPLETE"
     yield "Six facts reconcile at their stated grains", lambda: len(call(base, "/quality")["abry_reconciliation"]) == 6 and all(
         row["passed"] for row in call(base, "/quality")["abry_reconciliation"])
     queries = [
@@ -77,6 +77,8 @@ def checks(base: str):
         col["column_name"] == "employee_id" and col["pii"] == "employee_id"
         for table in call(base, "/dictionary?dataset=silver.paycor_earnings")["datasets"] for col in table["columns"])
     yield "No active baseline alerts", lambda: not call(base, "/alerts")["active"]
+    yield "Monthly close includes both detail coverage stages", lambda: sorted(
+        round(row["detail_pct"]) for row in call(base, "/quality")["hs_detail"]) == [59, 93]
 
 
 def run_checks(base: str) -> bool:
@@ -93,7 +95,7 @@ def run_checks(base: str) -> bool:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--url", default="http://localhost:3200")
+    parser.add_argument("--url", default="http://localhost:3300")
     parser.add_argument("--check", action="store_true", help="smoke-test every feature the tour shows")
     parser.add_argument("--tour", action="store_true", help="print the tour and open the UI")
     parser.add_argument("--no-open", action="store_true", help="don't open a browser")

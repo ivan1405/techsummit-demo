@@ -1,3 +1,6 @@
+import base64
+import io
+import zipfile
 from pathlib import Path
 
 import boto3
@@ -33,6 +36,15 @@ def test_abry_pipeline_parity_and_live_workflows():
         fact = lake.read_parquet("gold", abry.FACT)
         assert fact.mapping_version.str.len().eq(64).all()
         assert fact.rule_id.eq("VR-001").any()
+        detail = lake.read_parquet("gold", "fact_close_detail_coverage")
+        assert detail.detail_pct.round().tolist() == [59, 93]
+        owned = lake.read_parquet("gold", "fact_owned_prior_year")
+        assert owned[owned.prior_basis.eq("Pro forma")].eval("prior_period < acquisition_month").all()
+        assert owned[owned.prior_basis.eq("Actual")].eval("prior_period >= acquisition_month").all()
+        assert {"Actual", "Pro forma"}.issubset(owned.prior_basis)
+        bridge = lake.read_parquet("gold", abry.BRIDGE)
+        movers = bridge[bridge.bucket.str.startswith("Structure changes")]
+        assert len(movers) == 2 and movers.change.eq(0).all() and movers.people.gt(0).all()
         flags = lake.read_parquet("gold", abry.HEATMAP)
         assert flags.classification.value_counts().to_dict() == {
             "Needs review": 41, "Reclassification": 27, "Real change": 13, "Timing": 12}
@@ -45,17 +57,43 @@ def test_abry_pipeline_parity_and_live_workflows():
         assert audit.action.tolist() == ["resolve", "reopen"]
         assert audit.reason.iloc[0] == "Verified variance."
         assert lake.read_parquet("gold", abry.HEATMAP).equals(flags)
+        assert abry.commentary_context(lake, review)["largest_lines"]
+        decision = {**review, "action": "approve", "approver": "Demo Reviewer", "commentary": "Verified both amounts."}
+        abry.change_commentary(lake, decision)
+        abry.change_commentary(lake, {**decision, "action": "reset"})
+        commentary = lake.read_parquet("lineage", "hs_variance_commentary")
+        assert commentary.action.tolist() == ["approve", "reset"]
+        assert commentary.commentary.tolist() == ["Verified both amounts.", ""]
         v = baseline["mapping_versions"][abry.PAY_RULES]
         assert abry.mapping_context(lake, "AG055", "RETRO")["dataset_suggestion"] == "5100"
         changed = abry.change_mapping(lake, {"action": "approve", "agency_id": "AG055",
-            "local_account": "RETRO", "account": "5100", "expected_version": v})
+            "local_account": "RETRO", "account": "5100", "expected_version": v, "approver": "Demo Reviewer"})
         assert changed["mapping_versions"][abry.PAY_RULES] != v
+        approval = lake.read_parquet("lineage", "hs_mapping_approvals").iloc[0]
+        assert (approval.approver, approval.approver_role) == ("Demo Reviewer", "Analyst")
+        assert approval.approved_at and approval.mapping_version == changed["mapping_versions"][abry.PAY_RULES]
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(abry.history_package(lake)["archive"]))) as archive:
+            assert {"mapping_change_log.csv", "history_mapping_exceptions.csv", "live_mapping_approvals.csv"}.issubset(archive.namelist())
+            assert b"Demo Reviewer" in archive.read("live_mapping_approvals.csv")
+            assert any(approval.mapping_version in name for name in archive.namelist())
         assert lake.read_parquet("silver", abry.TB)._run_id.eq(baseline["run_id"]).all()
         workflow = lake.read_parquet("gold", abry.WORKFLOW)
         assert workflow.status.eq("Proposed - needs review").sum() == 93
         reset = abry.change_mapping(lake, {"action": "reset", "expected_version": changed["mapping_versions"][abry.PAY_RULES]})
         assert reset["mapping_versions"][abry.PAY_RULES] == v
         assert lake.read_parquet("gold", abry.WORKFLOW).status.eq("Proposed - needs review").sum() == 94
+        dept = lake.read_parquet("gold", "fact_department_review")
+        first = dept.iloc[0]
+        assert first.department_code == "SVC" and first.status == "Awaiting review"
+        department_change = abry.change_department(lake, {
+            "action": "approve", "expected_version": first.department_version, "agency_id": first.agency_id,
+            "rule_id": first.department_rule, "approver": "Demo Reviewer",
+        })
+        revised = lake.read_parquet("gold", "fact_department_review")
+        assert revised.status.eq("Approved").sum() == 1
+        assert lake.read_parquet("gold", abry.FACT).department_rule.eq(f"{first.department_rule}-{first.agency_id}").any()
+        abry.change_department(lake, {"action": "reset", "expected_version": department_change["mapping_versions"][abry.DEPT_RULES]})
+        assert lake.read_parquet("gold", "fact_department_review").department_baseline.all()
 
         def kendrick_hires():
             return lake.read_parquet("gold", abry.BRIDGE_DETAIL).query(

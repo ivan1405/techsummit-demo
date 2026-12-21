@@ -121,6 +121,21 @@ def test_data_quality(catalog):
     assert catalog.data_quality()["total_rows_dropped"] == 1
 
 
+def test_highstreet_audit_masks_demo_approver_for_reader():
+    name = "hs_mapping_approvals"
+    cat = Catalog.from_tables({
+        name: ("lineage", pa.Table.from_pylist([{
+            "approver": "Demo Reviewer", "approved_at": "2026-12-01T00:00:00Z", "approver_role": "Analyst",
+        }])),
+        "lineage_runs": ("lineage", pa.Table.from_pylist([{"run_id": RUN, "started_at": "2026-01-01"}])),
+        "data_dictionary": ("lineage", pa.Table.from_pylist([{
+            "run_id": RUN, "dataset": f"lineage.{name}", "column_name": "approver", "pii": "name", "sample_values": "",
+        }])),
+    })
+    assert cat.hs_audit(name, "reader")[0]["approver"].startswith("D***-")
+    assert cat.hs_audit(name, "analyst")[0]["approver"] == "Demo Reviewer"
+
+
 @pytest.fixture
 def dict_catalog():
     t = pa.Table.from_pylist

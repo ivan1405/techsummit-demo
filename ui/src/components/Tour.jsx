@@ -1,7 +1,9 @@
 import { useState } from "react";
 
 const STEPS = [
-  { tab: "chat", title: "Abry expense mix", ask: "What was the operating expense mix in the last 12 months?",
+  { tab: "quality", title: "November monthly close",
+    text: "Start with NetSuite and Paycor coverage, the automation funnel, and a real change beside an Adobe reclassification." },
+  { tab: "chat", title: "Highstreet expense mix", ask: "What was the operating expense mix in the last 12 months?",
     text: "Compare compensation, other operating expense and non-recurring expense. Expand the SQL under the answer." },
   { tab: "chat", title: "November variance flags", ask: "What did the November 2026 Other OpEx heat map flag?",
     text: "Separate reclassifications and timing from genuine changes and items still awaiting review." },

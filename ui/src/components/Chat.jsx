@@ -6,6 +6,9 @@ import Chart from "./Chart.jsx";
 
 const SUGGESTIONS = [
   "What was the operating expense mix in the last 12 months?",
+  "What share of this month was mapped automatically?",
+  "Which heat-map flags are reclassifications rather than real spend, and how does Bellamy Adobe compare?",
+  "How does prior-year expense compare when we use actuals where owned and pro forma before acquisition?",
   "What did the November 2026 Other OpEx heat map flag?",
   "What was the November mapping workflow match rate, and what needs review?",
   "How many agencies were flagged in the November compensation workbook?",

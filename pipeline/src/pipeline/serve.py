@@ -77,6 +77,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):  # noqa: N802
         if self.path == "/health":
             return self._send(200, {"status": "ok"})
+        if self.path == "/abry/history":
+            with _run_lock:
+                return self._handle(lambda: abry.history_package(_lake()))
         if self.path == "/sources":
             return self._handle(lambda: [onboarded.public(s) for s in onboarded.load(_lake())])
         if self.path == "/connections":
@@ -95,6 +98,12 @@ class Handler(BaseHTTPRequestHandler):
             return self._handle(self._abry_suggestion)
         if self.path == "/abry/mapping":
             return self._handle(lambda: self._abry_change(abry.change_mapping))
+        if self.path == "/abry/department":
+            return self._handle(lambda: self._abry_change(abry.change_department))
+        if self.path == "/abry/commentary-context":
+            return self._handle(lambda: self._abry_change(abry.commentary_context))
+        if self.path == "/abry/commentary":
+            return self._handle(lambda: self._abry_change(abry.change_commentary))
         if self.path == "/abry/crosswalk":
             return self._handle(lambda: self._abry_change(abry.change_crosswalk))
         if self.path == "/abry/heatmap-review":

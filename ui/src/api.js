@@ -29,8 +29,18 @@ export const api = {
     request(`/api/lineage/column?dataset=${encodeURIComponent(dataset)}&column=${encodeURIComponent(column)}`),
   quality: () => request("/api/quality"),
   suggestAbryMapping: (agency_id, local_account) => post("/api/abry/suggestions", { agency_id, local_account }),
-  changeAbryMapping: (action, expected_version, agency_id, local_account, account) =>
-    post("/api/abry/mapping", { action, expected_version, agency_id, local_account, account }),
+  changeAbryMapping: (action, expected_version, agency_id, local_account, account, approver) =>
+    post("/api/abry/mapping", { action, expected_version, agency_id, local_account, account, approver }),
+  departmentDecision: (action, expected_version, agency_id, rule_id, approver) =>
+    post("/api/abry/department", { action, expected_version, agency_id, rule_id, approver }),
+  draftCommentary: (agency_id, account) => post("/api/abry/commentary/draft", { agency_id, account }),
+  saveCommentary: (action, agency_id, account, approver, commentary) =>
+    post("/api/abry/commentary", { action, agency_id, account, approver, commentary }),
+  historyPackage: async () => {
+    const res = await fetch("/api/abry/history", { headers: { "X-Data-Role": dataRole } });
+    if (!res.ok) throw new Error((await res.json()).detail || `HTTP ${res.status}`);
+    return res.blob();
+  },
   reviewAbryHeatmap: (action, agency_id, account, reason) =>
     post("/api/abry/heatmap-review", { action, agency_id, account, reason }),
   abryCrosswalk: (action, content) => post("/api/abry/crosswalk", { action, content }),

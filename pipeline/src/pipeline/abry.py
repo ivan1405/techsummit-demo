@@ -1,5 +1,6 @@
 """Build the Abry expense model from source deliveries and governed reference mappings."""
 
+import base64
 import hashlib
 import io
 import json
@@ -12,6 +13,7 @@ import pandas as pd
 from botocore.exceptions import ClientError
 
 from . import contracts, dictionary, ops
+from .highstreet import detail_coverage, owned_comparison, route_departments, structure_changes
 from .lineage import LineageRecorder
 
 NOV = "2026-11"
@@ -36,7 +38,8 @@ RAW = {
 GOVERNED = {
     **{n: f"mapping/reference/{n}.csv" for n in (
         "entity_master", "branches", "branch_region_hierarchy", "department_codes", "employee_id_crosswalk",
-        "chart_of_accounts", "standard_expense_taxonomy", "earnings_taxonomy")},
+        "chart_of_accounts", "standard_expense_taxonomy", "earnings_taxonomy", "department_routing",
+        "department_approvals")},
     **{n: f"mapping/current/{n}.csv" for n in ("entity_coa_mapping", "paycor_earnings_code_mapping")},
     **{n: f"gold/mapping_approved/{n}.csv" for n in (
         "entity_coa_mapping_approved", "paycor_earnings_code_mapping_approved", "vendor_rules_approved")},
@@ -44,7 +47,9 @@ GOVERNED = {
 COMP_TYPES = {"Salary", "Draw", "Commission", "Bonus", "Overtime", "Employer taxes", "Health benefits", "Retirement"}
 PAY_RULES = "paycor_earnings_code_mapping_approved"
 CROSSWALK = "employee_id_crosswalk"
-ACTIVE = {PAY_RULES: "abry/active_paycor.csv", CROSSWALK: "abry/active_crosswalk.csv"}
+DEPT_RULES = "department_approvals"
+ACTIVE = {PAY_RULES: "abry/active_paycor.csv", CROSSWALK: "abry/active_crosswalk.csv",
+          DEPT_RULES: "hs/active_departments.csv"}
 REVENUE_LOCAL = {"4000", "40100", "200"}
 CODE_COLUMNS = {c: str for c in ("local_account", "gl_account", "from_gl", "to_gl", "item", "office")}
 
@@ -162,10 +167,9 @@ def mapped_expenses(silver, maps, versions):
     pending = pay.status.eq("Pending review")
     pay.loc[pending, ["gl_account", "rule_id"]] = ["5100", "PAY-AS-REPORTED"]
     pay = pay.assign(branch_id="", department=pay.department_code)
-    stale = pay.department.eq("SVC") & pay.period.ge("2025-07")
-    personal = pay.job_title.str.contains(r"Personal|\bPL\b", regex=True)
-    pay.loc[stale & personal, "department"] = "SVC-PL"
-    pay.loc[stale & ~personal, "department"] = "SVC-CL"
+    pay = route_departments(pay, maps["department_routing"], maps["department_codes"], maps[DEPT_RULES])
+    pay.loc[pay.department_rule.ne(""), "department_mapping_version"] = versions["department_routing"]
+    pay.loc[pay.department_rule.str.match(r"DEP-\d+-AG"), "department_mapping_version"] = versions[DEPT_RULES]
     tb = silver[TB].loc[lambda x: ~x.local_account.isin(REVENUE_LOCAL)].merge(
         maps["entity_master"][["agency_id", "local_chart"]], on="agency_id", validate="many_to_one")
     tb = tb.merge(maps["entity_coa_mapping_approved"], on=["local_chart", "local_account"], how="left")
@@ -186,7 +190,8 @@ def mapped_expenses(silver, maps, versions):
         (pf, "Pro forma (NetSuite)", "Account total only", "chart_of_accounts"),
     ]
     fact = pd.concat([
-        frame.groupby(keys, as_index=False, dropna=False).amount.sum().assign(
+        frame.groupby(keys + (["department_rule", "department_mapping_version"] if source == "Paycor" else []),
+                      as_index=False, dropna=False).amount.sum().assign(
             source=source, basis="Pro forma" if source.startswith("Pro forma") else "Actual",
             detail_level=level, mapping_version=versions[version])
         for frame, source, level, version in grains
@@ -315,7 +320,8 @@ def comp_bridge(pay, employees, maps):
         detail = pd.concat([starts, ends, continuing], ignore_index=True).rename(
             columns={"2025": "q3_2025", "2026": "q3_2026"})
         detail["change"] = (detail.q3_2026 - detail.q3_2025).round(2)
-        detail = detail.loc[detail.change.ne(0)].assign(version=version)
+        moves = structure_changes(keyed, key, overall.loc[~(started | ended)].index).assign(change=0.0)
+        detail = pd.concat([detail.loc[detail.change.ne(0)], moves], ignore_index=True).assign(version=version)
         summaries.append(detail)
     detail = pd.concat(summaries, ignore_index=True)
     summary = detail.groupby(["version", "bucket"], as_index=False).agg(change=("change", "sum"),
@@ -353,6 +359,22 @@ class ReviewError(ValueError):
     pass
 
 
+def approver(body):
+    name = str(body.get("approver") or "").strip()
+    if not name or len(name) > 80 or name[0] in "=+-@" or any(c in name for c in "\r\n\t"):
+        raise ReviewError("Enter a demo approver name (up to 80 characters).")
+    return name
+
+
+def mapping_audit(lake, result, action, kind, rule, agency, item, target, name, timestamp):
+    version = result["mapping_versions"][kind]
+    append_audit(lake, "hs_mapping_approvals", [{
+        "action": action, "mapping": kind, "agency_id": agency, "item": item, "target": target,
+        "rule_id": rule, "approver": name, "approver_role": "Analyst", "approved_at": timestamp,
+        "mapping_version": version, "run_id": result["run_id"],
+    }], result["run_id"])
+
+
 def active_reference(lake, name):
     try:
         return lake.get_bytes(lake.settings.registry_bucket, ACTIVE[name])
@@ -387,6 +409,9 @@ def change_mapping(lake, body):
     if hashlib.sha256(original).hexdigest() != body.get("expected_version"):
         raise ReviewError("The mapping version changed. Refresh and review the latest version.")
     action = body.get("action")
+    timestamp = datetime.now(timezone.utc).isoformat()
+    name = approver(body) if action == "approve" else ""
+    rule = agency = code = target = ""
     if action == "reset":
         revised = baseline_reference(lake, PAY_RULES)
     elif action == "approve":
@@ -398,9 +423,13 @@ def change_mapping(lake, body):
         chart = read_csv((Path(lake.settings.abry_dir) / GOVERNED["chart_of_accounts"]).read_bytes())
         selected = rules.agency_id.eq(agency) & rules.earnings_code.eq(code)
         old_id = rules.loc[selected, "rule_id"].iloc[0]
+        rule = f"{old_id}-ANALYST"
+        rules["approver_role"] = rules.get("approver_role", "")
+        rules["approved_at"] = rules.get("approved_at", "")
         rules.loc[selected, ["rule_id", "earnings_type", "gl_account", "method", "status", "approver", "approved_date"]] = [
-            f"{old_id}-ANALYST", chart.set_index("gl_account").loc[target, "standard_category"], target,
-            "Analyst approved from November review", "Approved", "Analyst", datetime.now(timezone.utc).date().isoformat()]
+            rule, chart.set_index("gl_account").loc[target, "standard_category"], target,
+            "Analyst approved from November review", "Approved", name, timestamp[:10]]
+        rules.loc[selected, ["approver_role", "approved_at"]] = ["Analyst", timestamp]
         revised = rules.to_csv(index=False).encode()
     else:
         raise ReviewError("Unknown mapping action.")
@@ -408,7 +437,118 @@ def change_mapping(lake, body):
         raise ReviewError("The baseline is already active.")
     result = run_abry(lake, f"paycor_mapping_{action}", overrides={PAY_RULES: revised})
     lake.put_bytes(lake.settings.registry_bucket, ACTIVE[PAY_RULES], revised)
+    mapping_audit(lake, result, action, PAY_RULES, rule, agency, code, target, name, timestamp)
     return result
+
+
+def department_review(pay):
+    pending = pay.loc[pay.period.eq(NOV) & pay.department_rule.ne("")].copy()
+    pending["status"] = pending.department_rule.str.match(r"DEP-\d+-AG").map(
+        {True: "Approved", False: "Awaiting review"})
+    return (pending.groupby(["agency_id", "department_code", "department", "department_rule", "status"], as_index=False)
+            .agg(postings=("employee_id", "size"), people=("employee_id", "nunique"), amount=("amount", "sum"))
+            .round(2))
+
+
+def change_department(lake, body):
+    original = active_reference(lake, DEPT_RULES)
+    if hashlib.sha256(original).hexdigest() != body.get("expected_version"):
+        raise ReviewError("The department rule version changed. Refresh before approving.")
+    action = body.get("action")
+    timestamp = datetime.now(timezone.utc).isoformat()
+    agency = rule = target = name = ""
+    if action == "reset":
+        revised = baseline_reference(lake, DEPT_RULES)
+    elif action == "approve":
+        name = approver(body)
+        agency, rule = body.get("agency_id"), body.get("rule_id")
+        rows = lake.read_parquet(lake.settings.gold_bucket, "fact_department_review")
+        selected = rows.loc[rows.agency_id.eq(agency) & rows.department_rule.eq(rule) & rows.status.eq("Awaiting review")]
+        if len(selected) != 1:
+            raise ReviewError("Select an open department proposal.")
+        target = selected.department.iloc[0]
+        rules = pd.concat([read_csv(original), pd.DataFrame([{
+            "agency_id": agency, "rule_id": rule, "effective_period": NOV,
+            "approver": name, "approved_at": timestamp,
+        }])], ignore_index=True)
+        revised = rules.to_csv(index=False, lineterminator="\n").encode()
+    else:
+        raise ReviewError("Unknown department action.")
+    if revised == original:
+        raise ReviewError("The baseline is already active.")
+    result = run_abry(lake, f"department_mapping_{action}", overrides={DEPT_RULES: revised})
+    lake.put_bytes(lake.settings.registry_bucket, ACTIVE[DEPT_RULES], revised)
+    mapping_audit(lake, result, action, DEPT_RULES, f"{rule}-{agency}" if rule else "",
+                  agency, rule, target, name, timestamp)
+    return result
+
+
+def history_package(lake):
+    manifest = json.loads(lake.get_bytes(lake.settings.gold_bucket, "_manifest.json"))
+    archive = io.BytesIO()
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as output:
+        pages = lake.s3.get_paginator("list_objects_v2")
+        for name in manifest["mapping_versions"]:
+            for page in pages.paginate(Bucket=lake.settings.bronze_bucket, Prefix=f"{name}/versions/"):
+                for item in page.get("Contents", []):
+                    key = item["Key"]
+                    output.writestr(f"mappings/{name}@{Path(key).name}", lake.get_bytes(lake.settings.bronze_bucket, key))
+        for name in ("mapping_change_log", "history_mapping_exceptions"):
+            frame = lake.read_parquet(lake.settings.gold_bucket, name)
+            output.writestr(f"{name}.csv", frame.loc[:, ~frame.columns.str.startswith("_")].to_csv(index=False))
+        audit = read_audit(lake, "hs_mapping_approvals")
+        output.writestr("live_mapping_approvals.csv", audit.to_csv(index=False))
+        output.writestr("manifest.json", json.dumps({"run_id": manifest["run_id"],
+                        "mapping_versions": manifest["mapping_versions"]}, indent=2))
+    return {"archive": base64.b64encode(archive.getvalue()).decode("ascii")}
+
+
+def read_audit(lake, table):
+    try:
+        return lake.read_parquet(lake.settings.lineage_bucket, table)
+    except ClientError as exc:
+        if exc.response["Error"]["Code"] not in ("NoSuchKey", "404"):
+            raise
+        return pd.DataFrame()
+
+
+def commentary_context(lake, body):
+    agency, account = body.get("agency_id"), body.get("account")
+    flags = lake.read_parquet(lake.settings.gold_bucket, HEATMAP)
+    chosen = flags.loc[flags.agency_id.eq(agency) & flags.gl_account.eq(account)]
+    if len(chosen) != 1:
+        raise ReviewError("Select a November heat-map flag.")
+    fields = ["agency_id", "gl_account", "gl_name", "actual", "budget", "variance", "classification"]
+    result = chosen[fields].iloc[0].to_dict()
+    ledger = lake.read_parquet(lake.settings.silver_bucket, "netsuite_gl")
+    ledger = ledger.loc[ledger.agency_id.eq(agency) & ledger.gl_account.eq(account) &
+                        ledger.posting_period.eq(NOV) & ledger.source.ne("PRO_FORMA")]
+    result["ledger"] = (ledger.groupby("source", as_index=False).agg(amount=("amount", "sum"), lines=("amount", "size"))
+                        .round(2).to_dict("records"))
+    result["largest_lines"] = (ledger.sort_values("amount", key=abs, ascending=False)
+                               .head(8)[["source", "gl_account", "amount"]].to_dict("records"))
+    return result
+
+
+def append_audit(lake, name, events, run_id):
+    frame = pd.DataFrame(events)
+    lake.append_parquet(lake.settings.lineage_bucket, name, frame)
+    entries = dictionary.profile(f"lineage.{name}", frame, {}, run_id)
+    lake.append_parquet(lake.settings.lineage_bucket, "data_dictionary", dictionary.table(dictionary.tag_pii(entries)))
+
+
+def change_commentary(lake, body):
+    flag = commentary_context(lake, body)
+    action = body.get("action")
+    draft = str(body.get("commentary") or "").strip()
+    if action not in ("approve", "reset") or (action == "approve" and not 1 <= len(draft) <= 1200):
+        raise ReviewError("Enter commentary before approving (up to 1,200 characters).")
+    event = {"agency_id": flag["agency_id"], "gl_account": flag["gl_account"], "action": action,
+             "commentary": draft if action == "approve" else "", "approver": approver(body),
+             "approver_role": "Analyst", "approved_at": datetime.now(timezone.utc).isoformat()}
+    run = json.loads(lake.get_bytes(lake.settings.gold_bucket, "_manifest.json"))
+    append_audit(lake, "hs_variance_commentary", [event], run["run_id"])
+    return event
 
 
 def change_crosswalk(lake, body):
@@ -539,6 +679,10 @@ def run_abry(lake, trigger, overrides=None):
     bridge_summary, bridge_detail = comp_bridge(pay, silver["paycor_employees"], frames)
     outputs = {
         FACT: fact,
+        "fact_close_detail_coverage": detail_coverage(silver["netsuite_gl"], fact),
+        "fact_owned_prior_year": owned_comparison(fact, frames["entity_master"]),
+        "fact_department_review": department_review(pay).assign(department_version=versions[DEPT_RULES],
+            department_baseline=versions[DEPT_RULES] == hashlib.sha256(baseline_reference(lake, DEPT_RULES)).hexdigest()),
         RECON: reconciliation(silver["netsuite_gl"], fact),
         COMP: compensation_workbook(fact, pay, silver["planning_budget"], frames),
         HEATMAP: heatmap_flags(silver["netsuite_gl"], silver["planning_budget"], frames, refs[HEATMAP]),
@@ -564,6 +708,10 @@ def run_abry(lake, trigger, overrides=None):
     rules = [(f"bronze.{name}", "rule_id", f"Apply registered rule version {versions[name]}")
              for name in ("entity_coa_mapping_approved", "paycor_earnings_code_mapping_approved", "vendor_rules_approved")]
     sources = {
+        "fact_close_detail_coverage": ["silver.netsuite_gl", f"gold.{FACT}"],
+        "fact_owned_prior_year": [f"gold.{FACT}", "bronze.entity_master"],
+        "fact_department_review": ["silver.paycor_earnings", "bronze.department_codes",
+                                   "bronze.department_routing", "bronze.department_approvals"],
         FACT: [f"silver.{n}" for n in (*RAW, TB)] + [f"bronze.{n}" for n in GOVERNED],
         RECON: ["silver.netsuite_gl", f"gold.{FACT}"],
         COMP: [f"gold.{FACT}", "silver.paycor_earnings", "silver.planning_budget"],
@@ -581,12 +729,21 @@ def run_abry(lake, trigger, overrides=None):
         columns = {c: [(s, c, "Copy supplied reference") for s in inputs] for c in frame} if name in snapshots else {}
         if name == FACT:
             columns.update(rule_id=rules, mapping_version=rules,
+                           department_rule=[("bronze.department_codes", "effective_to", "Detect an expired source department"),
+                                            ("bronze.department_routing", "rule_id", "Apply effective department routing"),
+                                            ("bronze.department_approvals", "rule_id", "Apply named agency approval")],
+                           department_mapping_version=[("bronze.department_approvals", "approved_at",
+                                                        f"Version {versions[DEPT_RULES]} records timestamped approvals")],
                            amount=[(f"silver.{n}", c, h) for n, c, h in (
                                ("paycor_earnings", "amount", "Use delivered Paycor earnings instead of journalled payroll"),
                                ("tipalti_bills", "amount", "Classify bill lines using vendor evidence"),
                                ("concur_expenses", "amount", "Reclass expense types from Concur"),
                                (TB, "activity", "Allocate normalized local-account activity"),
                                ("netsuite_gl", "amount", "Preserve manual journals and pro forma history"))])
+        if name == "fact_owned_prior_year":
+            columns.update(acquisition_month=[("bronze.entity_master", "acquisition_month", "Resolve start of ownership")],
+                           prior_amount=[(f"gold.{FACT}", "amount", "Select prior month actual or pro forma by ownership")],
+                           prior_basis=[(f"gold.{FACT}", "basis", "Label prior actual, pro forma or unavailable")])
         if name == WORKFLOW:
             columns["item"] = [("silver.paycor_earnings", "employee_id", "Concatenate delivered identifier for department review")]
         origin = ("synthetic_snapshot" if name in snapshots else

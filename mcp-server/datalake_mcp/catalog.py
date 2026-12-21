@@ -33,6 +33,11 @@ TABLE_DOCS = {
     "fact_comp_bridge_q3_2026_reference": "Supplied synthetic bridge, including externally resolved identity links absent from the delivered crosswalk.",
     "fact_paycor_restatement": "Paycor earnings amounts on accounts that differ between the delivered and approved mappings.",
     "fact_adobe_reclass": "Adobe bill amounts by posted and mapped accounts under the vendor rules.",
+    "fact_close_detail_coverage": "L12M spend with detail before and after replacing payroll journals with Paycor.",
+    "fact_owned_prior_year": "Agency month comparison to prior-year actuals when owned and pro forma before acquisition.",
+    "fact_department_review": "November postings to retired departments and proposed effective-dated successors.",
+    "hs_mapping_approvals": "Named Analyst mapping decisions with timestamps, version and run.",
+    "hs_variance_commentary": "Named Analyst variance commentary approvals and resets.",
     "abry_gold_reconciliation": "Run-level parity against supplied Abry Gold reference figures.",
     "abry_heatmap_reviews": "Append-only record of Analyst heat-map resolutions and reopens.",
     "fact_pnl_restatement_2024": "2024 amounts by account under effective-dated rules and current mapping rules.",
@@ -275,9 +280,9 @@ class Catalog:
             raise QueryError("No lineage recorded yet. Run the pipeline first.")
         return self.con.execute("SELECT run_id FROM lineage_runs ORDER BY started_at DESC LIMIT 1").fetchone()[0]
 
-    def _rows(self, sql: str, params: list) -> list[dict]:
+    def _rows(self, sql: str, params: list, *, role: str = ANALYST) -> list[dict]:
         with self._lock:
-            cur = self.con.cursor().execute(sql, params)
+            cur = self._con_for(role).cursor().execute(sql, params)
             cols = [d[0] for d in cur.description]
             return [dict(zip(cols, map(_jsonable, r))) for r in cur.fetchall()]
 
@@ -332,7 +337,12 @@ class Catalog:
                           if (s["source_dataset"], s["source_column"]) not in index})
         return {"run_id": run_id, "dataset": dataset, "column": column, "steps": steps, "origins": origins}
 
-    def data_quality(self, run_id: str | None = None) -> dict:
+    def hs_audit(self, table: str, role: str) -> list[dict]:
+        if table not in self.tables:
+            return []
+        return self._rows(f"SELECT * FROM {table} ORDER BY approved_at DESC", [], role=role)
+
+    def data_quality(self, run_id: str | None = None, role: str = READER) -> dict:
         run_id = run_id or self._latest_run_id()
         rules = self._rows(
             "SELECT job_name, dataset, rule, rows_affected FROM data_quality WHERE run_id = ? "
@@ -347,6 +357,32 @@ class Catalog:
                 "SELECT agency_id, split_part(item,' ',1) AS earnings_code, amount, proposed_mapping "
                 "FROM fact_mapping_workflow_2026_11 WHERE item_type='Paycor earnings code' AND status='Proposed - needs review' "
                 "ORDER BY agency_id", [])
+            if "fact_close_detail_coverage" in self.tables:
+                result["hs_detail"] = self._rows("SELECT stage, detail_pct, account_total_pct FROM fact_close_detail_coverage", [])
+                result["hs_workflow"] = self._rows(
+                    "SELECT status, count(*) AS items FROM fact_mapping_workflow_2026_11 GROUP BY status ORDER BY status", [])
+                result["hs_real_change"] = self._rows(
+                    "SELECT agency_name, gl_name, actual, budget, variance FROM fact_opex_heatmap_flags_2026_11 "
+                    "WHERE classification='Real change' ORDER BY abs(variance) DESC, agency_id, gl_account LIMIT 1", [])
+                result["hs_adobe"] = self._rows(
+                    "SELECT period, from_gl, to_gl, round(sum(amount),2) AS amount FROM fact_adobe_reclass "
+                    "WHERE agency_id='AG159' AND from_gl<>to_gl GROUP BY ALL ORDER BY period DESC LIMIT 1", [])
+                result["hs_ownership"] = self._rows(
+                    "SELECT prior_basis, count(*) AS agency_months, round(sum(current_amount),2) AS current_amount, "
+                    "round(sum(prior_amount),2) AS prior_amount, round(sum(change),2) AS change, "
+                    "min(acquisition_month) AS first_acquisition, max(acquisition_month) AS last_acquisition "
+                    "FROM fact_owned_prior_year GROUP BY prior_basis ORDER BY prior_basis", [])
+                result["hs_departments"] = self._rows(
+                    "SELECT agency_id, department_code, department, department_rule, status, postings, people, "
+                    "department_version, department_baseline FROM fact_department_review "
+                    "ORDER BY status DESC, agency_id, department", [])
+                result["hs_structure"] = self._rows(
+                    "SELECT l.version, l.people, l.change, r.people AS reference_people "
+                    "FROM fact_comp_bridge_q3_2026_summary l JOIN fact_comp_bridge_q3_2026_reference r "
+                    "ON l.bucket=r.bucket AND r.version=CASE WHEN l.version LIKE 'Without%' THEN l.version "
+                    "ELSE 'With employee ID crosswalk' END WHERE l.bucket LIKE 'Structure changes%' ORDER BY l.version", [])
+                result["hs_mapping_audit"] = self.hs_audit("hs_mapping_approvals", role)
+                result["hs_commentary"] = self.hs_audit("hs_variance_commentary", role)
             audit = ("LEFT JOIN (SELECT * FROM abry_heatmap_reviews QUALIFY row_number() OVER "
                      "(PARTITION BY agency_id, gl_account ORDER BY reviewed_at DESC)=1) a USING (agency_id, gl_account)"
                      if "abry_heatmap_reviews" in self.tables else "")
